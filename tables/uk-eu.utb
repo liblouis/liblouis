@@ -198,6 +198,8 @@ punctuation , 2                  # 44 comma
 punctuation . 256                # 46 period
 punctuation ! 235                # 33
 noback punctuation " 236         # 34
+noback prepunc " 236             # opening straight quote
+noback postpunc " 356            # closing straight quote
 sign # 1456                      # 35 (Perkins 1456 = ї)
 sign $ 4-145                     # 36
 sign & 6-12346                   # 38
@@ -232,6 +234,8 @@ punctuation \x00ab 236           # « left guillemet
 punctuation \x00bb 356           # » right guillemet
 noback punctuation \x201e 236    # „ double low-9 quotation mark
 noback punctuation \x201c 236    # “ left double quotation mark
+noback prepunc \x201c 236        # “ opens English quotes “...”
+noback postpunc \x201c 356       # “ closes Ukrainian inner quotes „...“
 noback punctuation \x201d 356    # ” right double quotation mark
 noback punctuation \x201a 236    # ‚ single low-9 quotation mark
 noback punctuation \x2039 236    # ‹ single left angle quotation mark
@@ -247,8 +251,8 @@ noback punctuation \x2026 256-256-256  # … ellipsis
 noback punctuation \x00a1 235    # ¡ (Spanish, same as !)
 noback punctuation \x00bf 26     # ¿ (Spanish, same as ?)
 noback sign \x00b7 56            # · middle dot (Catalan l·l)
-noback sign \x2022 56-35         # • bullet
-noback sign \x00a7 346           # § section sign
+sign \x2022 56-35                # • bullet
+sign \x00a7 346                  # § section sign
 noback sign \x00b6 6-1234-345    # ¶ pilcrow
 noback sign \x00a9 126-14-345    # © = (c)
 noback sign \x00ae 126-1235-345  # ® = (r)
@@ -549,10 +553,27 @@ noback math \x2103 46-356-46-14  # ℃
 noback math \x00bd 3456-1-23     # ½
 noback math \x00bc 3456-1-256    # ¼
 noback math \x00be 3456-14-256   # ¾
+# Other vulgar fractions: numerator in upper digits, denominator in lower digits
+noback math \x2150 3456-1-2356       # ⅐
+noback math \x2151 3456-1-35         # ⅑
+noback math \x2152 3456-1-2-356      # ⅒
+noback math \x2153 3456-1-25         # ⅓
+noback math \x2154 3456-12-25        # ⅔
+noback math \x2155 3456-1-26         # ⅕
+noback math \x2156 3456-12-26        # ⅖
+noback math \x2157 3456-14-26        # ⅗
+noback math \x2158 3456-145-26       # ⅘
+noback math \x2159 3456-1-235        # ⅙
+noback math \x215a 3456-15-235       # ⅚
+noback math \x215b 3456-1-236        # ⅛
+noback math \x215c 3456-14-236       # ⅜
+noback math \x215d 3456-15-236       # ⅝
+noback math \x215e 3456-1245-236     # ⅞
+noback math \x2044 6-34             # ⁄ fraction slash, written as /
 noback sign \x00b5 56-134        # µ micro
-noback math \x00b9 346-2         # ¹ superscript = upper index 346 + lowered digit
-noback math \x00b2 346-23        # ² (m², km²)
-noback math \x00b3 346-25        # ³ (m³)
+math \x00b9 346-2                # ¹ superscript = upper index 346 + lowered digit
+math \x00b2 346-23               # ² (m², km²)
+math \x00b3 346-25               # ³ (m³)
 
 # Arrows
 noback math \x2190 246-25        # ←
@@ -813,9 +834,19 @@ nofor always ш\x044c\x043e 156-16
 nofor always щ\x044c\x043e 1346-16
 nofor always = 2356                  # equals sign, as in forward translation
 
+# Cells without a meaning of their own (34, 56, 123456) typed alone
+# give nothing. Signs that begin with them are kept first, so that
+# a slash (6-34) or a mathematical sign typed with 56 is not broken.
+nofor pass2 @6-34 @6-34              # /
+nofor pass2 @56-26 @56-26            # ^
+nofor pass2 @56-35 @56-35            # •
+nofor pass2 @56-235 @56-235          # +
+nofor pass2 @56-36 @56-36            # −
+nofor pass2 @56-2356 @56-2356        # =
+nofor pass2 @56-3 @56-3              # ×
+nofor pass2 @56-256 @56-256          # ÷
 nofor pass2 @34 ?
 nofor pass2 @56 ?
-nofor pass2 @346 ?
 nofor pass2 @123456 ?
 
 

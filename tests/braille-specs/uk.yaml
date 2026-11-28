@@ -43,7 +43,7 @@ tests:
     - "⠼⠑⠚ ⠼⠴⠂⠼⠃⠚⠨⠴⠂⠝ ⠼⠛⠂ ⠼⠓⠑ ⠍⠬⠆"
   # Пунктуація
   - - "«Так» — сказав він… „Ні“ – (так)!"
-    - "⠦⠘⠞⠁⠅⠴ ⠤ ⠎⠅⠁⠵⠁⠺ ⠺⠽⠝⠲⠲⠲ ⠦⠘⠝⠽⠦ ⠤ ⠣⠞⠁⠅⠜⠖"
+    - "⠦⠘⠞⠁⠅⠴ ⠤ ⠎⠅⠁⠵⠁⠺ ⠺⠽⠝⠲⠲⠲ ⠦⠘⠝⠽⠴ ⠤ ⠣⠞⠁⠅⠜⠖"
   - - "€ 100, ₴ 50, £ 5, § 5"
     - "⠈⠑ ⠼⠁⠚⠚⠂ ⠈⠛ ⠼⠑⠚⠂ ⠈⠇ ⠼⠑⠂ ⠬ ⠼⠑"
   - - "$ 20, 100 $"
@@ -120,6 +120,12 @@ tests:
     - "⠼⠁⠂ ⠼⠃⠂ ⠼⠉ ⠽ ⠼⠑⠂ ⠁"
   - - "1,5 і 2024; так"
     - "⠼⠁⠂⠑ ⠽ ⠼⠃⠚⠃⠙⠆⠞⠁⠅"
+  # Closing quotes: straight quotes and Ukrainian inner quotes „...“
+  - - "\"так\" і „ні“, «так»"
+    - "⠦⠞⠁⠅⠴ ⠽ ⠦⠝⠽⠴⠂⠦⠞⠁⠅⠴"
+  # Vulgar fractions: numerator in upper digits, denominator in lower digits
+  - - "½ ⅓ ⅛"
+    - "⠼⠁⠆ ⠼⠁⠒ ⠼⠁⠦"
 
 flags: {testmode: backward}
 tests:
@@ -168,8 +174,19 @@ tests:
   - - "⠡⠇⠅⠁ ⠇⠡⠝ ⠏⠗⠊⠡⠍"
     - "йолка льон прийом"
   # Other cells without a meaning produce nothing
-  - - "⠁⠬⠁"
-    - "аа"
+  - - "⠁⠌⠁⠿⠁"
+    - "ааа"
+  # Signs that use these cells are kept
+  - - "⠼⠁⠠⠌⠼⠃"
+    - "1/2"
+  - - "⠬ ⠼⠑⠂ ⠍⠬⠆"
+    - "§ 5, м²"
+  - - "⠼⠃⠰⠢⠼⠉"
+    - "2^3"
+  - - "⠼⠃ ⠰⠖ ⠼⠉ ⠰⠶ ⠼⠑"
+    - "2 + 3 = 5"
+  - - "⠦⠞⠁⠅⠴"
+    - "«так»"
 
 # Tests for Russian based literary braille table
 
