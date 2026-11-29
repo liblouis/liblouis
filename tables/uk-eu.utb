@@ -69,10 +69,18 @@
 #  - No space after a comma or a semicolon, as in uk.utb.
 #
 #  PUNCTUATION RULE:
-#  Dots 126 for '(' and 345 for ')' are kept. ')' shares 345 with 'є',
-#  so on a braille keyboard parentheses are typed with dot 6 before them:
-#  6-126 for '(' and 6-345 for ')', like square brackets (6-12356 / 6-23456).
-#  345 typed alone gives 'є'; 126 typed alone still gives '('.
+#  Dots 126 for '(' and 345 for ')' are kept. ')' shares 345 with 'є' and
+#  '+' shares 235 with '!', so on a braille keyboard:
+#  - 6-345 always gives ')' and 6-126 always gives '(', like square
+#    brackets (6-12356 / 6-23456); 126 typed alone also gives '('.
+#  - 345 typed alone gives ')' right after a digit, a Latin letter or a
+#    sign such as % ° ! ? . » or another bracket. After a Ukrainian letter
+#    it stays 'є', so there ')' is typed as 6-345.
+#  - A plus between two terms is written with a space before it and none
+#    after it (2 +3), as in Ukrainian braille practice. 235 after a space
+#    and written together with what follows gives '+'; 235 right after a
+#    word, a number or a sign gives '!'. 56-235 always gives '+'.
+#  Details: section PLUS SIGN AND CLOSING PARENTHESIS below.
 #
 #  ASYMMETRIC BACK-TRANSLATION (The Perkins Priority Rule):
 #  All foreign characters use 'noback'. Typing on a 6-key braille keyboard
@@ -697,6 +705,47 @@ nofor partword ;\s 23
 nofor correct ","$s[$s] ?
 nofor correct ";"$s[$s] ?
 nofor endnum ;\s 23
+
+# =====================================================================
+#  PLUS SIGN AND CLOSING PARENTHESIS
+# =====================================================================
+# The plus sign (235) is the same cell as the exclamation mark, and the
+# closing parenthesis (345) is the same cell as the letter є. The rules
+# below tell them apart by spacing and context, so that in most cases
+# no extra dot is needed on a braille keyboard. Typing with dot 6 or
+# dots 56 before the sign always works: 6-345 is always ')', 56-235 is
+# always '+'.
+
+attribute ukoperand 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ([{\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+attribute ukoperandend 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3!\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+attribute ukparenbefore 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3!?.\x00bb\x201c\x201d\x2026\x0022
+
+# PLUS SIGN
+# Braille practice: when the plus stands between two terms, a space is
+# written before it and none after it: 2+3 and 2 + 3 -> 2 +3, a+b -> a +b,
+# (2+3)+4 -> (2 +3) +4. A plus that is not between two terms (18+, +380)
+# keeps its spacing.
+noback correct %ukoperandend[]"+"%ukoperand "\s"
+noback correct %ukoperandend$s"+"[$s]%ukoperand ?
+# An exclamation mark is never written after a space, so in
+# back-translation 235 after a space (or at the start of the text) and
+# written together with what follows is a plus: 2 +3, тел. +380, +5.
+# 235 written right after a word, a number or a sign is an exclamation
+# mark: Так!, 5! (factorial), 5! = 120.
+nofor correct $s["!"]%ukoperand "+"
+nofor correct `["!"]%ukoperand "+"
+
+# CLOSING PARENTHESIS
+# In back-translation 345 is a closing parenthesis, not є, when it comes
+# right after a digit, a Latin letter, % ° ¹ ² ³ ! ? . … or a closing
+# quotation mark, or after another closing bracket: (2 +3), f(x), 1) пункт,
+# (2024), (5%), (чому?), (і т.д.), («так»). After a Ukrainian letter
+# 345 stays є (моє, синє), so there a closing parenthesis is typed as
+# 6-345. A capital Є (45-345) is never changed.
+nofor correct %ukparenbefore["єєєє"] "))))"
+nofor correct %ukparenbefore["єєє"] ")))"
+nofor correct %ukparenbefore["єє"] "))"
+nofor correct %ukparenbefore["є"] ")"
 
 # =====================================================================
 #  CAPITALIZATION

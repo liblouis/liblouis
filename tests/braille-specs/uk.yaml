@@ -126,6 +126,12 @@ tests:
   # Vulgar fractions: numerator in upper digits, denominator in lower digits
   - - "½ ⅓ ⅛"
     - "⠼⠁⠆ ⠼⠁⠒ ⠼⠁⠦"
+  # Plus between two terms: a space before it and none after it
+  - - "2+3, 2 + 3 і (2+3)+4"
+    - "⠼⠃ ⠖⠼⠉⠂ ⠼⠃ ⠖⠼⠉ ⠽ ⠣⠼⠃ ⠖⠼⠉⠜ ⠖⠼⠙"
+  # A plus that is not between two terms keeps its spacing
+  - - "тел. +380, 18+ і C++"
+    - "⠞⠑⠇⠲ ⠖⠼⠉⠓⠚⠂ ⠼⠁⠓⠖ ⠽ ⠘⠉⠖⠖"
 
 flags: {testmode: backward}
 tests:
@@ -179,6 +185,18 @@ tests:
   # Parentheses typed with dot 6 before them; 345 typed alone stays є
   - - "⠠⠣⠞⠑⠎⠞⠠⠜ ⠽ ⠞⠺⠕⠜ ⠜"
     - "(тест) і твоє є"
+  # 345 after a digit, a Latin letter or a sign is a closing parenthesis;
+  # after a Ukrainian letter it stays є, a capital Є is never changed
+  - - "⠣⠼⠃⠚⠃⠙⠜ ⠼⠁⠜ ⠣⠞⠁⠅⠢⠜ ⠣⠽ ⠞⠲⠙⠲⠜ ⠣⠦⠞⠁⠅⠴⠜"
+    - "(2024) 1) (так?) (і т.д.) («так»)"
+  - - "⠣⠣⠼⠁⠜⠜ ⠣⠎⠊⠝⠜⠠⠜ ⠘⠺⠲⠘⠜⠲"
+    - "((1)) (синє) В.Є."
+  # 235 after a space and written together with what follows is a plus;
+  # right after a word, a number or a sign it is an exclamation mark
+  - - "⠼⠃ ⠖⠼⠉ ⠰⠶ ⠼⠑ ⠞⠑⠇⠲ ⠖⠼⠉⠓⠚"
+    - "2 +3 = 5 тел. +380"
+  - - "⠘⠞⠁⠅⠖ ⠼⠑⠖ ⠰⠶ ⠼⠁⠃⠚ ⠣⠠⠝ ⠖⠼⠁⠜⠖"
+    - "Так! 5! = 120 (n +1)!"
   # Signs that use these cells are kept
   - - "⠼⠁⠠⠌⠼⠃"
     - "1/2"
