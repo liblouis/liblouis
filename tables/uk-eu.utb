@@ -69,8 +69,10 @@
 #  - No space after a comma or a semicolon, as in uk.utb.
 #
 #  PUNCTUATION RULE:
-#  Dots 126 for '(' and 345 for ')' are kept. ')' shares 345 with 'є';
-#  on a Perkins keyboard 345 is typed back as 'є'.
+#  Dots 126 for '(' and 345 for ')' are kept. ')' shares 345 with 'є',
+#  so on a braille keyboard parentheses are typed with dot 6 before them:
+#  6-126 for '(' and 6-345 for ')', like square brackets (6-12356 / 6-23456).
+#  345 typed alone gives 'є'; 126 typed alone still gives '('.
 #
 #  ASYMMETRIC BACK-TRANSLATION (The Perkins Priority Rule):
 #  All foreign characters use 'noback'. Typing on a 6-key braille keyboard
@@ -206,6 +208,8 @@ sign & 6-12346                   # 38
 punctuation ' 3                  # 39 apostrophe
 punctuation ( 126                # 40
 punctuation ) 345                # 41 (Perkins 345 = є)
+nofor punctuation ( 6-126        # ( typed on a braille keyboard
+nofor punctuation ) 6-345        # ) typed on a braille keyboard (345 alone = є)
 sign * 35                        # 42
 punctuation - 36                 # 45
 math / 6-34                      # 47
