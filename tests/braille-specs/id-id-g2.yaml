@@ -49,6 +49,9 @@ tests:
     - "⠠⠾⠀⠷⠀⠌⠀⠎⠶⠊⠀⠡⠀⠎⠕⠗⠑⠲"
   - - "Tiba di kelas, ia dikejar Nia sampai ke kebun."
     - "⠠⠞⠃⠀⠌⠀⠹⠇⠁⠎⠂⠀⠔⠀⠌⠹⠚⠁⠗⠀⠠⠝⠔⠀⠡⠀⠹⠀⠹⠃⠥⠝⠲"
+  - - "Hingga kini aku dan dia masih ragu."
+    - "⠠⠿⠀⠅⠸⠝⠀⠾⠀⠜⠀⠌⠁⠀⠦⠀⠗⠁⠛⠥⠲"
+    - xfail: {forward: "The course writes kini with the sign of ini after dots 4-5-6; liblouis takes the part-word sign in."}
   # Word signs with dot 5 (Modul 5.2)
   - - "Karena kerja yang berat, Haris jadi sangat capai."
     - "⠠⠗⠀⠐⠹⠀⠽⠀⠖⠁⠞⠂⠀⠠⠐⠓⠎⠀⠚⠀⠐⠎⠀⠐⠉⠲"
@@ -105,6 +108,8 @@ tests:
     - "⠠⠌⠌⠀⠏⠁⠌"
   - - "sesampai Aisyah rantai pantai gulai"
     - "⠯⠸⠡⠀⠠⠡⠎⠽⠁⠓⠀⠗⠜⠞⠡⠀⠏⠜⠞⠡⠀⠛⠥⠇⠡"
+  - - "satuan sertakan nyatakan nyontek memanggil bahwasanya"
+    - "⠸⠱⠜⠀⠸⠯⠷⠀⠸⠮⠷⠀⠫⠕⠝⠳⠅⠀⠸⠢⠛⠊⠇⠀⠸⠆⠎⠁⠮"
   # Repetition (Modul 6.1.2): the repeat sign after the word, dots 4-5-6
   # before a repeated single-cell word sign, a hyphen after a prefix and
   # the suffix after the repeat sign.
@@ -160,6 +165,8 @@ tests:
     - "⠠⠥⠝⠞⠥⠻⠀⠖⠦⠞⠥⠻⠀⠃⠦⠞⠥⠞⠀⠃⠦⠃⠥⠀⠎⠦⠏⠁⠓⠀⠠⠃⠦⠙⠁"
   - - "manggis canggih panggung nggak Singgih"
     - "⠍⠁⠿⠊⠎⠀⠉⠁⠿⠊⠓⠀⠏⠁⠿⠥⠻⠀⠻⠛⠁⠅⠀⠠⠎⠊⠿⠊⠓"
+  - - "panggil sanggup pinggir"
+    - "⠏⠁⠿⠊⠇⠀⠎⠁⠿⠥⠏⠀⠏⠊⠿⠊⠗"
   # Part-word signs for the end of a word (Modul 6.2.3)
   - - "berkah berkahnya belah belahlah"
     - "⠖⠨⠀⠖⠅⠁⠓⠮⠀⠆⠸⠀⠆⠇⠁⠓⠸"
@@ -171,6 +178,8 @@ tests:
     - "⠜⠘⠀⠌⠜⠏⠦⠊⠀⠸⠪⠘⠀⠗⠦⠘⠀⠐⠺⠘"
   - - "Itu pun cukup."
     - "⠠⠊⠀⠏⠥⠝⠀⠘⠉⠲"
+  - - "aku pun"
+    - "⠾⠀⠏⠥⠝"
   # Tanda apit, dot 4 (Modul 6.2.4)
   - - "apa kapal hangat kasta mangga"
     - "⠈⠏⠀⠅⠈⠏⠇⠀⠓⠈⠻⠞⠀⠅⠈⠱⠀⠍⠈⠿"
@@ -239,6 +248,8 @@ tests:
   - - "Drupada"
     - "⠠⠙⠗⠥⠸⠏"
     - xfail: {forward: "The course prefers Dru-pada; liblouis takes rupa first."}
+  - - "Suhartini"
+    - "⠠⠎⠥⠓⠈⠊⠝⠊"
   # Tes formatif 6
   - - "Telah diungkap oleh berbagai penelitian bahwa membaca melalui saluran penglihatan lebih cepat daripada membaca melalui saluran perabaan."
     - "⠠⠳⠀⠌⠥⠻⠅⠁⠏⠀⠕⠀⠖⠃⠁⠛⠡⠀⠒⠝⠑⠇⠊⠞⠊⠜⠀⠆⠀⠢⠍⠃⠈⠉⠀⠢⠸⠇⠊⠀⠎⠁⠇⠥⠗⠜⠀⠒⠻⠇⠓⠞⠜⠀⠇⠃⠓⠀⠉⠏⠞⠀⠙⠏⠀⠢⠍⠃⠈⠉⠀⠢⠸⠇⠊⠀⠎⠁⠇⠥⠗⠜⠀⠲⠈⠃⠜⠲"
@@ -250,6 +261,44 @@ tests:
     - "⠢⠻⠘⠛⠷⠀⠳⠅⠝⠊⠅⠀⠢⠍⠃⠈⠉⠀⠲⠀⠙⠬⠀⠞⠁⠻⠜"
   - - "menunjukkan kemampuan membaca huruf-huruf dengan cepat dan tidak dibingungkan oleh huruf-huruf yang merupakan bayangan cermin dari huruf-huruf lain."
     - "⠢⠝⠦⠚⠥⠅⠷⠀⠹⠍⠜⠏⠥⠜⠀⠢⠍⠃⠈⠉⠀⠓⠗⠋⠣⠀⠲⠀⠉⠏⠞⠀⠜⠀⠞⠙⠅⠀⠌⠃⠊⠻⠥⠻⠷⠀⠕⠀⠓⠗⠋⠣⠀⠽⠀⠢⠘⠗⠷⠀⠃⠁⠸⠽⠜⠀⠉⠑⠗⠍⠊⠝⠀⠙⠀⠓⠗⠋⠣⠀⠐⠇⠲"
+  - - "Kecepatan rata-rata membaca dari pembaca braille yang terampil adalah"
+    - "⠠⠹⠉⠏⠞⠜⠀⠗⠈⠞⠣⠀⠢⠍⠃⠈⠉⠀⠙⠀⠒⠍⠃⠈⠉⠀⠃⠗⠇⠀⠽⠀⠴⠜⠏⠊⠇⠀⠈⠙⠸"
+  - - "dibandingkan dengan"
+    - "⠌⠃⠜⠌⠻⠷⠀⠲"
+  - - "untuk mereka yang membaca secara visual"
+    - "⠥⠀⠍⠀⠽⠀⠢⠍⠃⠈⠉⠀⠯⠸⠉⠀⠧⠊⠎⠬⠇"
+  - - "Pembaca awas menyerap informasi tertulis melalui"
+    - "⠠⠒⠍⠃⠈⠉⠀⠈⠺⠎⠀⠢⠫⠑⠗⠁⠏⠀⠊⠝⠋⠕⠗⠍⠁⠎⠊⠀⠴⠞⠇⠎⠀⠢⠸⠇⠊"
+  - - "tatapan mata"
+    - "⠞⠈⠞⠏⠜⠀⠍⠈⠞"
+  - - "di mana bidang persepsi dari masing-masing tatapan mata itu meliput sekurang-kurangnya"
+    - "⠌⠀⠐⠍⠀⠃⠊⠙⠁⠻⠀⠲⠯⠏⠎⠊⠀⠙⠀⠍⠎⠻⠣⠀⠞⠈⠞⠏⠜⠀⠍⠈⠞⠀⠊⠀⠢⠇⠊⠏⠥⠞⠀⠯⠤⠘⠅⠣⠮"
+  - - "Dalam hal membaca braille"
+    - "⠠⠐⠙⠀⠓⠁⠇⠀⠢⠍⠃⠈⠉⠀⠃⠗⠇"
+  - - "rabaan ujung jari"
+    - "⠗⠈⠃⠜⠀⠥⠚⠥⠻⠀⠚⠁⠗⠊"
+  - - "tidak dapat dibandingkan dengan"
+    - "⠞⠙⠅⠀⠙⠏⠞⠀⠌⠃⠜⠌⠻⠷⠀⠲"
+  - - "karena membaca taktual melibatkan koordinasi gerak jari, tangan dan lengan."
+    - "⠗⠀⠢⠍⠃⠈⠉⠀⠸⠞⠞⠬⠇⠀⠢⠇⠊⠃⠁⠞⠷⠀⠅⠕⠕⠗⠌⠝⠁⠎⠊⠀⠛⠗⠅⠀⠚⠁⠗⠊⠂⠀⠞⠁⠻⠜⠀⠜⠀⠇⠑⠻⠜⠲"
+  - - "Di samping itu, bila gerakan mata memungkinkan orang melewatkan beberapa kata dari teks yang dibacanya,"
+    - "⠠⠌⠀⠎⠜⠏⠊⠻⠀⠊⠂⠀⠃⠇⠀⠛⠗⠅⠜⠀⠍⠈⠞⠀⠢⠘⠍⠷⠀⠐⠕⠀⠢⠇⠑⠺⠁⠞⠷⠀⠆⠖⠈⠏⠀⠅⠈⠞⠀⠙⠀⠳⠅⠎⠀⠽⠀⠌⠃⠈⠉⠮⠂"
+  - - "meskipun terdapat sedikit fiksasi pada sebagian besar dari kata-kata itu"
+    - "⠢⠎⠅⠊⠘⠀⠴⠙⠏⠞⠀⠯⠌⠅⠊⠞⠀⠋⠊⠅⠎⠁⠎⠊⠀⠏⠀⠯⠸⠃⠜⠀⠆⠎⠁⠗⠀⠙⠀⠅⠈⠞⠣⠀⠊"
+  - - "tetapi pembaca Braille tidak dapat melakukan hal yang sama, karena ujung jari-jarinya harus menyusur di atas semua huruf dari teks yang dibacanya."
+    - "⠳⠞⠀⠒⠍⠃⠈⠉⠀⠠⠃⠗⠇⠀⠞⠙⠅⠀⠙⠏⠞⠀⠢⠇⠁⠾⠷⠀⠓⠁⠇⠀⠽⠀⠐⠱⠂⠀⠗⠀⠥⠚⠥⠻⠀⠚⠁⠗⠊⠣⠮⠀⠓⠀⠢⠫⠥⠎⠥⠗⠀⠌⠀⠈⠁⠀⠼⠬⠀⠓⠗⠋⠀⠙⠀⠳⠅⠎⠀⠽⠀⠌⠃⠈⠉⠮⠲"
+  - - "mengamati bahwa pembaca Braille yang baik adalah yang:"
+    - "⠢⠻⠈⠍⠞⠊⠀⠆⠀⠒⠍⠃⠈⠉⠀⠠⠃⠗⠇⠀⠽⠀⠐⠃⠀⠈⠙⠸⠀⠽⠒"
+  - - "menunjukkan hanya sedikit saja gerakan mundur pada tangannya secara vertikal maupun horizontal pada saat membaca;"
+    - "⠢⠝⠦⠚⠥⠅⠷⠀⠓⠁⠮⠀⠯⠌⠅⠊⠞⠀⠎⠈⠚⠀⠛⠗⠅⠜⠀⠩⠝⠙⠥⠗⠀⠏⠀⠞⠁⠻⠜⠮⠀⠯⠸⠉⠀⠧⠑⠗⠞⠊⠅⠁⠇⠀⠍⠪⠘⠀⠓⠕⠗⠊⠵⠕⠝⠞⠁⠇⠀⠏⠀⠎⠂⠞⠀⠢⠍⠃⠈⠉⠆"
+  - - "menggunakan sedikit sekali tekanan pada saat meraba titik-titik Braille;"
+    - "⠢⠻⠘⠛⠷⠀⠯⠌⠅⠊⠞⠀⠼⠅⠀⠳⠷⠜⠀⠏⠀⠎⠂⠞⠀⠢⠗⠈⠃⠀⠞⠞⠅⠣⠀⠠⠃⠗⠇⠆"
+  - - "menggunakan teknik membaca dengan dua tangan: tangan kiri untuk mencari permulaan baris berikutnya, sedangkan tangan kanan untuk menyelesaikan membaca baris sebelumnya;"
+    - "⠢⠻⠘⠛⠷⠀⠳⠅⠝⠊⠅⠀⠢⠍⠃⠈⠉⠀⠲⠀⠙⠬⠀⠞⠁⠻⠜⠒⠀⠞⠁⠻⠜⠀⠅⠊⠗⠊⠀⠥⠀⠢⠝⠉⠁⠗⠊⠀⠲⠩⠇⠁⠜⠀⠃⠗⠎⠀⠖⠘⠊⠮⠂⠀⠼⠷⠀⠞⠁⠻⠜⠀⠷⠜⠀⠥⠀⠢⠫⠑⠇⠑⠎⠡⠷⠀⠢⠍⠃⠈⠉⠀⠃⠗⠎⠀⠼⠍⠮⠆"
+  - - "selalu menggunakan sekurang-kurangnya empat jari;"
+    - "⠼⠇⠀⠢⠻⠘⠛⠷⠀⠯⠤⠘⠅⠣⠮⠀⠑⠍⠏⠁⠞⠀⠚⠁⠗⠊⠆"
+  - - "menunjukkan kemampuan membaca huruf-huruf dengan cepat dan tidak dibingungkan oleh huruf-huruf yang merupakan bayangan cermin (kebalikan) dari huruf-huruf lain."
+    - "⠢⠝⠦⠚⠥⠅⠷⠀⠹⠍⠜⠏⠥⠜⠀⠢⠍⠃⠈⠉⠀⠓⠗⠋⠣⠀⠲⠀⠉⠏⠞⠀⠜⠀⠞⠙⠅⠀⠌⠃⠊⠻⠥⠻⠷⠀⠕⠀⠓⠗⠋⠣⠀⠽⠀⠢⠘⠗⠷⠀⠃⠁⠸⠽⠜⠀⠉⠑⠗⠍⠊⠝⠀⠶⠹⠃⠁⠇⠊⠷⠶⠀⠙⠀⠓⠗⠋⠣⠀⠐⠇⠲"
 
 flags: {testmode: backward}
 tests:
