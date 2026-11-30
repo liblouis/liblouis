@@ -40,7 +40,7 @@ tests:
   - - "25.09.2026 о 10:30"
     - "⠼⠃⠑⠲⠼⠚⠊⠲⠼⠃⠚⠃⠋ ⠕ ⠼⠁⠚⠒⠼⠉⠚"
   - - "50 %, 20°, № 7, 85 m²"
-    - "⠼⠑⠚ ⠼⠴⠂⠼⠃⠚⠨⠴⠂⠝ ⠼⠛⠂ ⠼⠓⠑ ⠍⠬⠆"
+    - "⠼⠑⠚⠼⠚⠴⠂⠼⠃⠚⠨⠴⠂⠝ ⠼⠛⠂ ⠼⠓⠑ ⠍⠌⠆"
   # Пунктуація
   - - "«Так» — сказав він… „Ні“ – (так)!"
     - "⠦⠘⠞⠁⠅⠴ ⠤ ⠎⠅⠁⠵⠁⠺ ⠺⠽⠝⠲⠲⠲ ⠦⠘⠝⠽⠴ ⠤ ⠣⠞⠁⠅⠜⠖"
@@ -75,7 +75,7 @@ tests:
   - - "¿Quién? El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón. ¡Año!"
     - "⠢⠘⠟⠥⠊⠿⠝⠢ ⠘⠑⠇ ⠧⠑⠇⠕⠵ ⠍⠥⠗⠉⠊⠿⠇⠁⠛⠕ ⠓⠊⠝⠙⠾ ⠉⠕⠍⠌⠁ ⠋⠑⠇⠊⠵ ⠉⠁⠗⠙⠊⠇⠇⠕ ⠽ ⠅⠊⠺⠊⠲ ⠘⠇⠁ ⠉⠊⠛⠳⠑⠻⠁ ⠞⠕⠉⠁⠃⠁ ⠑⠇ ⠎⠁⠭⠕⠋⠬⠝⠲ ⠖⠘⠁⠻⠕⠖"
   - - "Jove xef, porti whisky amb quinze glaçons d’hidrogen, coi! Col·lega, però, cançó."
-    - "⠘⠚⠕⠧⠑ ⠭⠑⠋⠂⠏⠕⠗⠞⠊ ⠺⠓⠊⠎⠅⠽ ⠁⠍⠃ ⠟⠥⠊⠝⠵⠑ ⠛⠇⠁⠯⠕⠝⠎ ⠙⠄⠓⠊⠙⠗⠕⠛⠑⠝⠂⠉⠕⠊⠖ ⠘⠉⠕⠇⠰⠇⠑⠛⠁⠂⠏⠑⠗⠬⠂⠉⠁⠝⠯⠬⠲"
+    - "⠘⠚⠕⠧⠑ ⠭⠑⠋⠂⠏⠕⠗⠞⠊ ⠺⠓⠊⠎⠅⠽ ⠁⠍⠃ ⠟⠥⠊⠝⠵⠑ ⠛⠇⠁⠯⠕⠝⠎ ⠙⠄⠓⠊⠙⠗⠕⠛⠑⠝⠂⠉⠕⠊⠖ ⠘⠉⠕⠇⠄⠇⠑⠛⠁⠂⠏⠑⠗⠬⠂⠉⠁⠝⠯⠬⠲"
   - - "Luís argüia à Júlia que «brações, fé, chá, óxido, pôr, zângão» eram palavras do português. Ações, você, câmara."
     - "⠘⠇⠥⠌⠎ ⠁⠗⠛⠳⠊⠁ ⠷ ⠘⠚⠾⠇⠊⠁ ⠟⠥⠑ ⠦⠃⠗⠁⠯⠪⠑⠎⠂⠋⠿⠂⠉⠓⠡⠂⠬⠭⠊⠙⠕⠂⠏⠹⠗⠂⠵⠡⠝⠛⠜⠕⠴ ⠑⠗⠁⠍ ⠏⠁⠇⠁⠧⠗⠁⠎ ⠙⠕ ⠏⠕⠗⠞⠥⠛⠥⠣⠎⠲ ⠘⠁⠯⠪⠑⠎⠂⠧⠕⠉⠣⠂⠉⠡⠍⠁⠗⠁⠲"
   - - "Quel vituperabile xenofobo zelante assaggia il whisky ed esclama: alleluja! Perché così, già, più."
@@ -126,9 +126,41 @@ tests:
   # Vulgar fractions: numerator in upper digits, denominator in lower digits
   - - "½ ⅓ ⅛"
     - "⠼⠁⠆ ⠼⠁⠒ ⠼⠁⠦"
-  # Plus between two terms: a space before it and none after it
+  # Maths signs between two terms: a space before them and none after them;
+  # multiplication (× or ·) is dot 3 without spaces
   - - "2+3, 2 + 3 і (2+3)+4"
     - "⠼⠃ ⠖⠼⠉⠂ ⠼⠃ ⠖⠼⠉ ⠽ ⠣⠼⠃ ⠖⠼⠉⠜ ⠖⠼⠙"
+  - - "2+3=5, 2 × 3, 2 · 3 і (2+3)·4"
+    - "⠼⠃ ⠖⠼⠉ ⠶⠼⠑⠂ ⠼⠃⠄⠼⠉⠂ ⠼⠃⠄⠼⠉ ⠽ ⠣⠼⠃ ⠖⠼⠉⠜⠄⠼⠙"
+  # A middle dot between words is a separator and keeps its spaces
+  - - "Головна · Про нас"
+    - "⠘⠛⠕⠇⠕⠺⠝⠁ ⠄ ⠘⠏⠗⠕ ⠝⠁⠎"
+  # Division: a colon with spaces around it between numbers or brackets is
+  # 256 with a space before it; a colon without spaces stays 25; ÷ is 156
+  - - "8 : 2 = 4, 10:30 і (2 + 4) : 3"
+    - "⠼⠓ ⠲⠼⠃ ⠶⠼⠙⠂ ⠼⠁⠚⠒⠼⠉⠚ ⠽ ⠣⠼⠃ ⠖⠼⠙⠜ ⠲⠼⠉"
+  - - "6 ÷ 2"
+    - "⠼⠋ ⠱⠼⠃"
+  # Slash 34; before a sign whose cell is a lowered digit it is 6-34
+  - - "1/2, км/год і ua/?s"
+    - "⠼⠁⠌⠼⠃⠂ ⠅⠍⠌⠛⠕⠙ ⠽ ⠥⠁⠠⠌⠢⠎"
+  # Upper index: 34 and a lowered digit; lower index: 16 and a lowered digit
+  - - "x², м³, 2⁴ і x₁"
+    - "⠭⠌⠆⠂⠍⠌⠒⠂⠼⠃⠌⠲ ⠽ ⠭⠡⠂"
+  # Percent: number sign, zero, lowered zero, right after the number
+  - - "15%, 50 % і 5‰"
+    - "⠼⠁⠑⠼⠚⠴⠂⠼⠑⠚⠼⠚⠴ ⠽ ⠼⠑⠼⠚⠴⠴"
+  # Root 146-156 with the closing sign 1456 after the number
+  - - "√16 + 2 і √2,25"
+    - "⠩⠱⠼⠁⠋⠹ ⠖⠼⠃ ⠽ ⠩⠱⠼⠃⠂⠃⠑⠹"
+  # Less than and greater than: a space before and after the sign
+  - - "a<b і 5 > 3"
+    - "⠁ ⠪ ⠃ ⠽ ⠼⠑ ⠕ ⠼⠉"
+  - - "∞, AB ⊥ CD, ∠ABC, x ∈ A"
+    - "⠻⠂⠘⠘⠁⠃ ⠼⠄ ⠘⠘⠉⠙⠂⠸⠪⠘⠘⠁⠃⠉⠂⠭ ⠐⠪ ⠘⠁"
+  # Minus at the start or after a bracket, and the hyphen, keep their spacing
+  - - "−5, (−3), 2−3 і 1990-2000"
+    - "⠤⠼⠑⠂ ⠣⠤⠼⠉⠜⠂⠼⠃ ⠤⠼⠉ ⠽ ⠼⠁⠊⠊⠚⠤⠼⠃⠚⠚⠚"
   # A plus that is not between two terms keeps its spacing
   - - "тел. +380, 18+ і C++"
     - "⠞⠑⠇⠲ ⠖⠼⠉⠓⠚⠂ ⠼⠁⠓⠖ ⠽ ⠘⠉⠖⠖"
@@ -180,7 +212,7 @@ tests:
   - - "⠡⠇⠅⠁ ⠇⠡⠝ ⠏⠗⠊⠡⠍"
     - "йолка льон прийом"
   # Other cells without a meaning produce nothing
-  - - "⠁⠌⠁⠿⠁"
+  - - "⠁⠰⠁⠿⠁"
     - "ааа"
   # Parentheses typed with dot 6 before them; 345 typed alone stays є
   - - "⠠⠣⠞⠑⠎⠞⠠⠜ ⠽ ⠞⠺⠕⠜ ⠜"
@@ -193,19 +225,37 @@ tests:
     - "((1)) (синє) В.Є."
   # 235 after a space and written together with what follows is a plus;
   # right after a word, a number or a sign it is an exclamation mark
-  - - "⠼⠃ ⠖⠼⠉ ⠰⠶ ⠼⠑ ⠞⠑⠇⠲ ⠖⠼⠉⠓⠚"
-    - "2 +3 = 5 тел. +380"
-  - - "⠘⠞⠁⠅⠖ ⠼⠑⠖ ⠰⠶ ⠼⠁⠃⠚ ⠣⠠⠝ ⠖⠼⠁⠜⠖"
-    - "Так! 5! = 120 (n +1)!"
-  # Signs that use these cells are kept
-  - - "⠼⠁⠠⠌⠼⠃"
-    - "1/2"
-  - - "⠬ ⠼⠑⠂ ⠍⠬⠆"
-    - "§ 5, м²"
+  - - "⠼⠃ ⠖⠼⠉ ⠶⠼⠑ ⠞⠑⠇⠲ ⠖⠼⠉⠓⠚"
+    - "2 +3 =5 тел. +380"
+  - - "⠘⠞⠁⠅⠖ ⠼⠑⠖ ⠶⠼⠁⠃⠚ ⠣⠠⠝ ⠖⠼⠁⠜⠖ ⠣⠖⠜"
+    - "Так! 5! =120 (n +1)! (!)"
+  # 235 right after an opening bracket: a plus before a number, else !
+  - - "⠣⠖⠼⠑⠜ ⠣⠖⠜"
+    - "(+5) (!)"
+  # 3 after a digit or a closing bracket is the multiplication dot, after a
+  # letter the apostrophe
+  - - "⠼⠃⠄⠼⠉ ⠣⠼⠃ ⠖⠼⠉⠜⠄⠼⠙ ⠏⠄⠫⠞⠾"
+    - "2·3 (2 +3)·4 п'ять"
+  # 256 after a space and before a number is the division sign (a colon),
+  # otherwise a full stop
+  - - "⠼⠓ ⠲⠼⠃ ⠶⠼⠙ ⠞⠁⠅⠲ ⠲⠲⠲⠞⠁⠅"
+    - "8 :2 =4 так. ...так"
+  # 34 is a slash; 6-34 is always a slash
+  - - "⠼⠁⠌⠼⠃ ⠅⠍⠌⠛⠕⠙ ⠼⠁⠠⠌⠼⠃"
+    - "1/2 км/год 1/2"
+  # 34 and a lowered digit right after a letter or a digit is an upper index
+  - - "⠬ ⠼⠑⠂ ⠍⠌⠆ ⠼⠃⠌⠒"
+    - "§ 5, м² 2³"
+  - - "⠙⠊⠗ ⠌⠢"
+    - "дир /?"
+  # Percent: 3456-245-356, or 3456-356
+  - - "⠼⠁⠑⠼⠚⠴ ⠼⠁⠑⠼⠴"
+    - "15% 15%"
   - - "⠼⠃⠰⠢⠼⠉"
     - "2^3"
-  - - "⠼⠃ ⠰⠖ ⠼⠉ ⠰⠶ ⠼⠑"
-    - "2 + 3 = 5"
+  # Dots 56 typed out of habit before a maths sign are dropped
+  - - "⠼⠃ ⠰⠖⠼⠉ ⠰⠶⠼⠑"
+    - "2 +3 =5"
   - - "⠦⠞⠁⠅⠴"
     - "«так»"
 

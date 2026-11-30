@@ -68,19 +68,28 @@
 #    and as Russian and Belarusian braille still write them.
 #  - No space after a comma or a semicolon, as in uk.utb.
 #
-#  PUNCTUATION RULE:
-#  Dots 126 for '(' and 345 for ')' are kept. ')' shares 345 with 'є' and
-#  '+' shares 235 with '!', so on a braille keyboard:
-#  - 6-345 always gives ')' and 6-126 always gives '(', like square
-#    brackets (6-12356 / 6-23456); 126 typed alone also gives '('.
+#  PUNCTUATION AND MATHS SIGNS:
+#  Dots 126 for '(' and 345 for ')' are kept, in text and in maths alike.
+#  Maths signs follow the notation used in Ukrainian schools for the
+#  blind (based on the Marburg system): + 235, = 2356, minus 36,
+#  multiplication dot 3, division 256, slash 34, percent 3456-245-356,
+#  upper index 34 and lower index 16 followed by a lowered digit.
+#  Several of these cells are also punctuation marks or letters:
+#  ')' is 345 like 'є', '+' is 235 like '!', the multiplication dot is 3
+#  like the apostrophe, division is 256 like the full stop. They are told
+#  apart by spacing and by what stands before them, as a reader does:
+#  - + = and the division sign are written with a space before them and
+#    none after them (2 +3 =5, 8 :2); punctuation never has a space
+#    before it. The multiplication dot is written without spaces (2·3).
+#  - On a braille keyboard 235 right after a space gives '+', right after
+#    a word or a number '!'; 256 right after a space and before a number
+#    gives ':' (division), otherwise '.'; 3 right after a digit gives the
+#    multiplication dot, after a letter the apostrophe.
 #  - 345 typed alone gives ')' right after a digit, a Latin letter or a
 #    sign such as % ° ! ? . » or another bracket. After a Ukrainian letter
-#    it stays 'є', so there ')' is typed as 6-345.
-#  - A plus between two terms is written with a space before it and none
-#    after it (2 +3), as in Ukrainian braille practice. 235 after a space
-#    and written together with what follows gives '+'; 235 right after a
-#    word, a number or a sign gives '!'. 56-235 always gives '+'.
-#  Details: section PLUS SIGN AND CLOSING PARENTHESIS below.
+#    it stays 'є', so there ')' is typed as 6-345. 6-345 always gives ')',
+#    6-126 always '(' and 6-34 always '/'.
+#  Details: section MATHS SIGNS AND CLOSING PARENTHESIS below.
 #
 #  ASYMMETRIC BACK-TRANSLATION (The Perkins Priority Rule):
 #  All foreign characters use 'noback'. Typing on a 6-key braille keyboard
@@ -220,7 +229,8 @@ nofor punctuation ( 6-126        # ( typed on a braille keyboard
 nofor punctuation ) 6-345        # ) typed on a braille keyboard (345 alone = є)
 sign * 35                        # 42
 punctuation - 36                 # 45
-math / 6-34                      # 47
+math / 34                        # 47 slash
+nofor math / 6-34                # / typed with dot 6 before it: always a slash
 punctuation : 25                 # 58
 punctuation ; 23                 # 59
 punctuation ? 26                 # 63
@@ -262,7 +272,7 @@ noback punctuation \x00ad 36     # soft hyphen
 noback punctuation \x2026 256-256-256  # … ellipsis
 noback punctuation \x00a1 235    # ¡ (Spanish, same as !)
 noback punctuation \x00bf 26     # ¿ (Spanish, same as ?)
-noback sign \x00b7 56            # · middle dot (Catalan l·l)
+noback math \x00b7 3             # · multiplication dot; Catalan l·l
 sign \x2022 56-35                # • bullet
 sign \x00a7 346                  # § section sign
 noback sign \x00b6 6-1234-345    # ¶ pilcrow
@@ -540,28 +550,44 @@ base uppercase \x040c \x045c       # Ќ
 #  GENERAL MATH SYMBOLS
 # =====================================================================
 
+# Notation of Ukrainian schools for the blind (Marburg system).
+# On a braille keyboard these signs are typed with the same cells; how
+# they are told apart from ! - ' . / is described in the section
+# MATHS SIGNS AND CLOSING PARENTHESIS.
 noback math + 235
-nofor math + 56-235
-noback math \x2212 36            # − minus
-nofor math \x2212 56-36
+noback math \x2212 36            # − minus (typed as 36, gives the hyphen-minus -)
 noback math = 2356
-nofor math = 56-2356
-noback math \x00d7 3             # × multiply
-nofor math \x00d7 56-3
-noback math \x00f7 256           # ÷ divide
-nofor math \x00f7 56-256
+noback math \x00d7 3             # × written as the multiplication dot
+noback math \x22c5 3             # ⋅ dot operator
+noback math \x2219 3             # ∙ bullet operator
+noback math \x2236 256           # ∶ division; also made from " : " between numbers
+noback math \x00f7 156           # ÷ (not used in Ukrainian textbooks)
 noback math \x00b1 235-36        # ±
 noback math > 135
 noback math < 246
 noback math \x2265 135-2356      # ≥
 noback math \x2264 246-2356      # ≤
 noback math \x2260 23456         # ≠
-math % 3456-356
-noback math \x2030 3456-356-356  # ‰
+# Percent: number sign, zero, lowered zero. 3456-356 typed on a braille
+# keyboard also gives %.
+math % 3456-245-356
+nofor math % 3456-356
+noback math \x2030 3456-245-356-356  # ‰
 noback math \x2116 1345          # №
 noback math \x2248 26-26         # ≈
+noback math \x223c 26            # ∼ similar to
 math \x00b0 46-356               # °
 noback math \x2103 46-356-46-14  # ℃
+noback math \x221e 12456         # ∞
+noback math \x221a 146-156       # √ root (after a number the closing sign 1456 is added)
+noback math \x22a5 3456-3        # ⊥ perpendicular
+noback math \x2225 456-456       # ∥ parallel
+noback math \x2220 456-246       # ∠ angle
+noback math \x25b3 456-145       # △ triangle
+noback math \x2312 456-345       # ⌒ arc
+noback math \x25e1 456-345       # ◡ arc
+noback math \x2208 5-246         # ∈ element of
+noback math \x2209 45-246        # ∉ not an element of
 noback math \x00bd 3456-1-23     # ½
 noback math \x00bc 3456-1-256    # ¼
 noback math \x00be 3456-14-256   # ¾
@@ -581,11 +607,35 @@ noback math \x215b 3456-1-236        # ⅛
 noback math \x215c 3456-14-236       # ⅜
 noback math \x215d 3456-15-236       # ⅝
 noback math \x215e 3456-1245-236     # ⅞
-noback math \x2044 6-34             # ⁄ fraction slash, written as /
+noback math \x2044 34               # ⁄ fraction slash, written as /
+noback math \x2215 6-34             # ∕ slash with dot 6 (see MATHS SIGNS, FORWARD TRANSLATION)
 noback sign \x00b5 56-134        # µ micro
-math \x00b9 346-2                # ¹ superscript = upper index 346 + lowered digit
-math \x00b2 346-23               # ² (m², km²)
-math \x00b3 346-25               # ³ (m³)
+# Upper index (power): sign 34, then the digit lowered (m² = 134-34-23).
+# Without the sign a lowered digit would read as a fraction.
+math \x00b9 34-2                 # ¹
+math \x00b2 34-23                # ² (m², km², x²)
+math \x00b3 34-25                # ³ (m³)
+math \x2074 34-256               # ⁴
+math \x2075 34-26                # ⁵
+math \x2076 34-235               # ⁶
+math \x2077 34-2356              # ⁷
+math \x2078 34-236               # ⁸
+math \x2079 34-35                # ⁹
+math \x2070 34-356               # ⁰
+noback math \x207f 34-1345-1456  # ⁿ: a letter as the exponent is closed with 1456
+# Lower index: sign 16, then the digit lowered (x₁ = 1346-16-2). Reading
+# only: on a braille keyboard 16 gives "йо" (see CELLS WITHOUT A UKRAINIAN
+# LETTER).
+noback math \x2081 16-2          # ₁
+noback math \x2082 16-23         # ₂
+noback math \x2083 16-25         # ₃
+noback math \x2084 16-256        # ₄
+noback math \x2085 16-26         # ₅
+noback math \x2086 16-235        # ₆
+noback math \x2087 16-2356       # ₇
+noback math \x2088 16-236        # ₈
+noback math \x2089 16-35         # ₉
+noback math \x2080 16-356        # ₀
 
 # Arrows
 noback math \x2190 246-25        # ←
@@ -707,41 +757,144 @@ nofor correct ";"$s[$s] ?
 nofor endnum ;\s 23
 
 # =====================================================================
-#  PLUS SIGN AND CLOSING PARENTHESIS
+#  MATHS SIGNS AND CLOSING PARENTHESIS
 # =====================================================================
-# The plus sign (235) is the same cell as the exclamation mark, and the
-# closing parenthesis (345) is the same cell as the letter є. The rules
-# below tell them apart by spacing and context, so that in most cases
-# no extra dot is needed on a braille keyboard. Typing with dot 6 or
-# dots 56 before the sign always works: 6-345 is always ')', 56-235 is
-# always '+'.
+# The plus sign (235) is the same cell as the exclamation mark, the
+# multiplication dot (3) the same as the apostrophe, the division sign
+# (256) the same as the full stop, and the closing parenthesis (345) the
+# same cell as the letter є. The rules below tell them apart by spacing
+# and context, as in Ukrainian braille practice, so that no extra dots
+# are needed on a braille keyboard.
+# Minus and hyphen are the same cell (36) and the same character in
+# typed text (-), so they need no rule. 6-345 always gives ')'.
 
-attribute ukoperand 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ([{\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
-attribute ukoperandend 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3!\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
-attribute ukparenbefore 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3!?.\x00bb\x201c\x201d\x2026\x0022
+attribute ukoperand 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ([{\x221a\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+attribute ukoperandend 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3\x2074\x2075\x2076\x2077\x2078\x2079\x2070\x2081\x2082\x2083\x2084\x2085\x2086\x2087\x2088\x2089\x2080!\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+attribute ukmathsign +=\x2212\x00f7\x00b1
+attribute uktimesbefore 0123456789)]}
+attribute ukparenbefore 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3\x2074\x2075\x2076\x2077\x2078\x2079\x2070!?.\x00bb\x201c\x201d\x2026\x0022
+attribute ukopdigitbr 0123456789([{
+attribute ukopenbr ([{
+attribute uklowered ,;:.?!=*+~\x00ab\x00bb\x0022\x201c\x201d\x201e
 
-# PLUS SIGN
-# Braille practice: when the plus stands between two terms, a space is
-# written before it and none after it: 2+3 and 2 + 3 -> 2 +3, a+b -> a +b,
-# (2+3)+4 -> (2 +3) +4. A plus that is not between two terms (18+, +380)
-# keeps its spacing.
-noback correct %ukoperandend[]"+"%ukoperand "\s"
-noback correct %ukoperandend$s"+"[$s]%ukoperand ?
-# An exclamation mark is never written after a space, so in
-# back-translation 235 after a space (or at the start of the text) and
-# written together with what follows is a plus: 2 +3, тел. +380, +5.
-# 235 written right after a word, a number or a sign is an exclamation
-# mark: Так!, 5! (factorial), 5! = 120.
-nofor correct $s["!"]%ukoperand "+"
-nofor correct `["!"]%ukoperand "+"
+# MATHS SIGNS, FORWARD TRANSLATION
+# Braille practice: + = ÷ ± and the minus sign − between two terms are
+# written with a space before them and none after them:
+# 2+3=5 and 2 + 3 = 5 -> 2 +3 =5, a+b -> a +b.
+# The space before the sign shows that it is a maths sign and not
+# punctuation. A sign that is not between two terms keeps its spacing:
+# +380, 18+, C++, (−3), −5 at the start of a line. The hyphen-minus '-'
+# is not changed, because in print it is also a hyphen (1990-2000,
+# по-українськи).
+noback correct %ukoperandend[]%ukmathsign%ukoperand "\s"
+noback correct %ukoperandend$s%ukmathsign[$s]%ukoperand ?
+# Division: a colon with spaces around it between numbers or brackets
+# (8 : 2, (2 + 4) : 3) is the division sign 256 with a space before it
+# and none after it. A colon without spaces stays a colon (10:30, 2:1).
+noback correct %uktimesbefore$s[":"$s]%ukopdigitbr "\x2236"
+# Multiplication is written with dot 3 and without spaces: 2 × 3 and
+# 2 · 3 -> 2·3. The middle dot loses its spaces only next to a number or
+# a bracket, because between words it is also used as a separator.
+noback correct [$s]"\x00d7" ?
+noback correct "\x00d7"[$s] ?
+noback correct [$s]"\x22c5" ?
+noback correct "\x22c5"[$s] ?
+noback correct [$s]"\x2219" ?
+noback correct "\x2219"[$s] ?
+noback correct %uktimesbefore[$s"\x00b7"$s] "\x00b7"
+noback correct %uktimesbefore[$s"\x00b7"] "\x00b7"
+noback correct %uktimesbefore["\x00b7"$s] "\x00b7"
+noback correct [$s"\x00b7"$s]%ukopdigitbr "\x00b7"
+noback correct [$s"\x00b7"]%ukopdigitbr "\x00b7"
+noback correct ["\x00b7"$s]%ukopdigitbr "\x00b7"
+# Less than and greater than between two terms: a space before and after
+# the sign (their cells 246 and 135 are also letters).
+noback correct %ukoperandend["<"]%ukoperand "\s<\s"
+noback correct %ukoperandend$s["<"]%ukoperand "<\s"
+noback correct %ukoperandend["<"]$s%ukoperand "\s<"
+noback correct %ukoperandend[">"]%ukoperand "\s>\s"
+noback correct %ukoperandend$s[">"]%ukoperand ">\s"
+noback correct %ukoperandend[">"]$s%ukoperand "\s>"
+# Percent and per mille are written right after the number: 50 % -> 50%.
+noback correct $D[$s]"%" ?
+noback correct $D[$s]"\x2030" ?
+# A slash right before a comma, a full stop or another sign whose cell is
+# a lowered digit would read as an upper index (ua/? as ua⁵), so there it
+# is written with dot 6 before it (6-34).
+noback correct %ukoperandend["/"]%uklowered "\x2215"
+# Root: after the number under the root the closing sign 1456 is added
+# (√16 = 146-156, 3456-1-124, 1456).
+noback pass2 @146-156-3456$D1-20@2$D1-20[] @1456
+noback pass2 @146-156-3456$D1-20[] @1456
+
+# MATHS SIGNS, BACK-TRANSLATION
+# Screen readers such as NVDA back-translate the current word after each
+# typed cell, send only the new characters and never change characters
+# already sent. So these rules only look at what comes BEFORE a cell. A
+# few cells cannot be decided before the next cell is typed; such a cell
+# gives nothing while it is the last one (it is shown as pending, like a
+# number sign) and is decided by the following cell or space:
+#   235 right after a space or at the start of the text is a plus
+#       (2 +3, тел. +380); right after a word, a number or a sign it is an
+#       exclamation mark: Так!, 5! (factorial), 5! =120, (n +1)!. Right
+#       after an opening bracket it waits: (+5) but (!).
+#   256 at the start of a word waits: before a number or a bracket it is
+#       the division sign and gives a colon (8 :2), otherwise a full stop
+#       (...так, .txt). Anywhere else it is a full stop.
+#   3 right after a digit or a closing bracket is the multiplication dot:
+#       2·3, (2 +3)·4; after a letter it is an apostrophe: п'ять.
+#   34 waits: before a lowered digit it is the upper index sign (м², x³),
+#       unless it stands right after a space or at the start of the text;
+#       otherwise it is a slash (км/год, 1/2). 6-34 is always a slash.
+#   3456-245 right after a number waits for the lowered zero of the
+#       percent sign (15%).
+#   4 waits for the letter of a currency sign (4-1245 ₴, 4-145 $).
+#   2356 is always =, 36 is always the hyphen-minus -.
+# A waiting cell is decided when the next cell or a space is typed. If
+# Enter is pressed right after it, it is lost; a slash at the very end
+# can be typed as 6-34.
+nofor correct $s["!"] "+"
+nofor correct `["!"] "+"
+nofor correct %ukopenbr["!"]~ ?
+nofor correct %ukopenbr["!"]%ukoperand "+"
+nofor correct `["."]~ ?
+nofor correct `["."]%ukopdigitbr ":"
+nofor correct $s["."]%ukopdigitbr ":"
+nofor correct %uktimesbefore["'"] "\x00b7"
+nofor correct ["`"]~ ?
+# An upper index needs a base before it; right after a space or at the
+# start of the text 34 was a slash (dir /?).
+nofor correct $s["\x00b9"] "/,"
+nofor correct $s["\x00b2"] "/;"
+nofor correct $s["\x00b3"] "/:"
+nofor correct $s["\x2074"] "/."
+nofor correct $s["\x2075"] "/?"
+nofor correct $s["\x2076"] "/!"
+nofor correct $s["\x2077"] "/="
+nofor correct $s["\x2078"] "/\x00ab"
+nofor correct $s["\x2079"] "/*"
+nofor correct $s["\x2070"] "/\x00bb"
+nofor correct `["\x00b9"] "/,"
+nofor correct `["\x00b2"] "/;"
+nofor correct `["\x00b3"] "/:"
+nofor correct `["\x2074"] "/."
+nofor correct `["\x2075"] "/?"
+nofor correct `["\x2076"] "/!"
+nofor correct `["\x2077"] "/="
+nofor correct `["\x2078"] "/\x00ab"
+nofor correct `["\x2079"] "/*"
+nofor correct `["\x2070"] "/\x00bb"
 
 # CLOSING PARENTHESIS
 # In back-translation 345 is a closing parenthesis, not є, when it comes
-# right after a digit, a Latin letter, % ° ¹ ² ³ ! ? . … or a closing
-# quotation mark, or after another closing bracket: (2 +3), f(x), 1) пункт,
-# (2024), (5%), (чому?), (і т.д.), («так»). After a Ukrainian letter
-# 345 stays є (моє, синє), so there a closing parenthesis is typed as
-# 6-345. A capital Є (45-345) is never changed.
+# right after a digit, a Latin letter, % ° an upper index ! ? . … or a
+# closing quotation mark, or after another closing bracket: (2 +3), f(x),
+# 1) пункт, (2024), (5%), (чому?), (і т.д.), («так»). After a Ukrainian
+# letter 345 stays є (моє, синє), so there a closing parenthesis is typed
+# as 6-345. A capital Є (45-345) is never changed.
+# A closing parenthesis typed as 345 and followed by the multiplication
+# dot (3): (2 +3)·4.
+nofor correct %ukparenbefore["є'"] ")\x00b7"
 nofor correct %ukparenbefore["єєєє"] "))))"
 nofor correct %ukparenbefore["єєє"] ")))"
 nofor correct %ukparenbefore["єє"] "))"
@@ -887,20 +1040,30 @@ nofor always ш\x044c\x043e 156-16
 nofor always щ\x044c\x043e 1346-16
 nofor always = 2356                  # equals sign, as in forward translation
 
-# Cells without a meaning of their own (34, 56, 123456) typed alone
-# give nothing. Signs that begin with them are kept first, so that
-# a slash (6-34) or a mathematical sign typed with 56 is not broken.
-nofor pass2 @6-34 @6-34              # /
+# Cells without a meaning of their own (56, 123456) typed alone give
+# nothing. Signs that begin with them are kept first, so that ^ (56-26)
+# and • (56-35) are not broken. Dots 56 typed out of habit before + − =
+# (as in Duxbury or the Russian table) are dropped, and the sign is read
+# by spacing and context.
+nofor pass2 @6-34 @6-34              # / typed with dot 6
 nofor pass2 @56-26 @56-26            # ^
 nofor pass2 @56-35 @56-35            # •
-nofor pass2 @56-235 @56-235          # +
-nofor pass2 @56-36 @56-36            # −
-nofor pass2 @56-2356 @56-2356        # =
-nofor pass2 @56-3 @56-3              # ×
-nofor pass2 @56-256 @56-256          # ÷
-nofor pass2 @34 ?
 nofor pass2 @56 ?
 nofor pass2 @123456 ?
+# Cells that wait for the next cell (see MATHS SIGNS, BACK-TRANSLATION):
+# 34 typed last (slash or upper index sign), and number sign + zero typed
+# last right after a digit (the beginning of the percent sign).
+nofor pass2 [@34]~ ?
+nofor pass2 @1[@3456-245]~ ?
+nofor pass2 @12[@3456-245]~ ?
+nofor pass2 @14[@3456-245]~ ?
+nofor pass2 @145[@3456-245]~ ?
+nofor pass2 @15[@3456-245]~ ?
+nofor pass2 @124[@3456-245]~ ?
+nofor pass2 @1245[@3456-245]~ ?
+nofor pass2 @125[@3456-245]~ ?
+nofor pass2 @24[@3456-245]~ ?
+nofor pass2 @245[@3456-245]~ ?
 
 
 # Standard tables at the end
