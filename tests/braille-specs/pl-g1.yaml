@@ -1,6 +1,7 @@
 # Based on http://liblouis.io/braille-specs/polish
 #
 # Copyright © 2019-2021 by Łukasz Golonka <lukasz.golonka@mailbox.org>
+# Copyright © 2026 by paoscripts <https://github.com/paoscripts>
 #
 # Copying and distribution of this file, with or without modification,
 # are permitted in any medium without royalty provided the copyright
@@ -35,6 +36,8 @@ tests:
   - ["22$","⠼⠃⠃⠈⠙"]
   # percent sign
   - ["22%","⠼⠃⠃⠼⠚⠴"]
+  - [euro, ⠑⠥⠗⠕]
+  - ["...", ⠄⠄⠄]
 flags: {testmode: forward}
 tests:
   # apostrophe
