@@ -17,6 +17,7 @@
 #  The BRLTTY Team
 #
 #  Copyright (C) 2018, 2026 Juan Pablo Bello
+#  Copyright (C) 2026 by guiador <https://github.com/guiador>
 #
 #  Other contributors: Carlos Monge (providing sources), Bert Frees (aid in table development)
 #
@@ -93,16 +94,13 @@ include es-g1.ctb
 
 multind 56 letsign capsletter 
 
-# emphasis start and end
-
-emphclass italic
-emphclass underline
-emphclass bold
-
+# emphasis start and end (emphclasses inherited from es-g1.ctb)
 begemph bold 5-35
 endemph bold 5-35
 begemph italic 5-35
 endemph italic 5-35
+begemph underline 5-35
+endemph underline 5-35
 
 # Contractions made of signs in the lower part of the cell
 
@@ -139,16 +137,16 @@ lowercase w 2456b
 
 # Then we define a class and a swap set. The class is needed to make the negations work.
 # (does not work with only the swapdd rule: is this a bug?)
-attribute kw kw # this is the 1st class defined in this table, so we can also use $w instead of %kw
+attribute kw kw # this is the 1st class defined in this table, so we can also use $x instead of %kw
 # The swap set is needed for the rule that removes the virtual dots.
 swapdd kw 13b,2456b 13,2456
 # We are using the same name for both because we can.
 
 # In a first pass we add the dot 5.
 noback pass2 _$s[%kw] @5*
-noback pass2 _$s[!$ws.%kw] @5* # !$ws means "anything but a K, W or SPACE"
+noback pass2 _$s[!$xs.%kw] @5* # !$xs means "anything but a K, W or SPACE"
 noback pass2 `[%kw] @5*
-noback pass2 `[!$ws.%kw] @5*
+noback pass2 `[!$xs.%kw] @5*
 
 # In a second pass we remove the virtual dots.
 noback pass3 %kw %kw
