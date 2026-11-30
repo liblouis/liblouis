@@ -4,7 +4,9 @@
 #
 # The back-translator does not (yet) use the mode to select characters, so
 # the indicators are simply dropped. They are only recognized next to a cell
-# that can represent a character of the mode. See
+# that can represent a character of the mode: the following cell for begin
+# indicators, modeletter and "endmodephrase before" (which is placed before the
+# last word), the preceding cell for the other end indicators. See
 # https://github.com/liblouis/liblouis/issues/2106 and
 # https://github.com/liblouis/liblouis/issues/2079
 
@@ -60,3 +62,40 @@ tests:
   - - begmodeword not followed by a mode character
     - ⠘⠉
     - "\\\\45/c"
+  # Only the cell the indicator applies to counts, not the cell on the other side
+  - - modeletter preceded but not followed by a mode character
+    - ⠁⠈⠉
+    - "a\\\\4/c"
+  - - begmode preceded but not followed by a mode character
+    - ⠁⠨⠉
+    - "a\\\\46/c"
+  - - endmodeword followed but not preceded by a mode character
+    - ⠉⠸⠁
+    - "c\\\\456/a"
+  - - endmode followed but not preceded by a mode character
+    - ⠉⠐⠁
+    - "c\\\\5/a"
+  - - endmodephrase after not preceded by a mode character
+    - ⠁⠀⠉⠠⠠
+    - "a c\\\\6/\\\\6/"
+
+# endmodephrase before is placed before the last word of the phrase, so it is
+# recognized when followed by a mode character
+table: |
+  include tables/spaces.uti
+  lowercase a 1
+  lowercase b 12
+  lowercase а 1
+  lowercase б 12
+  lowercase c 14
+  attribute cyrillic аб
+  begmodephrase cyrillic 56-56
+  endmodephrase cyrillic before 6-6
+flags: {testmode: backward}
+tests:
+  - - endmodephrase before
+    - ⠰⠰⠁⠀⠃⠀⠠⠠⠁
+    - a b a
+  - - endmodephrase before preceded but not followed by a mode character
+    - ⠁⠠⠠⠉
+    - "a\\\\6/\\\\6/c"
