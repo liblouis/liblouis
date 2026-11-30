@@ -149,13 +149,11 @@ table_files = \
 	es-chess.utb \
 	Es-Es-G0.utb \
 	es-g1.ctb \
-	es-g1.utb \
 	es-g2.ctb \
 	es-math-8dots.utb \
 	es-no.utb \
 	es-new.dis \
 	es-old.dis \
-	es.tbl \
 	et-6dot.utb \
 	et-g0.utb \
 	ethio-g1.ctb \
