@@ -1,0 +1,1072 @@
+# liblouis: Ukrainian literary braille with extended European letter support
+#
+#-index-name: Ukrainian, with capitals, without foreign letter indicators
+#-display-name: Ukrainian braille with indication of capitals and without indication of foreign letters
+#
+#+language: uk
+#+type: literary
+#+dots: 6
+#+contraction: no
+#+direction: both
+#+variant: multi-language
+#
+#-license: LGPLv2.1
+#-maintainer: Sergiy Moskalets <www.trosti.com.ua>
+#-copyright: Sergiy Moskalets
+
+#  Copyright (C) 2026 Sergiy Moskalets <www.trosti.com.ua>
+#
+#  Developed after studying the braille tables of many European
+#  languages and Ukrainian braille practice.
+#
+#  This file is part of liblouis.
+#
+#  liblouis is free software: you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as
+#  published by the Free Software Foundation, either version 2.1 of the
+#  License, or (at your option) any later version.
+#
+#  liblouis is distributed in the hope that it will be useful, but
+#  WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+#  Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public
+#  License along with liblouis. If not, see
+#  <http://www.gnu.org/licenses/>.
+#
+# =====================================================================
+#  DESIGN DECISIONS & LANGUAGE COVERAGE SPECIFICATION:
+# =====================================================================
+#  Native Ukrainian braille is the foundation. European letters are added
+#  with a strict 1:1 Unicode mapping (one code point = one braille form),
+#  so a QWERTY-based display (e.g. Mantis Q40) can read many languages
+#  without switching national profiles.
+#
+#  HOW DOT PATTERNS FOR FOREIGN LETTERS WERE CHOSEN:
+#  1. A letter used by one language gets that language's official dots
+#     (as implemented in the national liblouis tables).
+#  2. A letter shared by several languages (ó, ú, á, č, š ...) gets the
+#     value used by most of them; Polish has priority for ó (346).
+#  3. If the national value would merge two letters of the SAME language,
+#     a collision-free value is used instead (ē, ķ, ļ, ġ, ű).
+#  Remaining unavoidable merges inside one language (6 dots = 63 cells):
+#     CS ú/ů (same sound), SK ď/ô, HR č/ć, LT ę/š, ET õ/ö,
+#     PT á/â, RO ă/â.
+#
+#  WHY A SEPARATE TABLE (differences from uk.utb):
+#  uk.utb is built on ru-litbrl.ctb and follows the Russian conventions:
+#  indicators before Latin (6 / 46) and Greek letters and complex
+#  back-translation rules. uk-eu.utb is meant for Ukrainians in Ukraine
+#  and abroad, to read Ukrainian and the language of the country they
+#  live in with one table, without switching tables, one cell per
+#  character:
+#  - Foreign letters have NO indicators. Latin 'a' and Cyrillic 'а' give
+#    the same cell (1), Latin 'i' and Cyrillic 'и' the same cell (24);
+#    the language is clear from the context.
+#  - Capitals are marked (45, whole word 45-45), as in uk-detailed.utb.
+#  - Parentheses are 126 / 345, as in the first Ukrainian table (2018)
+#    and as Russian and Belarusian braille still write them.
+#  - No space after a comma or a semicolon, as in uk.utb.
+#
+#  PUNCTUATION AND MATHS SIGNS:
+#  Dots 126 for '(' and 345 for ')' are kept, in text and in maths alike.
+#  Maths signs follow the notation used in Ukrainian schools for the
+#  blind (based on the Marburg system): + 235, = 2356, minus 36,
+#  multiplication dot 3, division 256, slash 34, percent 3456-245-356,
+#  upper index 34 and lower index 16 followed by a lowered digit.
+#  Several of these cells are also punctuation marks or letters:
+#  ')' is 345 like 'є', '+' is 235 like '!', the multiplication dot is 3
+#  like the apostrophe, division is 256 like the full stop. They are told
+#  apart by spacing and by what stands before them, as a reader does:
+#  - + = and the division sign are written with a space before them and
+#    none after them (2 +3 =5, 8 :2); punctuation never has a space
+#    before it. The multiplication dot is written without spaces (2·3).
+#  - On a braille keyboard 235 right after a space gives '+', right after
+#    a word or a number '!'; 256 right after a space and before a number
+#    gives ':' (division), otherwise '.'; 3 right after a digit gives the
+#    multiplication dot, after a letter the apostrophe.
+#  - 345 typed alone gives ')' right after a digit, a Latin letter or a
+#    sign such as % ° ! ? . » or another bracket. After a Ukrainian letter
+#    it stays 'є', so there ')' is typed as 6-345. 6-345 always gives ')',
+#    6-126 always '(' and 6-34 always '/'.
+#  Details: section MATHS SIGNS AND CLOSING PARENTHESIS below.
+#
+#  ASYMMETRIC BACK-TRANSLATION (The Perkins Priority Rule):
+#  All foreign characters use 'noback'. Typing on a 6-key braille keyboard
+#  always gives native Ukrainian letters. The Ukrainian alphabet is defined
+#  BEFORE punctuation, so 345 = є and 1456 = ї (not ')' and '#').
+#  Latin letters can be typed as in uk.utb: dot 6 before a word gives
+#  lowercase Latin letters until the end of the word, dots 46 a capital
+#  Latin letter. This is needed for passwords, e-mail and web addresses.
+# =====================================================================
+
+# Braille indicators:
+numsign 3456
+
+# Emphasis indication signs:
+emphclass italic
+emphclass underline
+emphclass bold
+begemphword italic 46
+endemphword italic 46
+begemphphrase italic 46
+endemphphrase italic after 46
+begemphword bold 45-456
+endemphword bold 45-456
+begemphphrase bold 45-456
+endemphphrase bold after 45-456
+begemphword underline 456
+endemphword underline 456
+begemphphrase underline 456
+endemphphrase underline after 456
+
+# ----------- Spaces --------------------------------------------------
+include spaces.uti
+replace \x0007 \s
+
+# Compose decomposed Cyrillic letters before translation
+noback correct "\x0438\x0306" "\x0439"   # и + breve = й
+noback correct "\x0418\x0306" "\x0419"   # И + breve = Й
+noback correct "\x0456\x0308" "\x0457"   # і + diaeresis = ї
+noback correct "\x0406\x0308" "\x0407"   # І + diaeresis = Ї
+noback correct "\x0435\x0308" "\x0451"   # е + diaeresis = ё
+noback correct "\x0415\x0308" "\x0401"   # Е + diaeresis = Ё
+noback correct "\x0443\x0306" "\x045e"   # у + breve = ў
+noback correct "\x0423\x0306" "\x040e"   # У + breve = Ў
+
+# =====================================================================
+#  THE ALPHABET (Ukrainian native base) - defined first = wins back-translation
+# =====================================================================
+
+lowercase \x0430 1          # а
+lowercase \x0431 12         # б
+lowercase \x0432 2456       # в
+lowercase \x0433 1245       # г
+lowercase \x0491 12456      # ґ
+lowercase \x0434 145        # д
+lowercase \x0435 15         # е
+lowercase \x0454 345        # є
+lowercase \x0436 245        # ж
+lowercase \x0437 1356       # з
+lowercase \x0438 24         # и
+lowercase \x0456 13456      # і
+lowercase \x0457 1456       # ї
+lowercase \x0439 12346      # й
+lowercase \x043a 13         # к
+lowercase \x043b 123        # л
+lowercase \x043c 134        # м
+lowercase \x043d 1345       # н
+lowercase \x043e 135        # о
+lowercase \x043f 1234       # п
+lowercase \x0440 1235       # р
+lowercase \x0441 234        # с
+lowercase \x0442 2345       # т
+lowercase \x0443 136        # у
+lowercase \x0444 124        # ф
+lowercase \x0445 125        # х
+lowercase \x0446 14         # ц
+lowercase \x0447 12345      # ч
+lowercase \x0448 156        # ш
+lowercase \x0449 1346       # щ
+lowercase \x044c 23456      # ь
+lowercase \x044e 1256       # ю
+lowercase \x044f 1246       # я
+
+base uppercase \x0410 \x0430   # А
+base uppercase \x0411 \x0431   # Б
+base uppercase \x0412 \x0432   # В
+base uppercase \x0413 \x0433   # Г
+base uppercase \x0490 \x0491   # Ґ
+base uppercase \x0414 \x0434   # Д
+base uppercase \x0415 \x0435   # Е
+base uppercase \x0404 \x0454   # Є
+base uppercase \x0416 \x0436   # Ж
+base uppercase \x0417 \x0437   # З
+base uppercase \x0418 \x0438   # И
+base uppercase \x0406 \x0456   # І
+base uppercase \x0407 \x0457   # Ї
+base uppercase \x0419 \x0439   # Й
+base uppercase \x041a \x043a   # К
+base uppercase \x041b \x043b   # Л
+base uppercase \x041c \x043c   # М
+base uppercase \x041d \x043d   # Н
+base uppercase \x041e \x043e   # О
+base uppercase \x041f \x043f   # П
+base uppercase \x0420 \x0440   # Р
+base uppercase \x0421 \x0441   # С
+base uppercase \x0422 \x0442   # Т
+base uppercase \x0423 \x0443   # У
+base uppercase \x0424 \x0444   # Ф
+base uppercase \x0425 \x0445   # Х
+base uppercase \x0426 \x0446   # Ц
+base uppercase \x0427 \x0447   # Ч
+base uppercase \x0428 \x0448   # Ш
+base uppercase \x0429 \x0449   # Щ
+base uppercase \x042c \x044c   # Ь
+base uppercase \x042e \x044e   # Ю
+base uppercase \x042f \x044f   # Я
+
+# Ukrainian apostrophe variants (U+02BC is the officially recommended one)
+noback sign \x02bc 3             # ʼ modifier letter apostrophe
+
+# =====================================================================
+#  PUNCTUATION
+# =====================================================================
+
+punctuation , 2                  # 44 comma
+punctuation . 256                # 46 period
+punctuation ! 235                # 33
+noback punctuation " 236         # 34
+noback prepunc " 236             # opening straight quote
+noback postpunc " 356            # closing straight quote
+sign # 1456                      # 35 (Perkins 1456 = ї)
+sign $ 4-145                     # 36
+sign & 6-12346                   # 38
+punctuation ' 3                  # 39 apostrophe
+punctuation ( 126                # 40
+punctuation ) 345                # 41 (Perkins 345 = є)
+nofor punctuation ( 6-126        # ( typed on a braille keyboard
+nofor punctuation ) 6-345        # ) typed on a braille keyboard (345 alone = є)
+sign * 35                        # 42
+punctuation - 36                 # 45
+math / 34                        # 47 slash
+nofor math / 6-34                # / typed with dot 6 before it: always a slash
+punctuation : 25                 # 58
+punctuation ; 23                 # 59
+punctuation ? 26                 # 63
+sign @ 146                       # 64
+noback punctuation [ 12356       # 91
+nofor punctuation [ 6-12356      # 91
+sign \\ 6-16                     # 92
+noback punctuation ] 23456       # 93
+nofor punctuation ] 6-23456      # 93
+sign ^ 56-26                     # 94 circumflex accent
+sign _ 456                       # 95 underscore
+sign ` 4                         # 96 grave accent
+noback punctuation { 246         # 123
+nofor punctuation { 4-246        # 123
+noback sign | 456                # 124
+nofor sign | 6-456               # 124
+noback punctuation } 135         # 125
+nofor punctuation } 4-135        # 125
+noback sign ~ 26                 # 126 tilde
+
+# Quotation marks, dashes, typography
+punctuation \x00ab 236           # « left guillemet
+punctuation \x00bb 356           # » right guillemet
+noback punctuation \x201e 236    # „ double low-9 quotation mark
+noback punctuation \x201c 236    # “ left double quotation mark
+noback prepunc \x201c 236        # “ opens English quotes “...”
+noback postpunc \x201c 356       # “ closes Ukrainian inner quotes „...“
+noback punctuation \x201d 356    # ” right double quotation mark
+noback punctuation \x201a 236    # ‚ single low-9 quotation mark
+noback punctuation \x2039 236    # ‹ single left angle quotation mark
+noback punctuation \x203a 356    # › single right angle quotation mark
+noback punctuation \x2013 36     # – en dash
+noback punctuation \x2014 36     # — em dash
+noback punctuation \x2012 36     # ‒ figure dash
+noback punctuation \x2015 36     # ― horizontal bar
+noback punctuation \x2010 36     # ‐ hyphen
+noback punctuation \x2011 36     # ‑ non-breaking hyphen
+noback punctuation \x00ad 36     # soft hyphen
+noback punctuation \x2026 256-256-256  # … ellipsis
+noback punctuation \x00a1 235    # ¡ (Spanish, same as !)
+noback punctuation \x00bf 26     # ¿ (Spanish, same as ?)
+noback math \x00b7 3             # · multiplication dot; Catalan l·l
+sign \x2022 56-35                # • bullet
+sign \x00a7 346                  # § section sign
+noback sign \x00b6 6-1234-345    # ¶ pilcrow
+noback sign \x00a9 126-14-345    # © = (c)
+noback sign \x00ae 126-1235-345  # ® = (r)
+noback sign \x2122 126-2345-134-345  # ™ = (tm)
+
+# Currency
+noback sign \x20ac 4-15          # € euro
+noback sign \x00a3 4-123         # £ pound
+noback sign \x00a5 4-13456       # ¥ yen
+sign \x20b4 4-1245               # ₴ hryvnia (also typed on a Perkins keyboard)
+noback sign \x00a2 4-14          # ¢ cent
+
+# =====================================================================
+#  DIGITS AND BASIC LATIN ALPHABET
+# =====================================================================
+
+include litdigits6Dots.uti
+include latinLetterDef6Dots.uti
+
+# =====================================================================
+#  EXTENDED EUROPEAN SUPPORT (Strict 1:1 Unicode Mapping, forward only)
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. German, Danish, Norwegian, Swedish, Finnish (all = national)
+# ---------------------------------------------------------------------
+noback lowercase \x00e4 345        # ä
+noback lowercase \x00e6 345        # æ
+noback lowercase \x00f6 246        # ö
+noback lowercase \x00f8 246        # ø
+noback lowercase \x00fc 1256       # ü
+noback lowercase \x00e5 16         # å
+noback lowercase \x00df 2346       # ß
+
+base uppercase \x00c4 \x00e4       # Ä
+base uppercase \x00c6 \x00e6       # Æ
+base uppercase \x00d6 \x00f6       # Ö
+base uppercase \x00d8 \x00f8       # Ø
+base uppercase \x00dc \x00fc       # Ü
+base uppercase \x00c5 \x00e5       # Å
+base uppercase \x1e9e \x00df       # ẞ
+
+# ---------------------------------------------------------------------
+# 2. Polish (official Polish braille)
+# ---------------------------------------------------------------------
+noback lowercase \x00f3 346        # ó (PL, also ES/PT/IT)
+noback lowercase \x0105 16         # ą
+noback lowercase \x0119 156        # ę
+noback lowercase \x0142 126        # ł
+noback lowercase \x0107 146        # ć
+noback lowercase \x0144 1456       # ń
+noback lowercase \x015b 246        # ś
+noback lowercase \x017a 2346       # ź
+noback lowercase \x017c 12346      # ż
+
+base uppercase \x00d3 \x00f3       # Ó
+base uppercase \x0104 \x0105       # Ą
+base uppercase \x0118 \x0119       # Ę
+base uppercase \x0141 \x0142       # Ł
+base uppercase \x0106 \x0107       # Ć
+base uppercase \x0143 \x0144       # Ń
+base uppercase \x015a \x015b       # Ś
+base uppercase \x0179 \x017a       # Ź
+base uppercase \x017b \x017c       # Ż
+
+# ---------------------------------------------------------------------
+# 3. Czech & Slovak
+# ---------------------------------------------------------------------
+noback lowercase \x00e1 16         # á (CS/SK/IS)
+noback lowercase \x010d 146        # č
+noback lowercase \x010f 1456       # ď
+noback lowercase \x011b 126        # ě
+noback lowercase \x0148 1246       # ň
+noback lowercase \x0159 2456       # ř
+noback lowercase \x0161 156        # š
+noback lowercase \x0165 1256       # ť
+noback lowercase \x00fa 23456      # ú (ES/PT/IT/CA; in CS = ů)
+noback lowercase \x016f 23456      # ů
+noback lowercase \x00fd 12346      # ý
+noback lowercase \x017e 2346       # ž
+noback lowercase \x013e 456        # ľ (Slovak)
+noback lowercase \x013a 46         # ĺ (Slovak)
+noback lowercase \x0155 12356      # ŕ (Slovak)
+
+base uppercase \x00c1 \x00e1       # Á
+base uppercase \x010c \x010d       # Č
+base uppercase \x010e \x010f       # Ď
+base uppercase \x011a \x011b       # Ě
+base uppercase \x0147 \x0148       # Ň
+base uppercase \x0158 \x0159       # Ř
+base uppercase \x0160 \x0161       # Š
+base uppercase \x0164 \x0165       # Ť
+base uppercase \x00da \x00fa       # Ú
+base uppercase \x016e \x016f       # Ů
+base uppercase \x00dd \x00fd       # Ý
+base uppercase \x017d \x017e       # Ž
+base uppercase \x013d \x013e       # Ľ
+base uppercase \x0139 \x013a       # Ĺ
+base uppercase \x0154 \x0155       # Ŕ
+
+# ---------------------------------------------------------------------
+# 4. French, Spanish, Italian, Portuguese, Catalan, Dutch
+# ---------------------------------------------------------------------
+noback lowercase \x00f1 12456      # ñ
+noback lowercase \x00e7 12346      # ç
+noback lowercase \x00e9 123456     # é
+noback lowercase \x00e8 2346       # è
+noback lowercase \x00e0 12356      # à
+noback lowercase \x00ec 34         # ì
+noback lowercase \x00ed 34         # í
+noback lowercase \x00f2 346        # ò
+noback lowercase \x00f9 23456      # ù
+noback lowercase \x00e2 16         # â
+noback lowercase \x00ea 126        # ê
+noback lowercase \x00ee 146        # î
+noback lowercase \x00f4 1456       # ô
+noback lowercase \x00fb 156        # û
+noback lowercase \x00eb 1246       # ë
+noback lowercase \x00ef 12456      # ï
+noback lowercase \x0153 246        # œ
+noback lowercase \x00ff 13456      # ÿ (shown as y)
+noback lowercase \x00e3 345        # ã
+noback lowercase \x00f5 246        # õ
+
+base uppercase \x00d1 \x00f1       # Ñ
+base uppercase \x00c7 \x00e7       # Ç
+base uppercase \x00c9 \x00e9       # É
+base uppercase \x00c8 \x00e8       # È
+base uppercase \x00c0 \x00e0       # À
+base uppercase \x00cc \x00ec       # Ì
+base uppercase \x00cd \x00ed       # Í
+base uppercase \x00d2 \x00f2       # Ò
+base uppercase \x00d9 \x00f9       # Ù
+base uppercase \x00c2 \x00e2       # Â
+base uppercase \x00ca \x00ea       # Ê
+base uppercase \x00ce \x00ee       # Î
+base uppercase \x00d4 \x00f4       # Ô
+base uppercase \x00db \x00fb       # Û
+base uppercase \x00cb \x00eb       # Ë
+base uppercase \x00cf \x00ef       # Ï
+base uppercase \x0152 \x0153       # Œ
+base uppercase \x0178 \x00ff       # Ÿ
+base uppercase \x00c3 \x00e3       # Ã
+base uppercase \x00d5 \x00f5       # Õ
+
+# ---------------------------------------------------------------------
+# 5. Icelandic & Faroese
+# ---------------------------------------------------------------------
+noback lowercase \x00f0 156        # ð
+noback lowercase \x00fe 1246       # þ
+base uppercase \x00d0 \x00f0       # Ð
+base uppercase \x00de \x00fe       # Þ
+
+# ---------------------------------------------------------------------
+# 6. Baltic languages
+# ---------------------------------------------------------------------
+noback lowercase \x0101 16         # ā
+noback lowercase \x0113 126        # ē (national 156 would merge with š)
+noback lowercase \x012b 246        # ī
+noback lowercase \x016b 1256       # ū (LT national; LV uses 346 = ų)
+noback lowercase \x012f 246        # į
+noback lowercase \x0173 346        # ų
+noback lowercase \x0117 345        # ė
+noback lowercase \x0123 12456      # ģ
+noback lowercase \x0137 12345      # ķ (national 136 would merge with u)
+noback lowercase \x013c 456        # ļ (national 1236 would merge with v; = Slovak ľ)
+noback lowercase \x0146 13456      # ņ
+
+base uppercase \x0100 \x0101       # Ā
+base uppercase \x0112 \x0113       # Ē
+base uppercase \x012a \x012b       # Ī
+base uppercase \x016a \x016b       # Ū
+base uppercase \x012e \x012f       # Į
+base uppercase \x0172 \x0173       # Ų
+base uppercase \x0116 \x0117       # Ė
+base uppercase \x0122 \x0123       # Ģ
+base uppercase \x0136 \x0137       # Ķ
+base uppercase \x013b \x013c       # Ļ
+base uppercase \x0145 \x0146       # Ņ
+
+# ---------------------------------------------------------------------
+# 7. Romanian, Hungarian
+# ---------------------------------------------------------------------
+noback lowercase \x0103 16         # ă
+noback lowercase \x0219 156        # ș (comma below)
+noback lowercase \x021b 246        # ț (comma below)
+noback lowercase \x015f 156        # ş (cedilla: legacy Romanian / Turkish)
+noback lowercase \x0163 246        # ţ (cedilla: legacy Romanian)
+noback lowercase \x0151 12456      # ő
+noback lowercase \x0171 12356      # ű (national 23456 would merge with ú)
+
+base uppercase \x0102 \x0103       # Ă
+base uppercase \x0218 \x0219       # Ș
+base uppercase \x021a \x021b       # Ț
+base uppercase \x015e \x015f       # Ş
+base uppercase \x0162 \x0163       # Ţ
+base uppercase \x0150 \x0151       # Ő
+base uppercase \x0170 \x0171       # Ű
+
+# ---------------------------------------------------------------------
+# 8. Balkans, Turkish, Maltese, Welsh, Esperanto, Sami
+# ---------------------------------------------------------------------
+noback lowercase \x0111 1456       # đ
+noback lowercase \x011f 126        # ğ
+noback lowercase \x0131 35         # ı dotless i
+noback lowercase \x010b 16         # ċ (Maltese)
+noback lowercase \x0121 12456      # ġ (Maltese; national 245 would merge with j)
+noback lowercase \x0127 156        # ħ (Maltese)
+noback lowercase \x0175 4-2456     # ŵ (Welsh)
+noback lowercase \x0177 4-13456    # ŷ (Welsh)
+noback lowercase \x0109 146        # ĉ (Esperanto)
+noback lowercase \x011d 12456      # ĝ
+noback lowercase \x0125 1256       # ĥ
+noback lowercase \x0135 2456       # ĵ
+noback lowercase \x015d 2346       # ŝ
+noback lowercase \x016d 346        # ŭ
+noback lowercase \x014b 1246       # ŋ (Sami)
+noback lowercase \x0167 1256       # ŧ (Sami)
+
+base uppercase \x0110 \x0111       # Đ
+base uppercase \x011e \x011f       # Ğ
+base uppercase \x0130 \x0069       # İ = capital i
+base uppercase \x010a \x010b       # Ċ
+base uppercase \x0120 \x0121       # Ġ
+base uppercase \x0126 \x0127       # Ħ
+base uppercase \x0174 \x0175       # Ŵ
+base uppercase \x0176 \x0177       # Ŷ
+base uppercase \x0108 \x0109       # Ĉ
+base uppercase \x011c \x011d       # Ĝ
+base uppercase \x0124 \x0125       # Ĥ
+base uppercase \x0134 \x0135       # Ĵ
+base uppercase \x015c \x015d       # Ŝ
+base uppercase \x016c \x016d       # Ŭ
+base uppercase \x014a \x014b       # Ŋ
+base uppercase \x0166 \x0167       # Ŧ
+
+# ---------------------------------------------------------------------
+# 9. Other Cyrillic alphabets (reading only)
+# ---------------------------------------------------------------------
+# Russian, Belarusian, Bulgarian
+noback lowercase \x0451 16         # ё
+noback lowercase \x044a 12356      # ъ
+noback lowercase \x044b 2346       # ы
+noback lowercase \x044d 246        # э
+noback lowercase \x045e 346        # ў (Belarusian)
+# Serbian, Macedonian (Ukrainian-compatible: ј is read like й)
+noback lowercase \x0452 1456       # ђ
+noback lowercase \x0458 12346      # ј (national 245 would merge with ж)
+noback lowercase \x0459 126        # љ
+noback lowercase \x045a 1246       # њ
+noback lowercase \x045b 146        # ћ
+noback lowercase \x045f 12456      # џ
+noback lowercase \x0453 345        # ѓ
+noback lowercase \x0455 1256       # ѕ
+noback lowercase \x045c 34         # ќ
+
+base uppercase \x0401 \x0451       # Ё
+base uppercase \x042a \x044a       # Ъ
+base uppercase \x042b \x044b       # Ы
+base uppercase \x042d \x044d       # Э
+base uppercase \x040e \x045e       # Ў
+base uppercase \x0402 \x0452       # Ђ
+base uppercase \x0408 \x0458       # Ј
+base uppercase \x0409 \x0459       # Љ
+base uppercase \x040a \x045a       # Њ
+base uppercase \x040b \x045b       # Ћ
+base uppercase \x040f \x045f       # Џ
+base uppercase \x0403 \x0453       # Ѓ
+base uppercase \x0405 \x0455       # Ѕ
+base uppercase \x040c \x045c       # Ќ
+
+# =====================================================================
+#  GENERAL MATH SYMBOLS
+# =====================================================================
+
+# Notation of Ukrainian schools for the blind (Marburg system).
+# On a braille keyboard these signs are typed with the same cells; how
+# they are told apart from ! - ' . / is described in the section
+# MATHS SIGNS AND CLOSING PARENTHESIS.
+noback math + 235
+noback math \x2212 36            # − minus (typed as 36, gives the hyphen-minus -)
+noback math = 2356
+noback math \x00d7 3             # × written as the multiplication dot
+noback math \x22c5 3             # ⋅ dot operator
+noback math \x2219 3             # ∙ bullet operator
+noback math \x2236 256           # ∶ division; also made from " : " between numbers
+noback math \x00f7 156           # ÷ (not used in Ukrainian textbooks)
+noback math \x00b1 235-36        # ±
+noback math > 135
+noback math < 246
+noback math \x2265 135-2356      # ≥
+noback math \x2264 246-2356      # ≤
+noback math \x2260 23456         # ≠
+# Percent: number sign, zero, lowered zero. 3456-356 typed on a braille
+# keyboard also gives %.
+math % 3456-245-356
+nofor math % 3456-356
+noback math \x2030 3456-245-356-356  # ‰
+noback math \x2116 1345          # №
+noback math \x2248 26-26         # ≈
+noback math \x223c 26            # ∼ similar to
+math \x00b0 46-356               # °
+noback math \x2103 46-356-46-14  # ℃
+noback math \x221e 12456         # ∞
+noback math \x221a 146-156       # √ root (after a number the closing sign 1456 is added)
+noback math \x22a5 3456-3        # ⊥ perpendicular
+noback math \x2225 456-456       # ∥ parallel
+noback math \x2220 456-246       # ∠ angle
+noback math \x25b3 456-145       # △ triangle
+noback math \x2312 456-345       # ⌒ arc
+noback math \x25e1 456-345       # ◡ arc
+noback math \x2208 5-246         # ∈ element of
+noback math \x2209 45-246        # ∉ not an element of
+noback math \x00bd 3456-1-23     # ½
+noback math \x00bc 3456-1-256    # ¼
+noback math \x00be 3456-14-256   # ¾
+# Other vulgar fractions: numerator in upper digits, denominator in lower digits
+noback math \x2150 3456-1-2356       # ⅐
+noback math \x2151 3456-1-35         # ⅑
+noback math \x2152 3456-1-2-356      # ⅒
+noback math \x2153 3456-1-25         # ⅓
+noback math \x2154 3456-12-25        # ⅔
+noback math \x2155 3456-1-26         # ⅕
+noback math \x2156 3456-12-26        # ⅖
+noback math \x2157 3456-14-26        # ⅗
+noback math \x2158 3456-145-26       # ⅘
+noback math \x2159 3456-1-235        # ⅙
+noback math \x215a 3456-15-235       # ⅚
+noback math \x215b 3456-1-236        # ⅛
+noback math \x215c 3456-14-236       # ⅜
+noback math \x215d 3456-15-236       # ⅝
+noback math \x215e 3456-1245-236     # ⅞
+noback math \x2044 34               # ⁄ fraction slash, written as /
+noback math \x2215 6-34             # ∕ slash with dot 6 (see MATHS SIGNS, FORWARD TRANSLATION)
+noback sign \x00b5 56-134        # µ micro
+# Upper index (power): sign 34, then the digit lowered (m² = 134-34-23).
+# Without the sign a lowered digit would read as a fraction.
+math \x00b9 34-2                 # ¹
+math \x00b2 34-23                # ² (m², km², x²)
+math \x00b3 34-25                # ³ (m³)
+math \x2074 34-256               # ⁴
+math \x2075 34-26                # ⁵
+math \x2076 34-235               # ⁶
+math \x2077 34-2356              # ⁷
+math \x2078 34-236               # ⁸
+math \x2079 34-35                # ⁹
+math \x2070 34-356               # ⁰
+noback math \x207f 34-1345-1456  # ⁿ: a letter as the exponent is closed with 1456
+# Lower index: sign 16, then the digit lowered (x₁ = 1346-16-2). Reading
+# only: on a braille keyboard 16 gives "йо" (see CELLS WITHOUT A UKRAINIAN
+# LETTER).
+noback math \x2081 16-2          # ₁
+noback math \x2082 16-23         # ₂
+noback math \x2083 16-25         # ₃
+noback math \x2084 16-256        # ₄
+noback math \x2085 16-26         # ₅
+noback math \x2086 16-235        # ₆
+noback math \x2087 16-2356       # ₇
+noback math \x2088 16-236        # ₈
+noback math \x2089 16-35         # ₉
+noback math \x2080 16-356        # ₀
+
+# Arrows
+noback math \x2190 246-25        # ←
+noback math \x2191 56-34         # ↑
+noback math \x2192 25-135        # →
+noback math \x2193 45-16         # ↓
+
+# =====================================================================
+#  GREEK ALPHABET (tonos = stress sign 4)
+# =====================================================================
+
+noback lowercase \x03b1 1        # α
+noback lowercase \x03b2 12       # β
+noback lowercase \x03b3 1245     # γ
+noback lowercase \x03b4 145      # δ
+noback lowercase \x03b5 15       # ε
+noback lowercase \x03b6 1356     # ζ
+noback lowercase \x03b7 245      # η
+noback lowercase \x03b8 125      # θ
+noback lowercase \x03b9 24       # ι
+noback lowercase \x03ba 13       # κ
+noback lowercase \x03bb 123      # λ
+noback lowercase \x03bc 134      # μ
+noback lowercase \x03bd 1345     # ν
+noback lowercase \x03be 1346     # ξ
+noback lowercase \x03bf 135      # ο
+noback lowercase \x03c0 1234     # π
+noback lowercase \x03c1 1235     # ρ
+noback lowercase \x03c3 234      # σ
+noback lowercase \x03c2 234      # ς final sigma
+noback lowercase \x03c4 2345     # τ
+noback lowercase \x03c5 136      # υ
+noback lowercase \x03c6 124      # φ
+noback lowercase \x03c7 14       # χ
+noback lowercase \x03c8 13456    # ψ
+noback lowercase \x03c9 2456     # ω
+noback lowercase \x03ac 4-1      # ά
+noback lowercase \x03ad 4-15     # έ
+noback lowercase \x03ae 4-245    # ή
+noback lowercase \x03af 4-24     # ί
+noback lowercase \x03cc 4-135    # ό
+noback lowercase \x03cd 4-136    # ύ
+noback lowercase \x03ce 4-2456   # ώ
+noback lowercase \x03ca 24       # ϊ
+noback lowercase \x03cb 136      # ϋ
+noback lowercase \x0390 4-24     # ΐ
+noback lowercase \x03b0 4-136    # ΰ
+noback math \x03d5 56-124        # ϕ phi symbol
+
+base uppercase \x0391 \x03b1   # Α
+base uppercase \x0392 \x03b2   # Β
+base uppercase \x0393 \x03b3   # Γ
+base uppercase \x0394 \x03b4   # Δ
+base uppercase \x0395 \x03b5   # Ε
+base uppercase \x0396 \x03b6   # Ζ
+base uppercase \x0397 \x03b7   # Η
+base uppercase \x0398 \x03b8   # Θ
+base uppercase \x0399 \x03b9   # Ι
+base uppercase \x039a \x03ba   # Κ
+base uppercase \x039b \x03bb   # Λ
+base uppercase \x039c \x03bc   # Μ
+base uppercase \x039d \x03bd   # Ν
+base uppercase \x039e \x03be   # Ξ
+base uppercase \x039f \x03bf   # Ο
+base uppercase \x03a0 \x03c0   # Π
+base uppercase \x03a1 \x03c1   # Ρ
+base uppercase \x03a3 \x03c3   # Σ
+base uppercase \x03a4 \x03c4   # Τ
+base uppercase \x03a5 \x03c5   # Υ
+base uppercase \x03a6 \x03c6   # Φ
+base uppercase \x03a7 \x03c7   # Χ
+base uppercase \x03a8 \x03c8   # Ψ
+base uppercase \x03a9 \x03c9   # Ω
+base uppercase \x0386 \x03ac   # Ά
+base uppercase \x0388 \x03ad   # Έ
+base uppercase \x0389 \x03ae   # Ή
+base uppercase \x038a \x03af   # Ί
+base uppercase \x038c \x03cc   # Ό
+base uppercase \x038e \x03cd   # Ύ
+base uppercase \x038f \x03ce   # Ώ
+base uppercase \x03aa \x03ca   # Ϊ
+base uppercase \x03ab \x03cb   # Ϋ
+
+# =====================================================================
+#  NUMBERS & QUOTES
+# =====================================================================
+
+# Number sign 3456 is written before every number (numeric mode).
+# A comma inside a number keeps numeric mode: 3,14 = 3456-14-2-1-145
+midendnumericmodechars ,
+midnum , 2
+midnum . 256
+
+# Dot 5 separates a number from a following letter а-ж / a-j (5а, 3b)
+nonumsign 5
+numericnocontchars abcdefghij
+numericnocontchars \x0430\x0431\x0446\x0434\x0435\x0444\x0433\x0445\x0438\x0436
+
+# Single curly quotes/apostrophes become the apostrophe (dots 3)
+noback correct "\x2018" "'"
+noback correct "\x2019" "'"
+
+# =====================================================================
+#  NO SPACE AFTER COMMA AND SEMICOLON
+# =====================================================================
+# As in uk.utb and in Ukrainian braille practice: no space is written
+# after a comma or a semicolon.
+# After a digit the space after a comma is kept, because a comma keeps
+# numeric mode: without the space "5, а" would read as the number 5,1.
+noback correct !$D","["\s"] ?
+noback correct ";"["\s"] ?
+
+# Back-translation: dots 2 / 23 give the comma / semicolon followed by
+# a space; a space typed after them is not doubled.
+nofor partword ,\s 2
+nofor partword ;\s 23
+nofor correct ","$s[$s] ?
+nofor correct ";"$s[$s] ?
+nofor endnum ;\s 23
+
+# =====================================================================
+#  MATHS SIGNS AND CLOSING PARENTHESIS
+# =====================================================================
+# The plus sign (235) is the same cell as the exclamation mark, the
+# multiplication dot (3) the same as the apostrophe, the division sign
+# (256) the same as the full stop, and the closing parenthesis (345) the
+# same cell as the letter є. The rules below tell them apart by spacing
+# and context, as in Ukrainian braille practice, so that no extra dots
+# are needed on a braille keyboard.
+# Minus and hyphen are the same cell (36) and the same character in
+# typed text (-), so they need no rule. 6-345 always gives ')'.
+
+attribute ukoperand 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ([{\x221a\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+attribute ukoperandend 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3\x2074\x2075\x2076\x2077\x2078\x2079\x2070\x2081\x2082\x2083\x2084\x2085\x2086\x2087\x2088\x2089\x2080!\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+attribute ukmathsign +=\x2212\x00f7\x00b1
+attribute uktimesbefore 0123456789)]}
+attribute ukparenbefore 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3\x2074\x2075\x2076\x2077\x2078\x2079\x2070!?.\x00bb\x201c\x201d\x2026\x0022
+attribute ukopdigitbr 0123456789([{
+attribute ukopenbr ([{
+attribute uklowered ,;:.?!=*+~\x00ab\x00bb\x0022\x201c\x201d\x201e
+
+# MATHS SIGNS, FORWARD TRANSLATION
+# Braille practice: + = ÷ ± and the minus sign − between two terms are
+# written with a space before them and none after them:
+# 2+3=5 and 2 + 3 = 5 -> 2 +3 =5, a+b -> a +b.
+# The space before the sign shows that it is a maths sign and not
+# punctuation. A sign that is not between two terms keeps its spacing:
+# +380, 18+, C++, (−3), −5 at the start of a line. The hyphen-minus '-'
+# is not changed, because in print it is also a hyphen (1990-2000,
+# по-українськи).
+noback correct %ukoperandend[]%ukmathsign%ukoperand "\s"
+noback correct %ukoperandend$s%ukmathsign[$s]%ukoperand ?
+# Division: a colon with spaces around it between numbers or brackets
+# (8 : 2, (2 + 4) : 3) is the division sign 256 with a space before it
+# and none after it. A colon without spaces stays a colon (10:30, 2:1).
+noback correct %uktimesbefore$s[":"$s]%ukopdigitbr "\x2236"
+# Multiplication is written with dot 3 and without spaces: 2 × 3 and
+# 2 · 3 -> 2·3. The middle dot loses its spaces only next to a number or
+# a bracket, because between words it is also used as a separator.
+noback correct [$s]"\x00d7" ?
+noback correct "\x00d7"[$s] ?
+noback correct [$s]"\x22c5" ?
+noback correct "\x22c5"[$s] ?
+noback correct [$s]"\x2219" ?
+noback correct "\x2219"[$s] ?
+noback correct %uktimesbefore[$s"\x00b7"$s] "\x00b7"
+noback correct %uktimesbefore[$s"\x00b7"] "\x00b7"
+noback correct %uktimesbefore["\x00b7"$s] "\x00b7"
+noback correct [$s"\x00b7"$s]%ukopdigitbr "\x00b7"
+noback correct [$s"\x00b7"]%ukopdigitbr "\x00b7"
+noback correct ["\x00b7"$s]%ukopdigitbr "\x00b7"
+# Less than and greater than between two terms: a space before and after
+# the sign (their cells 246 and 135 are also letters).
+noback correct %ukoperandend["<"]%ukoperand "\s<\s"
+noback correct %ukoperandend$s["<"]%ukoperand "<\s"
+noback correct %ukoperandend["<"]$s%ukoperand "\s<"
+noback correct %ukoperandend[">"]%ukoperand "\s>\s"
+noback correct %ukoperandend$s[">"]%ukoperand ">\s"
+noback correct %ukoperandend[">"]$s%ukoperand "\s>"
+# Percent and per mille are written right after the number: 50 % -> 50%.
+noback correct $D[$s]"%" ?
+noback correct $D[$s]"\x2030" ?
+# A slash right before a comma, a full stop or another sign whose cell is
+# a lowered digit would read as an upper index (ua/? as ua⁵), so there it
+# is written with dot 6 before it (6-34).
+noback correct %ukoperandend["/"]%uklowered "\x2215"
+# Root: after the number under the root the closing sign 1456 is added
+# (√16 = 146-156, 3456-1-124, 1456).
+noback pass2 @146-156-3456$D1-20@2$D1-20[] @1456
+noback pass2 @146-156-3456$D1-20[] @1456
+
+# MATHS SIGNS, BACK-TRANSLATION
+# Screen readers such as NVDA back-translate the current word after each
+# typed cell, send only the new characters and never change characters
+# already sent. So these rules only look at what comes BEFORE a cell. A
+# few cells cannot be decided before the next cell is typed; such a cell
+# gives nothing while it is the last one (it is shown as pending, like a
+# number sign) and is decided by the following cell or space:
+#   235 right after a space or at the start of the text is a plus
+#       (2 +3, тел. +380); right after a word, a number or a sign it is an
+#       exclamation mark: Так!, 5! (factorial), 5! =120, (n +1)!. Right
+#       after an opening bracket it waits: (+5) but (!).
+#   256 at the start of a word waits: before a number or a bracket it is
+#       the division sign and gives a colon (8 :2), otherwise a full stop
+#       (...так, .txt). Anywhere else it is a full stop.
+#   3 right after a digit or a closing bracket is the multiplication dot:
+#       2·3, (2 +3)·4; after a letter it is an apostrophe: п'ять.
+#   34 waits: before a lowered digit it is the upper index sign (м², x³),
+#       unless it stands right after a space or at the start of the text;
+#       otherwise it is a slash (км/год, 1/2). 6-34 is always a slash.
+#   3456-245 right after a number waits for the lowered zero of the
+#       percent sign (15%).
+#   4 waits for the letter of a currency sign (4-1245 ₴, 4-145 $).
+#   2356 is always =, 36 is always the hyphen-minus -.
+# A waiting cell is decided when the next cell or a space is typed. If
+# Enter is pressed right after it, it is lost; a slash at the very end
+# can be typed as 6-34.
+nofor correct $s["!"] "+"
+nofor correct `["!"] "+"
+nofor correct %ukopenbr["!"]~ ?
+nofor correct %ukopenbr["!"]%ukoperand "+"
+nofor correct `["."]~ ?
+nofor correct `["."]%ukopdigitbr ":"
+nofor correct $s["."]%ukopdigitbr ":"
+nofor correct %uktimesbefore["'"] "\x00b7"
+nofor correct ["`"]~ ?
+# An upper index needs a base before it; right after a space or at the
+# start of the text 34 was a slash (dir /?).
+nofor correct $s["\x00b9"] "/,"
+nofor correct $s["\x00b2"] "/;"
+nofor correct $s["\x00b3"] "/:"
+nofor correct $s["\x2074"] "/."
+nofor correct $s["\x2075"] "/?"
+nofor correct $s["\x2076"] "/!"
+nofor correct $s["\x2077"] "/="
+nofor correct $s["\x2078"] "/\x00ab"
+nofor correct $s["\x2079"] "/*"
+nofor correct $s["\x2070"] "/\x00bb"
+nofor correct `["\x00b9"] "/,"
+nofor correct `["\x00b2"] "/;"
+nofor correct `["\x00b3"] "/:"
+nofor correct `["\x2074"] "/."
+nofor correct `["\x2075"] "/?"
+nofor correct `["\x2076"] "/!"
+nofor correct `["\x2077"] "/="
+nofor correct `["\x2078"] "/\x00ab"
+nofor correct `["\x2079"] "/*"
+nofor correct `["\x2070"] "/\x00bb"
+
+# CLOSING PARENTHESIS
+# In back-translation 345 is a closing parenthesis, not є, when it comes
+# right after a digit, a Latin letter, % ° an upper index ! ? . … or a
+# closing quotation mark, or after another closing bracket: (2 +3), f(x),
+# 1) пункт, (2024), (5%), (чому?), (і т.д.), («так»). After a Ukrainian
+# letter 345 stays є (моє, синє), so there a closing parenthesis is typed
+# as 6-345. A capital Є (45-345) is never changed.
+# A closing parenthesis typed as 345 and followed by the multiplication
+# dot (3): (2 +3)·4.
+nofor correct %ukparenbefore["є'"] ")\x00b7"
+nofor correct %ukparenbefore["єєєє"] "))))"
+nofor correct %ukparenbefore["єєє"] ")))"
+nofor correct %ukparenbefore["єє"] "))"
+nofor correct %ukparenbefore["є"] ")"
+
+# =====================================================================
+#  CAPITALIZATION
+# =====================================================================
+
+capsletter 45           # capital letter sign
+begcapsword 45-45       # capital word sign
+capsnocont
+
+# =====================================================================
+#  STRESS MARK (U+0301) - placed BEFORE the letter
+# =====================================================================
+
+noback always \x0430\x0301 4-1        # а́
+noback always \x0435\x0301 4-15       # е́
+noback always \x0454\x0301 4-345      # є́
+noback always \x0438\x0301 4-24       # и́
+noback always \x0456\x0301 4-13456    # і́
+noback always \x0457\x0301 4-1456     # ї́
+noback always \x043e\x0301 4-135      # о́
+noback always \x0443\x0301 4-136      # у́
+noback always \x044e\x0301 4-1256     # ю́
+noback always \x044f\x0301 4-1246     # я́
+
+noback always \x0410\x0301 45-4-1     # А́
+noback always \x0415\x0301 45-4-15    # Е́
+noback always \x0404\x0301 45-4-345   # Є́
+noback always \x0418\x0301 45-4-24    # И́
+noback always \x0406\x0301 45-4-13456 # І́
+noback always \x0407\x0301 45-4-1456  # Ї́
+noback always \x041e\x0301 45-4-135   # О́
+noback always \x0423\x0301 45-4-136   # У́
+noback always \x042e\x0301 45-4-1256  # Ю́
+noback always \x042f\x0301 45-4-1246  # Я́
+
+# =====================================================================
+#  TYPING LATIN LETTERS ON A PERKINS KEYBOARD (back-translation only)
+#  Needed for passwords, e-mail and web addresses, logins.
+#  Dot 6 before a word: the word is typed in small Latin letters.
+#  Dots 46 before a word: the word starts with a capital Latin letter.
+#  The Latin word ends at a space or at a sign other than a Latin letter
+#  or one of . @ - _ / : ' & (so a whole e-mail or web address needs one dot 6).
+#  Variable #1: 0 = Ukrainian letters, 1 = Latin word, 2 = capital Latin letter next.
+# =====================================================================
+
+attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.@-_/:'&
+
+nofor context [@6] #1=1
+nofor context [@46] #1=2
+
+nofor context #1=2@1 "A"#1=1
+nofor context #1=1@1 "a"
+nofor context #1=2@12 "B"#1=1
+nofor context #1=1@12 "b"
+nofor context #1=2@14 "C"#1=1
+nofor context #1=1@14 "c"
+nofor context #1=2@145 "D"#1=1
+nofor context #1=1@145 "d"
+nofor context #1=2@15 "E"#1=1
+nofor context #1=1@15 "e"
+nofor context #1=2@124 "F"#1=1
+nofor context #1=1@124 "f"
+nofor context #1=2@1245 "G"#1=1
+nofor context #1=1@1245 "g"
+nofor context #1=2@125 "H"#1=1
+nofor context #1=1@125 "h"
+nofor context #1=2@24 "I"#1=1
+nofor context #1=1@24 "i"
+nofor context #1=2@245 "J"#1=1
+nofor context #1=1@245 "j"
+nofor context #1=2@13 "K"#1=1
+nofor context #1=1@13 "k"
+nofor context #1=2@123 "L"#1=1
+nofor context #1=1@123 "l"
+nofor context #1=2@134 "M"#1=1
+nofor context #1=1@134 "m"
+nofor context #1=2@1345 "N"#1=1
+nofor context #1=1@1345 "n"
+nofor context #1=2@135 "O"#1=1
+nofor context #1=1@135 "o"
+nofor context #1=2@1234 "P"#1=1
+nofor context #1=1@1234 "p"
+nofor context #1=2@12345 "Q"#1=1
+nofor context #1=1@12345 "q"
+nofor context #1=2@1235 "R"#1=1
+nofor context #1=1@1235 "r"
+nofor context #1=2@234 "S"#1=1
+nofor context #1=1@234 "s"
+nofor context #1=2@2345 "T"#1=1
+nofor context #1=1@2345 "t"
+nofor context #1=2@136 "U"#1=1
+nofor context #1=1@136 "u"
+nofor context #1=2@1236 "V"#1=1
+nofor context #1=1@1236 "v"
+nofor context #1=2@2456 "W"#1=1
+nofor context #1=1@2456 "w"
+nofor context #1=2@1346 "X"#1=1
+nofor context #1=1@1346 "x"
+nofor context #1=2@13456 "Y"#1=1
+nofor context #1=1@13456 "y"
+nofor context #1=2@1356 "Z"#1=1
+nofor context #1=1@1356 "z"
+
+nofor context !#1=0[!%uklatin] *#1=0
+
+# =====================================================================
+#  CELLS WITHOUT A UKRAINIAN LETTER (back-translation only)
+#  Russian letters that people taught Russian braille may type out of
+#  habit give the Ukrainian equivalent: э -> е, ы -> и, ъ -> apostrophe,
+#  ё -> йо (at the start of a word or after a vowel) or ьо (after a
+#  consonant). Other cells without a meaning produce nothing instead of
+#  escape sequences like \246/.
+# =====================================================================
+
+nofor always \x0435 246              # э typed out of habit -> е
+nofor always \x0438 2346             # ы -> и
+nofor always ' 12356                 # ъ -> apostrophe
+nofor always \x0439\x043e 16         # ё -> йо
+nofor always б\x044c\x043e 12-16
+nofor always в\x044c\x043e 2456-16
+nofor always г\x044c\x043e 1245-16
+nofor always ґ\x044c\x043e 12456-16
+nofor always д\x044c\x043e 145-16
+nofor always ж\x044c\x043e 245-16
+nofor always з\x044c\x043e 1356-16
+nofor always к\x044c\x043e 13-16
+nofor always л\x044c\x043e 123-16
+nofor always м\x044c\x043e 134-16
+nofor always н\x044c\x043e 1345-16
+nofor always п\x044c\x043e 1234-16
+nofor always р\x044c\x043e 1235-16
+nofor always с\x044c\x043e 234-16
+nofor always т\x044c\x043e 2345-16
+nofor always ф\x044c\x043e 124-16
+nofor always х\x044c\x043e 125-16
+nofor always ц\x044c\x043e 14-16
+nofor always ч\x044c\x043e 12345-16
+nofor always ш\x044c\x043e 156-16
+nofor always щ\x044c\x043e 1346-16
+nofor always = 2356                  # equals sign, as in forward translation
+
+# Cells without a meaning of their own (56, 123456) typed alone give
+# nothing. Signs that begin with them are kept first, so that ^ (56-26)
+# and • (56-35) are not broken. Dots 56 typed out of habit before + − =
+# (as in Duxbury or the Russian table) are dropped, and the sign is read
+# by spacing and context.
+nofor pass2 @6-34 @6-34              # / typed with dot 6
+nofor pass2 @56-26 @56-26            # ^
+nofor pass2 @56-35 @56-35            # •
+nofor pass2 @56 ?
+nofor pass2 @123456 ?
+# Cells that wait for the next cell (see MATHS SIGNS, BACK-TRANSLATION):
+# 34 typed last (slash or upper index sign), and number sign + zero typed
+# last right after a digit (the beginning of the percent sign).
+nofor pass2 [@34]~ ?
+nofor pass2 @1[@3456-245]~ ?
+nofor pass2 @12[@3456-245]~ ?
+nofor pass2 @14[@3456-245]~ ?
+nofor pass2 @145[@3456-245]~ ?
+nofor pass2 @15[@3456-245]~ ?
+nofor pass2 @124[@3456-245]~ ?
+nofor pass2 @1245[@3456-245]~ ?
+nofor pass2 @125[@3456-245]~ ?
+nofor pass2 @24[@3456-245]~ ?
+nofor pass2 @245[@3456-245]~ ?
+
+
+# Standard tables at the end
+include braille-patterns.cti
+include IPA-unicode-range.uti

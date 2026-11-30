@@ -41,6 +41,19 @@ tests:
   - ['וַתֵּבְךְּ', '⠺⠉⠳⠌⠧⠄⠅⠄']
   - ['וַתֵּבְךְּ ', '⠺⠉⠳⠌⠧⠄⠅⠄ ']
 
+## Etnahta and zaqef qatan move across post-accent signs to the
+## end of the word
+# Genesis 42:24
+  - ['וַיֵּ֑בְךְּ', '⠺⠉⠐⠚⠌⠧⠄⠅⠄⠆']
+# Genesis 3:18
+  - ['לָ֑ךְ', '⠇⠣⠡⠄⠆']
+# 1 Chronicles 26:15
+  - ['נֶ֑גְבָּה', '⠝⠑⠛⠄⠃⠣⠓⠆']
+# Judges 3:19
+  - ['הַמֶּ֑לֶךְ', '⠓⠉⠐⠍⠑⠇⠑⠡⠄⠆']
+# Deuteronomy 17:14
+  - ['מֶ֔לֶךְ', '⠍⠑⠇⠑⠡⠄⠂']
+
 ## BFKT followed by shuruq
   - ['רְדָפוּךָ', '⠗⠄⠙⠣⠋⠬⠡⠣']
 
@@ -64,10 +77,33 @@ tests:
   - ['צַוֹּתוֹ', '⠮⠉⠐⠺⠕⠹⠪']
   - ['בְּצַוֹּ֥ת', '⠃⠄⠮⠉⠐⠺⠕⠹']
 
+## A yod carrying a vowel of its own after hireq or tsere is a consonant
+### German Bible Society BHS (die-bibel.de): Ezra 10:21, tsere before a consonantal yod without dagesh
+  - ['וּמִבְּנֵ֖י חָרִ֑ם מַעֲשֵׂיָ֤ה וְאֵֽלִיָּה֙ וּֽשְׁמַֽעְיָ֔ה וִיחִיאֵ֖ל וְעֻזִיָּֽה׃', '⠬⠍⠊⠃⠄⠝⠼ ⠭⠣⠗⠊⠍⠆ ⠍⠉⠫⠒⠱⠌⠚⠣⠓ ⠺⠄⠁⠌⠇⠊⠐⠚⠣⠓ ⠬⠩⠄⠍⠉⠫⠄⠚⠣⠓⠂ ⠺⠔⠭⠔⠁⠌⠇ ⠺⠄⠫⠥⠵⠊⠐⠚⠣⠓⠲']
+### tsere before a consonantal yod
+  - ['מַעֲשֵׂיָה', '⠍⠉⠫⠒⠱⠌⠚⠣⠓']
+  - ['מֵיְהוָה', '⠍⠌⠚⠄⠓⠺⠣⠓']
+### hireq before a consonantal yod
+  - ['אֲדֹנִיָהוּ', '⠁⠒⠙⠕⠝⠊⠚⠣⠓⠬']
+  - ['בִיְזְרְעֶאל', '⠧⠊⠚⠄⠵⠄⠗⠄⠫⠑⠁⠇']
+### the second yod remains a mater
+  - ['מִפְּנִיִים', '⠍⠊⠏⠄⠝⠊⠚⠔⠍']
+### furtive patah written on the yod
+  - ['הוֹפִיַע', '⠓⠪⠋⠊⠚⠉⠫']
+### a yod with dagesh is unaffected
+  - ['וְאֵלִיָּה', '⠺⠄⠁⠌⠇⠊⠐⠚⠣⠓']
+  - ['בְלִיָּעַל', '⠧⠄⠇⠊⠐⠚⠣⠫⠉⠇']
+
 ## Tests of sin and shin with dagesh and vowels
   - ['אַשּׁ֑וּר', '⠁⠉⠐⠩⠬⠗⠆']
   - ['לְאִשָּׁ֑ה', '⠇⠄⠁⠊⠐⠩⠣⠓⠆']
   - ['מִשֹּׂנְאָ֑י', '⠍⠊⠐⠱⠕⠝⠄⠁⠣⠚⠆']
+## Meteg and rafe between the vowel and the shin dot (NFC order)
+  - ['הָשַֽׁב', '⠓⠣⠩⠉⠧']
+  - ['הָשַּֽׁב', '⠓⠣⠐⠩⠉⠧']
+  - ['הָשַֿׁב', '⠓⠣⠩⠉⠧']
+## Nehemiah 3:24 from the German Bible Society BHS (die-bibel.de)
+  - ['הוֹשֵׁ֥עַ חֲנַנְיָ֖ה חַשּֽׁוּב׃', '⠓⠪⠩⠌⠫⠉ ⠭⠒⠝⠉⠝⠄⠚⠣⠓ ⠭⠉⠐⠩⠬⠧⠲']
 
 ## Tests of longer text
   - ['וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃', '⠺⠄⠓⠣⠁⠣⠗⠑⠮ ⠓⠣⠚⠄⠹⠣⠓ ⠹⠕⠓⠬ ⠺⠣⠧⠕⠓⠬⠂ ⠺⠄⠭⠕⠩⠑⠡⠄ ⠫⠉⠇⠤⠏⠄⠝⠼ ⠹⠄⠓⠪⠍⠆ ⠺⠄⠗⠬⠭⠉ ⠁⠢⠇⠕⠓⠔⠍⠂ ⠍⠄⠗⠉⠭⠑⠋⠑⠹ ⠫⠉⠇⠤⠏⠄⠝⠼ ⠓⠉⠐⠍⠣⠚⠊⠍⠲']
@@ -381,6 +417,8 @@ tests:
   - ["וְרוֹמַמְתִּוְהֵם", "⠺⠄⠗⠪⠍⠉⠍⠄⠳⠊⠺⠄⠓⠌⠍"]
   - ["פָּשְׁעוּ", "⠏⠣⠩⠄⠫⠬"]
   - ["בִי", "⠧⠔"]
+  # Consonantal yod after tsere
+  - ['מַעֲשֵׂיָה', '⠍⠉⠫⠒⠱⠌⠚⠣⠓']
 
   # Tests from Tractate Peah from Sefaria.org.
   - ["אֵלּוּ", "⠁⠌⠐⠇⠬"]
@@ -399,6 +437,10 @@ tests:
   - ['וַתֵּבְךְּ', '⠺⠉⠳⠌⠧⠄⠅⠄']
   - ['וַתֵּבְךְּ ', '⠺⠉⠳⠌⠧⠄⠅⠄ ']
 
+## Cantillation marks stay in place after post-accent signs
+# Genesis 42:24
+  - ['וַיֵּ֑בְךְּ', '⠺⠉⠐⠚⠌⠆⠧⠄⠅⠄']
+
 ## BFKT followed by shuruq
   - ['רְדָפוּךָ', '⠗⠄⠙⠣⠋⠬⠡⠣']
 
@@ -416,10 +458,22 @@ tests:
   - ['צַוֹּתוֹ', '⠮⠉⠐⠺⠕⠹⠪']
   - ['בְּצַוֹּ֥ת', '⠃⠄⠮⠉⠐⠺⠕⠨⠍⠹']
 
+## A yod carrying a vowel of its own after hireq or tsere is a consonant
+### accent on the yod's vowel
+  - ['מַעֲשֵׂיָ֛ה', '⠍⠉⠫⠒⠱⠌⠚⠣⠨⠧⠓']
+### accent between the hireq and the yod
+  - ['שְׁלִ֖יַחַ', '⠩⠄⠇⠊⠨⠞⠚⠉⠭⠉']
+
 ## Tests of sin and shin with dagesh and vowels
   - ['אַשּׁ֑וּר', '⠁⠉⠐⠩⠆⠬⠗']
   - ['לְאִשָּׁ֑ה', '⠇⠄⠁⠊⠐⠩⠣⠆⠓']
   - ['מִשֹּׂנְאָ֑י', '⠍⠊⠐⠱⠕⠝⠄⠁⠣⠆⠚']
+## Meteg and rafe between the vowel and the shin dot (NFC order)
+  - ['הָשַֽׁב', '⠓⠣⠩⠉⠈⠧']
+  - ['הָשַּֽׁב', '⠓⠣⠐⠩⠉⠈⠧']
+  - ['הָשַֿׁב', '⠓⠣⠩⠉⠘⠧']
+## Nehemiah 3:24 from the German Bible Society BHS (die-bibel.de)
+  - ['הוֹשֵׁ֥עַ חֲנַנְיָ֖ה חַשּֽׁוּב׃', '⠓⠪⠩⠌⠨⠍⠫⠉ ⠭⠒⠝⠉⠝⠄⠚⠣⠨⠞⠓ ⠭⠉⠐⠩⠈⠬⠧⠲']
 
 # Alternate holam-waw character orders
   - ['23 1 ‮מִזְמֹ֥ור', '⠼⠃⠉ ⠼⠁ ⠍⠊⠵⠄⠍⠨⠍⠪⠗']
@@ -468,6 +522,10 @@ tests:
   - ['וַתֵּבְךְּ', '⠺⠉⠳⠌⠧⠅']
   - ['וַתֵּבְךְּ ', '⠺⠉⠳⠌⠧⠅ ']
 
+## Etnahta moves across post-accent signs to the end of the word
+# Genesis 42:24
+  - ['וַיֵּ֑בְךְּ', '⠺⠉⠚⠌⠧⠅⠆']
+
 ## BFKT followed by shuruq
   - ['רְדָפוּךָ', '⠗⠙⠣⠋⠬⠡⠣']
 
@@ -487,10 +545,20 @@ tests:
 ## Test of consonantal waw followed by holam
   - ['עֲוֹנִ֖י', '⠫⠒⠺⠕⠝⠔']
 
+## A yod carrying a vowel of its own after hireq or tsere is a consonant
+  - ['מַעֲשֵׂיָה', '⠍⠉⠫⠒⠱⠌⠚⠣⠓']
+  - ['אֲדֹנִיָהוּ', '⠁⠒⠙⠕⠝⠊⠚⠣⠓⠬']
+
 ## Tests of sin and shin with dagesh and vowels
   - ['אַשּׁ֑וּר', '⠁⠉⠩⠬⠗⠆']
   - ['לְאִשָּׁ֑ה', '⠇⠁⠊⠩⠣⠓⠆']
   - ['מִשֹּׂנְאָ֑י', '⠍⠊⠱⠕⠝⠁⠣⠚⠆']
+## Meteg and rafe between the vowel and the shin dot (NFC order)
+  - ['הָשַֽׁב', '⠓⠣⠩⠉⠧']
+  - ['הָשַּֽׁב', '⠓⠣⠩⠉⠧']
+  - ['הָשַֿׁב', '⠓⠣⠩⠉⠧']
+## Nehemiah 3:24 from the German Bible Society BHS (die-bibel.de)
+  - ['הוֹשֵׁ֥עַ חֲנַנְיָ֖ה חַשּֽׁוּב׃', '⠓⠪⠩⠌⠫⠉ ⠭⠒⠝⠉⠝⠚⠣⠓ ⠭⠉⠩⠬⠧⠲']
 
   ## Tests of longer text
   - ['וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃', '⠺⠓⠣⠁⠣⠗⠑⠮ ⠓⠣⠚⠹⠣⠓ ⠹⠕⠓⠬ ⠺⠣⠧⠕⠓⠬ ⠺⠭⠕⠩⠑⠡ ⠫⠉⠇⠤⠏⠝⠼ ⠹⠓⠪⠍⠆ ⠺⠗⠬⠭⠉ ⠁⠢⠇⠕⠓⠔⠍ ⠍⠗⠉⠭⠑⠋⠑⠹ ⠫⠉⠇⠤⠏⠝⠼ ⠓⠉⠍⠣⠚⠊⠍⠲']

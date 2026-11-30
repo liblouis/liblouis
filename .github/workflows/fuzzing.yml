@@ -21,7 +21,7 @@ jobs:
         # ucs4
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+      uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # v2.21.0
       with:
         egress-policy: audit # TODO: change to 'egress-policy: block' after couple of runs
 
@@ -199,6 +199,7 @@ jobs:
           - kok.ctb
           - kru.ctb
           - ks-in-g1.utb
+          - ky-g1.utb
           - lg-ug-g1.utb
           - lo-g1.utb
           - lt-6dot.utb
@@ -306,6 +307,7 @@ jobs:
           - uga.utb
           - uk-comp.utb
           - uk-detailed.utb
+          - uk-eu.utb
           - uk.utb
           - unicode-braille.utb
           - ur-pk-g1.utb
@@ -331,7 +333,7 @@ jobs:
           - zu-za-g2.ctb
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+      uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # v2.21.0
       with:
         egress-policy: audit # TODO: change to 'egress-policy: block' after couple of runs
 

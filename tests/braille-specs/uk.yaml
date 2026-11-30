@@ -2,7 +2,7 @@
 #
 # Initial version of this test was adapted from ru.yaml
 #
-# Copyright © 2018 by Sergiy Moskalets <www.trosti.com.ua>
+# Copyright © 2018, 2026 by Sergiy Moskalets <www.trosti.com.ua>
 # Copyright © 2020, 2022, 2024 by Andrey Yakuboy <braille@yakuboy.ru>
 #
 # Copying and distribution of this file, with or without modification,
@@ -11,7 +11,257 @@
 # without any warranty.
 # ----------------------------------------------------------------------------------------------
 
-#literary braille
+display: unicode-without-blank.dis
+
+# Tests for literary braille with extended European letter support
+
+table:
+  language: uk
+  type: literary
+  variant: multi-language
+  __assert-match: uk-eu.utb
+flags: {testmode: forward}
+tests:
+  # Український текст
+  - - "Вона мріє про зів’яле листя на ґанку, але її мрії не збуваються."
+    - "⠘⠺⠕⠝⠁ ⠍⠗⠽⠜ ⠏⠗⠕ ⠵⠽⠺⠄⠫⠇⠑ ⠇⠊⠎⠞⠫ ⠝⠁ ⠻⠁⠝⠅⠥⠂⠁⠇⠑ ⠹⠹ ⠍⠗⠽⠹ ⠝⠑ ⠵⠃⠥⠺⠁⠳⠞⠾⠎⠫⠲"
+  - - "Київ, ЇЖАК, Ґанок, Єнот"
+    - "⠘⠅⠊⠹⠺⠂⠘⠘⠹⠚⠁⠅⠂⠘⠻⠁⠝⠕⠅⠂⠘⠜⠝⠕⠞"
+  - - "Йосип і пʼять"
+    - "⠘⠯⠕⠎⠊⠏ ⠽ ⠏⠄⠫⠞⠾"
+  - - "за́мок, Ма́ма"
+    - "⠵⠈⠁⠍⠕⠅⠂⠘⠍⠈⠁⠍⠁"
+  - - "Йосип їжак"
+    - "⠘⠯⠕⠎⠊⠏ ⠹⠚⠁⠅"
+  # Числа
+  - - "Ціна 3,14 грн, 1.5 кг"
+    - "⠘⠉⠽⠝⠁ ⠼⠉⠂⠁⠙ ⠛⠗⠝⠂⠼⠁⠲⠼⠑ ⠅⠛"
+  - - "будинок 5а, квартира 12б"
+    - "⠃⠥⠙⠊⠝⠕⠅ ⠼⠑⠐⠁⠂⠅⠺⠁⠗⠞⠊⠗⠁ ⠼⠁⠃⠐⠃"
+  - - "25.09.2026 о 10:30"
+    - "⠼⠃⠑⠲⠼⠚⠊⠲⠼⠃⠚⠃⠋ ⠕ ⠼⠁⠚⠒⠼⠉⠚"
+  - - "50 %, 20°, № 7, 85 m²"
+    - "⠼⠑⠚⠼⠚⠴⠂⠼⠃⠚⠨⠴⠂⠝ ⠼⠛⠂ ⠼⠓⠑ ⠍⠌⠆"
+  # Пунктуація
+  - - "«Так» — сказав він… „Ні“ – (так)!"
+    - "⠦⠘⠞⠁⠅⠴ ⠤ ⠎⠅⠁⠵⠁⠺ ⠺⠽⠝⠲⠲⠲ ⠦⠘⠝⠽⠴ ⠤ ⠣⠞⠁⠅⠜⠖"
+  - - "€ 100, ₴ 50, £ 5, § 5"
+    - "⠈⠑ ⠼⠁⠚⠚⠂ ⠈⠛ ⠼⠑⠚⠂ ⠈⠇ ⠼⠑⠂ ⠬ ⠼⠑"
+  - - "$ 20, 100 $"
+    - "⠈⠙ ⠼⠃⠚⠂ ⠼⠁⠚⠚ ⠈⠙"
+  - - "¿Qué? ¡Hola!"
+    - "⠢⠘⠟⠥⠿⠢ ⠖⠘⠓⠕⠇⠁⠖"
+  - - "Zażółć gęślą jaźń. Pchnąć w tę łódź jeża lub ośm skrzyń fig. Źdźbło."
+    - "⠘⠵⠁⠯⠬⠣⠩ ⠛⠱⠪⠇⠡ ⠚⠁⠮⠹⠲ ⠘⠏⠉⠓⠝⠡⠩ ⠺ ⠞⠱ ⠣⠬⠙⠮ ⠚⠑⠯⠁ ⠇⠥⠃ ⠕⠪⠍ ⠎⠅⠗⠵⠽⠹ ⠋⠊⠛⠲ ⠘⠮⠙⠮⠃⠣⠕⠲"
+  - - "Příliš žluťoučký kůň úpěl ďábelské ódy. Úterý."
+    - "⠘⠏⠺⠌⠇⠊⠱ ⠮⠇⠥⠳⠕⠥⠩⠅⠯ ⠅⠾⠫ ⠾⠏⠣⠇ ⠹⠡⠃⠑⠇⠎⠅⠿ ⠬⠙⠽⠲ ⠘⠾⠞⠑⠗⠯⠲"
+  - - "Kŕdeľ ďatľov učí koňa žrať kôru. Ľudia, vĺča, päť."
+    - "⠘⠅⠷⠙⠑⠸ ⠹⠁⠞⠸⠕⠧ ⠥⠩⠌ ⠅⠕⠫⠁ ⠮⠗⠁⠳ ⠅⠹⠗⠥⠲ ⠘⠸⠥⠙⠊⠁⠂⠧⠨⠩⠁⠂⠏⠜⠳⠲"
+  - - "Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich."
+    - "⠘⠵⠺⠪⠇⠋ ⠘⠃⠕⠭⠅⠜⠍⠏⠋⠑⠗ ⠚⠁⠛⠑⠝ ⠘⠧⠊⠅⠞⠕⠗ ⠟⠥⠑⠗ ⠳⠃⠑⠗ ⠙⠑⠝ ⠛⠗⠕⠮⠑⠝ ⠘⠎⠽⠇⠞⠑⠗ ⠘⠙⠑⠊⠉⠓⠲"
+  - - "Høj bly gom vandt fræk sexquiz på wc. Rødgrød med fløde, Århus."
+    - "⠘⠓⠪⠚ ⠃⠇⠽ ⠛⠕⠍ ⠧⠁⠝⠙⠞ ⠋⠗⠜⠅ ⠎⠑⠭⠟⠥⠊⠵ ⠏⠡ ⠺⠉⠲ ⠘⠗⠪⠙⠛⠗⠪⠙ ⠍⠑⠙ ⠋⠇⠪⠙⠑⠂⠘⠡⠗⠓⠥⠎⠲"
+  - - "Flygande bäckasiner söka hwila på mjuka tuvor."
+    - "⠘⠋⠇⠽⠛⠁⠝⠙⠑ ⠃⠜⠉⠅⠁⠎⠊⠝⠑⠗ ⠎⠪⠅⠁ ⠓⠺⠊⠇⠁ ⠏⠡ ⠍⠚⠥⠅⠁ ⠞⠥⠧⠕⠗⠲"
+  - - "Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi."
+    - "⠘⠧⠡⠗ ⠎⠜⠗⠑ ⠘⠵⠥⠇⠥ ⠋⠗⠁ ⠃⠁⠙⠑⠪⠽⠁ ⠎⠏⠊⠇⠞⠑ ⠚⠕ ⠺⠓⠊⠎⠞ ⠕⠛ ⠟⠥⠊⠉⠅⠎⠞⠑⠏ ⠊ ⠍⠊⠝ ⠞⠁⠭⠊⠲"
+  - - "Törkylempijävongahdus. Šakki ja žargon."
+    - "⠘⠞⠪⠗⠅⠽⠇⠑⠍⠏⠊⠚⠜⠧⠕⠝⠛⠁⠓⠙⠥⠎⠲ ⠘⠱⠁⠅⠅⠊ ⠚⠁ ⠮⠁⠗⠛⠕⠝⠲"
+  - - "Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa. Guðrún."
+    - "⠘⠅⠜⠍⠊ ⠝⠯ ⠪⠭⠊ ⠓⠿⠗⠂⠽⠅⠊⠎⠞ ⠫⠚⠬⠋⠥⠍ ⠝⠾ ⠃⠜⠱⠊ ⠧⠌⠇ ⠕⠛ ⠡⠙⠗⠑⠏⠁⠲ ⠘⠛⠥⠱⠗⠾⠝⠲"
+  - - "Pa’s wijze lynx bezag vroom het fikse aquaduct. Noël, naïef, één."
+    - "⠘⠏⠁⠄⠎ ⠺⠊⠚⠵⠑ ⠇⠽⠝⠭ ⠃⠑⠵⠁⠛ ⠧⠗⠕⠕⠍ ⠓⠑⠞ ⠋⠊⠅⠎⠑ ⠁⠟⠥⠁⠙⠥⠉⠞⠲ ⠘⠝⠕⠫⠇⠂⠝⠁⠻⠑⠋⠂⠿⠿⠝⠲"
+  - - "Portez ce vieux whisky au juge blond qui fume. Ça, où, cœur, Noël, naïve, L’Haÿ-les-Roses, être, île, dû."
+    - "⠘⠏⠕⠗⠞⠑⠵ ⠉⠑ ⠧⠊⠑⠥⠭ ⠺⠓⠊⠎⠅⠽ ⠁⠥ ⠚⠥⠛⠑ ⠃⠇⠕⠝⠙ ⠟⠥⠊ ⠋⠥⠍⠑⠲ ⠘⠯⠁⠂⠕⠾⠂⠉⠪⠥⠗⠂⠘⠝⠕⠫⠇⠂⠝⠁⠻⠧⠑⠂⠘⠇⠄⠘⠓⠁⠽⠤⠇⠑⠎⠤⠘⠗⠕⠎⠑⠎⠂⠣⠞⠗⠑⠂⠩⠇⠑⠂⠙⠱⠲"
+  - - "¿Quién? El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón. ¡Año!"
+    - "⠢⠘⠟⠥⠊⠿⠝⠢ ⠘⠑⠇ ⠧⠑⠇⠕⠵ ⠍⠥⠗⠉⠊⠿⠇⠁⠛⠕ ⠓⠊⠝⠙⠾ ⠉⠕⠍⠌⠁ ⠋⠑⠇⠊⠵ ⠉⠁⠗⠙⠊⠇⠇⠕ ⠽ ⠅⠊⠺⠊⠲ ⠘⠇⠁ ⠉⠊⠛⠳⠑⠻⠁ ⠞⠕⠉⠁⠃⠁ ⠑⠇ ⠎⠁⠭⠕⠋⠬⠝⠲ ⠖⠘⠁⠻⠕⠖"
+  - - "Jove xef, porti whisky amb quinze glaçons d’hidrogen, coi! Col·lega, però, cançó."
+    - "⠘⠚⠕⠧⠑ ⠭⠑⠋⠂⠏⠕⠗⠞⠊ ⠺⠓⠊⠎⠅⠽ ⠁⠍⠃ ⠟⠥⠊⠝⠵⠑ ⠛⠇⠁⠯⠕⠝⠎ ⠙⠄⠓⠊⠙⠗⠕⠛⠑⠝⠂⠉⠕⠊⠖ ⠘⠉⠕⠇⠄⠇⠑⠛⠁⠂⠏⠑⠗⠬⠂⠉⠁⠝⠯⠬⠲"
+  - - "Luís argüia à Júlia que «brações, fé, chá, óxido, pôr, zângão» eram palavras do português. Ações, você, câmara."
+    - "⠘⠇⠥⠌⠎ ⠁⠗⠛⠳⠊⠁ ⠷ ⠘⠚⠾⠇⠊⠁ ⠟⠥⠑ ⠦⠃⠗⠁⠯⠪⠑⠎⠂⠋⠿⠂⠉⠓⠡⠂⠬⠭⠊⠙⠕⠂⠏⠹⠗⠂⠵⠡⠝⠛⠜⠕⠴ ⠑⠗⠁⠍ ⠏⠁⠇⠁⠧⠗⠁⠎ ⠙⠕ ⠏⠕⠗⠞⠥⠛⠥⠣⠎⠲ ⠘⠁⠯⠪⠑⠎⠂⠧⠕⠉⠣⠂⠉⠡⠍⠁⠗⠁⠲"
+  - - "Quel vituperabile xenofobo zelante assaggia il whisky ed esclama: alleluja! Perché così, già, più."
+    - "⠘⠟⠥⠑⠇ ⠧⠊⠞⠥⠏⠑⠗⠁⠃⠊⠇⠑ ⠭⠑⠝⠕⠋⠕⠃⠕ ⠵⠑⠇⠁⠝⠞⠑ ⠁⠎⠎⠁⠛⠛⠊⠁ ⠊⠇ ⠺⠓⠊⠎⠅⠽ ⠑⠙ ⠑⠎⠉⠇⠁⠍⠁⠒ ⠁⠇⠇⠑⠇⠥⠚⠁⠖ ⠘⠏⠑⠗⠉⠓⠿ ⠉⠕⠎⠌⠂⠛⠊⠷⠂⠏⠊⠾⠲"
+  - - "Înjurând pițigăiat, zoofobul comandă vexat whisky și tequila. Ţară, şcoală."
+    - "⠘⠩⠝⠚⠥⠗⠡⠝⠙ ⠏⠊⠪⠊⠛⠡⠊⠁⠞⠂⠵⠕⠕⠋⠕⠃⠥⠇ ⠉⠕⠍⠁⠝⠙⠡ ⠧⠑⠭⠁⠞ ⠺⠓⠊⠎⠅⠽ ⠱⠊ ⠞⠑⠟⠥⠊⠇⠁⠲ ⠘⠪⠁⠗⠡⠂⠱⠉⠕⠁⠇⠡⠲"
+  - - "Árvíztűrő tükörfúrógép. Öt szép szűz lány őrült írót nyúz."
+    - "⠘⠡⠗⠧⠌⠵⠞⠷⠗⠻ ⠞⠳⠅⠪⠗⠋⠾⠗⠬⠛⠿⠏⠲ ⠘⠪⠞ ⠎⠵⠿⠏ ⠎⠵⠷⠵ ⠇⠡⠝⠽ ⠻⠗⠳⠇⠞ ⠌⠗⠬⠞ ⠝⠽⠾⠵⠲"
+  - - "Įlinkdama fechtuotojo špaga sublykčiojusi pragręžė apvalų arbūzą. Ėjo."
+    - "⠘⠪⠇⠊⠝⠅⠙⠁⠍⠁ ⠋⠑⠉⠓⠞⠥⠕⠞⠕⠚⠕ ⠱⠏⠁⠛⠁ ⠎⠥⠃⠇⠽⠅⠩⠊⠕⠚⠥⠎⠊ ⠏⠗⠁⠛⠗⠱⠮⠜ ⠁⠏⠧⠁⠇⠬ ⠁⠗⠃⠳⠵⠡⠲ ⠘⠜⠚⠕⠲"
+  - - "Glāžšķūņa rūķīši dzērumā čiepj Baha koncertflīģeļu vākus. Ļoti."
+    - "⠘⠛⠇⠡⠮⠱⠟⠳⠽⠁ ⠗⠳⠟⠪⠱⠊ ⠙⠵⠣⠗⠥⠍⠡ ⠩⠊⠑⠏⠚ ⠘⠃⠁⠓⠁ ⠅⠕⠝⠉⠑⠗⠞⠋⠇⠪⠻⠑⠸⠥ ⠧⠡⠅⠥⠎⠲ ⠘⠸⠕⠞⠊⠲"
+  - - "Põdur Zagrebi tšellomängija-följetonist Ciqo külmetas kehvas garaažis."
+    - "⠘⠏⠪⠙⠥⠗ ⠘⠵⠁⠛⠗⠑⠃⠊ ⠞⠱⠑⠇⠇⠕⠍⠜⠝⠛⠊⠚⠁⠤⠋⠪⠇⠚⠑⠞⠕⠝⠊⠎⠞ ⠘⠉⠊⠟⠕ ⠅⠳⠇⠍⠑⠞⠁⠎ ⠅⠑⠓⠧⠁⠎ ⠛⠁⠗⠁⠁⠮⠊⠎⠲"
+  - - "Gojazni đačić s biciklom drži hmelj i finu vatu u džepu nošnje. Ćevapi."
+    - "⠘⠛⠕⠚⠁⠵⠝⠊ ⠹⠁⠩⠊⠩ ⠎ ⠃⠊⠉⠊⠅⠇⠕⠍ ⠙⠗⠮⠊ ⠓⠍⠑⠇⠚ ⠊ ⠋⠊⠝⠥ ⠧⠁⠞⠥ ⠥ ⠙⠮⠑⠏⠥ ⠝⠕⠱⠝⠚⠑⠲ ⠘⠩⠑⠧⠁⠏⠊⠲"
+  - - "Šerif bo za vajo spet kuhal domače žgance. Čaj."
+    - "⠘⠱⠑⠗⠊⠋ ⠃⠕ ⠵⠁ ⠧⠁⠚⠕ ⠎⠏⠑⠞ ⠅⠥⠓⠁⠇ ⠙⠕⠍⠁⠩⠑ ⠮⠛⠁⠝⠉⠑⠲ ⠘⠩⠁⠚⠲"
+  - - "Pijamalı hasta yağız şoföre çabucak güvendi. İstanbul, Iğdır."
+    - "⠘⠏⠊⠚⠁⠍⠁⠇⠔ ⠓⠁⠎⠞⠁ ⠽⠁⠣⠔⠵ ⠱⠕⠋⠪⠗⠑ ⠯⠁⠃⠥⠉⠁⠅ ⠛⠳⠧⠑⠝⠙⠊⠲ ⠘⠊⠎⠞⠁⠝⠃⠥⠇⠂⠘⠊⠣⠙⠔⠗⠲"
+  - - "Ħamrun, Ġużè, ċikkulata, żebbuġ."
+    - "⠘⠱⠁⠍⠗⠥⠝⠂⠘⠻⠥⠯⠮⠂⠡⠊⠅⠅⠥⠇⠁⠞⠁⠂⠯⠑⠃⠃⠥⠻⠲"
+  - - "Eĥoŝanĝo ĉiuĵaŭde."
+    - "⠘⠑⠳⠕⠮⠁⠝⠻⠕ ⠩⠊⠥⠺⠁⠬⠙⠑⠲"
+  - - "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία. Καλημέρα σας, Ελλάδα."
+    - "⠘⠭⠑⠎⠅⠑⠏⠈⠁⠵⠺ ⠞⠚⠝ ⠽⠥⠉⠕⠋⠓⠈⠕⠗⠁ ⠃⠙⠑⠇⠥⠛⠍⠈⠊⠁⠲ ⠘⠅⠁⠇⠚⠍⠈⠑⠗⠁ ⠎⠁⠎⠂⠘⠑⠇⠇⠈⠁⠙⠁⠲"
+  - - "Съешь же ещё этих мягких французских булок, да выпей чаю."
+    - "⠘⠎⠷⠑⠱⠾ ⠚⠑ ⠑⠭⠡ ⠪⠞⠊⠓ ⠍⠫⠛⠅⠊⠓ ⠋⠗⠁⠝⠉⠥⠵⠎⠅⠊⠓ ⠃⠥⠇⠕⠅⠂⠙⠁ ⠺⠮⠏⠑⠯ ⠟⠁⠳⠲"
+  - - "У Іўі худы жвавы чорт у зялёнай камізэльцы пабег пад’есці фаршу з юшкай."
+    - "⠘⠥ ⠘⠽⠬⠽ ⠓⠥⠙⠮ ⠚⠺⠁⠺⠮ ⠟⠕⠗⠞ ⠥ ⠵⠫⠇⠡⠝⠁⠯ ⠅⠁⠍⠽⠵⠪⠇⠾⠉⠮ ⠏⠁⠃⠑⠛ ⠏⠁⠙⠄⠑⠎⠉⠽ ⠋⠁⠗⠱⠥ ⠵ ⠳⠱⠅⠁⠯⠲"
+  - - "Жълтата дюля беше щастлива, че пухът, който цъфна, замръзна като гьон."
+    - "⠘⠚⠷⠇⠞⠁⠞⠁ ⠙⠳⠇⠫ ⠃⠑⠱⠑ ⠭⠁⠎⠞⠇⠊⠺⠁⠂⠟⠑ ⠏⠥⠓⠷⠞⠂⠅⠕⠯⠞⠕ ⠉⠷⠋⠝⠁⠂⠵⠁⠍⠗⠷⠵⠝⠁ ⠅⠁⠞⠕ ⠛⠾⠕⠝⠲"
+  - - "Љубазни фењерџија чађавог лица хоће да ми покаже штос."
+    - "⠘⠣⠥⠃⠁⠵⠝⠊ ⠋⠑⠫⠑⠗⠻⠊⠯⠁ ⠟⠁⠹⠁⠺⠕⠛ ⠇⠊⠉⠁ ⠓⠕⠩⠑ ⠙⠁ ⠍⠊ ⠏⠕⠅⠁⠚⠑ ⠱⠞⠕⠎⠲"
+  - - "Ѓерѓовден, ѕвезда, ќерка, љубов, њива, џеб, ја."
+    - "⠘⠜⠑⠗⠜⠕⠺⠙⠑⠝⠂⠳⠺⠑⠵⠙⠁⠂⠌⠑⠗⠅⠁⠂⠣⠥⠃⠕⠺⠂⠫⠊⠺⠁⠂⠻⠑⠃⠂⠯⠁⠲"
+  # No space after a comma or a semicolon
+  - - "так, ні; можливо"
+    - "⠞⠁⠅⠂⠝⠽⠆⠍⠕⠚⠇⠊⠺⠕"
+  # After a digit the space after a comma is kept (a comma keeps numeric mode)
+  - - "1, 2, 3 і 5, а"
+    - "⠼⠁⠂ ⠼⠃⠂ ⠼⠉ ⠽ ⠼⠑⠂ ⠁"
+  - - "1,5 і 2024; так"
+    - "⠼⠁⠂⠑ ⠽ ⠼⠃⠚⠃⠙⠆⠞⠁⠅"
+  # Closing quotes: straight quotes and Ukrainian inner quotes „...“
+  - - "\"так\" і „ні“, «так»"
+    - "⠦⠞⠁⠅⠴ ⠽ ⠦⠝⠽⠴⠂⠦⠞⠁⠅⠴"
+  # Vulgar fractions: numerator in upper digits, denominator in lower digits
+  - - "½ ⅓ ⅛"
+    - "⠼⠁⠆ ⠼⠁⠒ ⠼⠁⠦"
+  # Maths signs between two terms: a space before them and none after them;
+  # multiplication (× or ·) is dot 3 without spaces
+  - - "2+3, 2 + 3 і (2+3)+4"
+    - "⠼⠃ ⠖⠼⠉⠂ ⠼⠃ ⠖⠼⠉ ⠽ ⠣⠼⠃ ⠖⠼⠉⠜ ⠖⠼⠙"
+  - - "2+3=5, 2 × 3, 2 · 3 і (2+3)·4"
+    - "⠼⠃ ⠖⠼⠉ ⠶⠼⠑⠂ ⠼⠃⠄⠼⠉⠂ ⠼⠃⠄⠼⠉ ⠽ ⠣⠼⠃ ⠖⠼⠉⠜⠄⠼⠙"
+  # A middle dot between words is a separator and keeps its spaces
+  - - "Головна · Про нас"
+    - "⠘⠛⠕⠇⠕⠺⠝⠁ ⠄ ⠘⠏⠗⠕ ⠝⠁⠎"
+  # Division: a colon with spaces around it between numbers or brackets is
+  # 256 with a space before it; a colon without spaces stays 25; ÷ is 156
+  - - "8 : 2 = 4, 10:30 і (2 + 4) : 3"
+    - "⠼⠓ ⠲⠼⠃ ⠶⠼⠙⠂ ⠼⠁⠚⠒⠼⠉⠚ ⠽ ⠣⠼⠃ ⠖⠼⠙⠜ ⠲⠼⠉"
+  - - "6 ÷ 2"
+    - "⠼⠋ ⠱⠼⠃"
+  # Slash 34; before a sign whose cell is a lowered digit it is 6-34
+  - - "1/2, км/год і ua/?s"
+    - "⠼⠁⠌⠼⠃⠂ ⠅⠍⠌⠛⠕⠙ ⠽ ⠥⠁⠠⠌⠢⠎"
+  # Upper index: 34 and a lowered digit; lower index: 16 and a lowered digit
+  - - "x², м³, 2⁴ і x₁"
+    - "⠭⠌⠆⠂⠍⠌⠒⠂⠼⠃⠌⠲ ⠽ ⠭⠡⠂"
+  # Percent: number sign, zero, lowered zero, right after the number
+  - - "15%, 50 % і 5‰"
+    - "⠼⠁⠑⠼⠚⠴⠂⠼⠑⠚⠼⠚⠴ ⠽ ⠼⠑⠼⠚⠴⠴"
+  # Root 146-156 with the closing sign 1456 after the number
+  - - "√16 + 2 і √2,25"
+    - "⠩⠱⠼⠁⠋⠹ ⠖⠼⠃ ⠽ ⠩⠱⠼⠃⠂⠃⠑⠹"
+  # Less than and greater than: a space before and after the sign
+  - - "a<b і 5 > 3"
+    - "⠁ ⠪ ⠃ ⠽ ⠼⠑ ⠕ ⠼⠉"
+  - - "∞, AB ⊥ CD, ∠ABC, x ∈ A"
+    - "⠻⠂⠘⠘⠁⠃ ⠼⠄ ⠘⠘⠉⠙⠂⠸⠪⠘⠘⠁⠃⠉⠂⠭ ⠐⠪ ⠘⠁"
+  # Minus at the start or after a bracket, and the hyphen, keep their spacing
+  - - "−5, (−3), 2−3 і 1990-2000"
+    - "⠤⠼⠑⠂ ⠣⠤⠼⠉⠜⠂⠼⠃ ⠤⠼⠉ ⠽ ⠼⠁⠊⠊⠚⠤⠼⠃⠚⠚⠚"
+  # A plus that is not between two terms keeps its spacing
+  - - "тел. +380, 18+ і C++"
+    - "⠞⠑⠇⠲ ⠖⠼⠉⠓⠚⠂ ⠼⠁⠓⠖ ⠽ ⠘⠉⠖⠖"
+
+flags: {testmode: backward}
+tests:
+  - - "⠘⠺⠕⠝⠁ ⠍⠗⠽⠜ ⠏⠗⠕ ⠵⠽⠺⠄⠫⠇⠑ ⠇⠊⠎⠞⠫ ⠝⠁ ⠻⠁⠝⠅⠥⠂⠁⠇⠑ ⠹⠹ ⠍⠗⠽⠹ ⠝⠑ ⠵⠃⠥⠺⠁⠳⠞⠾⠎⠫⠲"
+    - "Вона мріє про зів'яле листя на ґанку, але її мрії не збуваються."
+  - - "⠘⠅⠊⠹⠺⠂⠘⠘⠹⠚⠁⠅⠂⠘⠻⠁⠝⠕⠅⠂⠘⠜⠝⠕⠞"
+    - "Київ, ЇЖАК, Ґанок, Єнот"
+  - - "⠘⠉⠽⠝⠁ ⠼⠉⠂⠁⠙ ⠛⠗⠝"
+    - "Ціна 3,14 грн"
+  # Currency signs typed on a Perkins keyboard
+  - - "⠼⠑⠚ ⠈⠛"
+    - "50 ₴"
+  - - "⠈⠙ ⠼⠃⠚"
+    - "$ 20"
+  - - "⠃⠥⠙⠊⠝⠕⠅ ⠼⠑⠐⠁"
+    - "будинок 5а"
+  - - "⠘⠭⠕⠢ ⠘⠞⠁⠅⠖ ⠘⠝⠽⠒ ⠞⠁⠅⠆⠝⠽⠲"
+    - "Що? Так! Ні: так; ні."
+  # A space typed after a comma is not doubled
+  - - "⠞⠁⠅⠂ ⠝⠽"
+    - "так, ні"
+  - - "⠼⠁⠂ ⠼⠃⠂ ⠼⠉"
+    - "1, 2, 3"
+  - - "⠼⠃⠚⠃⠙⠆⠞⠁⠅"
+    - "2024; так"
+  # Latin input on a Perkins keyboard: dot 6 before a word, 46 for a capital
+  - - "⠠⠺⠊⠝⠙⠕⠺⠎"
+    - "windows"
+  - - "⠨⠺⠕⠗⠙ ⠽ ⠏⠗⠊⠺⠽⠞"
+    - "Word і привіт"
+  - - "⠠⠏⠁⠎⠎⠺⠕⠗⠙⠼⠁⠃⠉"
+    - "password123"
+  # One dot 6 is enough for a whole e-mail address
+  - - "⠠⠊⠝⠋⠕⠩⠞⠗⠕⠎⠞⠊⠲⠉⠕⠍⠲⠥⠁"
+    - "info@trosti.com.ua"
+  - - "⠠⠙⠕⠝⠄⠞ ⠁⠃"
+    - "don't аб"
+  # Brackets typed with dot 6 still work
+  - - "⠠⠷"
+    - "["
+  # Russian letters typed out of habit give the Ukrainian equivalent
+  - - "⠏⠕⠪⠞ ⠍⠮"
+    - "поет ми"
+  - - "⠏⠕⠙⠷⠑⠵⠙"
+    - "под'езд"
+  - - "⠡⠇⠅⠁ ⠇⠡⠝ ⠏⠗⠊⠡⠍"
+    - "йолка льон прийом"
+  # Other cells without a meaning produce nothing
+  - - "⠁⠰⠁⠿⠁"
+    - "ааа"
+  # Parentheses typed with dot 6 before them; 345 typed alone stays є
+  - - "⠠⠣⠞⠑⠎⠞⠠⠜ ⠽ ⠞⠺⠕⠜ ⠜"
+    - "(тест) і твоє є"
+  # 345 after a digit, a Latin letter or a sign is a closing parenthesis;
+  # after a Ukrainian letter it stays є, a capital Є is never changed
+  - - "⠣⠼⠃⠚⠃⠙⠜ ⠼⠁⠜ ⠣⠞⠁⠅⠢⠜ ⠣⠽ ⠞⠲⠙⠲⠜ ⠣⠦⠞⠁⠅⠴⠜"
+    - "(2024) 1) (так?) (і т.д.) («так»)"
+  - - "⠣⠣⠼⠁⠜⠜ ⠣⠎⠊⠝⠜⠠⠜ ⠘⠺⠲⠘⠜⠲"
+    - "((1)) (синє) В.Є."
+  # 235 after a space and written together with what follows is a plus;
+  # right after a word, a number or a sign it is an exclamation mark
+  - - "⠼⠃ ⠖⠼⠉ ⠶⠼⠑ ⠞⠑⠇⠲ ⠖⠼⠉⠓⠚"
+    - "2 +3 =5 тел. +380"
+  - - "⠘⠞⠁⠅⠖ ⠼⠑⠖ ⠶⠼⠁⠃⠚ ⠣⠠⠝ ⠖⠼⠁⠜⠖ ⠣⠖⠜"
+    - "Так! 5! =120 (n +1)! (!)"
+  # 235 right after an opening bracket: a plus before a number, else !
+  - - "⠣⠖⠼⠑⠜ ⠣⠖⠜"
+    - "(+5) (!)"
+  # 3 after a digit or a closing bracket is the multiplication dot, after a
+  # letter the apostrophe
+  - - "⠼⠃⠄⠼⠉ ⠣⠼⠃ ⠖⠼⠉⠜⠄⠼⠙ ⠏⠄⠫⠞⠾"
+    - "2·3 (2 +3)·4 п'ять"
+  # 256 after a space and before a number is the division sign (a colon),
+  # otherwise a full stop
+  - - "⠼⠓ ⠲⠼⠃ ⠶⠼⠙ ⠞⠁⠅⠲ ⠲⠲⠲⠞⠁⠅"
+    - "8 :2 =4 так. ...так"
+  # 34 is a slash; 6-34 is always a slash
+  - - "⠼⠁⠌⠼⠃ ⠅⠍⠌⠛⠕⠙ ⠼⠁⠠⠌⠼⠃"
+    - "1/2 км/год 1/2"
+  # 34 and a lowered digit right after a letter or a digit is an upper index
+  - - "⠬ ⠼⠑⠂ ⠍⠌⠆ ⠼⠃⠌⠒"
+    - "§ 5, м² 2³"
+  - - "⠙⠊⠗ ⠌⠢"
+    - "дир /?"
+  # Percent: 3456-245-356, or 3456-356
+  - - "⠼⠁⠑⠼⠚⠴ ⠼⠁⠑⠼⠴"
+    - "15% 15%"
+  - - "⠼⠃⠰⠢⠼⠉"
+    - "2^3"
+  # Dots 56 typed out of habit before a maths sign are dropped
+  - - "⠼⠃ ⠰⠖⠼⠉ ⠰⠶⠼⠑"
+    - "2 +3 =5"
+  - - "⠦⠞⠁⠅⠴"
+    - "«так»"
+
+# Tests for Russian based literary braille table
+
 display: unicode-without-blank.dis,ru-unicode.dis
 table:
   language: uk
@@ -32,12 +282,12 @@ tests:
     - ⠜⠜ ⠽⠽ ⠹⠹ ⠻⠻
 
 flags: {testmode: backward}
-
 tests:
   - - ⠘⠺⠕⠝⠁ ⠍⠗⠽⠜ ⠏⠗⠕ ⠵⠽⠺⠄⠫⠇⠑ ⠇⠊⠎⠞⠫ ⠝⠁ ⠻⠁⠝⠅⠥⠂⠁⠇⠑ ⠹⠹ ⠍⠗⠽⠹ ⠝⠑ ⠵⠃⠥⠺⠁⠳⠞⠾⠎⠫⠲
     - Вона мріє про зів'яле листя на ґанку, але її мрії не збуваються.
 
-# with indication of capitals
+# Tests for literary braille with indication of capitals
+
 table:
   language: uk
   type: literary
@@ -51,7 +301,8 @@ tests:
   - - Єє Іі Її Ґґ
     - ⠘⠜⠜ ⠘⠽⠽ ⠘⠹⠹ ⠘⠻⠻
 
-# computer braille
+# Test for computer braille
+
 display: |
   include unicode.dis
   display 9 9

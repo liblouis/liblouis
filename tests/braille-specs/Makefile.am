@@ -105,6 +105,7 @@ EXTRA_DIST =					\
 	kmr.yaml				\
 	ko-2006-g2_harness.yaml			\
 	ko-g2_harness.yaml			\
+	ky.yaml					\
 	litdigits6Dots_backward.yaml		\
 	lg-ug-g1.yaml				\
 	lo.yaml					\
@@ -131,7 +132,7 @@ EXTRA_DIST =					\
 	rw-rw-g1.yaml			  	\
 	sah.yaml				\
 	sk-g1_harness.yaml			\
-	sl-g1.yaml				\
+	sl.yaml				\
 	smi.yaml				\
 	spaces.yaml				\
 	sr.yaml					\
