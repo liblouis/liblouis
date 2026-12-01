@@ -1,7 +1,7 @@
-liblouis 3.39.0 has been released
+liblouis 3.40.0 has been released
 
 The liblouis developer team is proud to announce the liblouis release
-3.39.0. The release is available for download at:
+3.40.0. The release is available for download at:
 
 https://github.com/liblouis/liblouis/releases
 
@@ -18,130 +18,167 @@ liblouisutdml [2]_ deals with formatting of braille.
 Noteworthy changes in this release
 ==================================
 
-A lot of dedicated work by Bue, Tiago, Clive, Leonard, Anthony, Andrey,
-Dimitar, Danil Kostenkov, Dmitriy Lazarev, Christian Comaschi and Seeing
-Hands went into this release, and as always Bert did a lot of the work
-that holds it all together. It adds braille for Haitian Creole and for
-Māori, the latter following the policy of the Braille Authority of New
-Zealand Aotearoa Trust, which also brings new tables for English text in
-New Zealand. The Portuguese grade 1 table has been thoroughly
-overhauled, the English grade 3 table gained more than 5000 new
-hyphenation patterns, and the Russian tables gained mathematical braille
-definitions as well as the last of the grade 1 contractions. The
-Bulgarian, Italian and Biblical Hebrew tables all back-translate
-considerably better than before, and the UEB grade 2 shortforms have
-been cleaned up, which also makes the compiled table smaller. On the
-technical side several memory safety issues were fixed, building with
-clang and MSVC on Windows works again, and the ``spacing`` parameter of
-the translation functions has been deprecated.
+With 47 merged pull requests, about twice as many as usual, this is an
+unusually busy release. It brings new tables for Kyrgyz and for
+Ukrainian with European letters, an update of the Spanish grade 0, 1 and
+2 tables to the current standards of the Comisión Braille Española
+together with new Spanish tables for chess, mathematics and chemistry,
+and entry tables for Galician and Basque. The Biblical Hebrew tables
+handle several more text conventions, and back-translation of UEB
+capitals and of capitals passages works much better. A number of memory
+safety issues were fixed, and the table compiler now rejects some
+malformed rules it used to accept silently.
 
-I'd like to thank everybody for helping to bring liblouis forward.
+This is also the first release of the transition to louis-rs, see below.
+
+Thanks to Anthony, Leonard, Danil Kostenkov, Sergiy Moskalets, Seeing
+Hands, Urh Strakl, Lars, Attila Hammer, Quin Gillespie, Ammar Rahhal,
+guiador, ultraleetj, paoscripts and everybody else who contributed, and
+as always to Bert.
 
 For a detailed list of all the changes refer to the list of closed
 issues [3]_.
 
+Transition to louis-rs
+----------------------
+
+louis-rs [4]_, a reimplementation of liblouis in Rust, is nearing
+feature parity with liblouis. It uses the same braille tables, so table
+authors and braille readers will see no change. From now on liblouis
+will be in maintenance mode: it will get four more regular releases, the
+last one planned for November 2027, after which only louis-rs will be
+maintained. Table changes and fixes for serious bugs will be handled as
+before during this transition period. liblouis and louis-rs must stay in
+step: new features and behavior changes go into liblouis only once they
+are also accepted in louis-rs. See ``CONTRIBUTING.md`` for details.
+Application developers: please try louis-rs now and tell us what you
+need to switch.
+
 Bug fixes
 ---------
 
+- Fix back-translation of multind rules with multi-cell indicators, so
+  that UEB words like ``AB`` or ``LLC`` written with ⠰⠠⠠ come back in
+  capitals, thanks to Anthony Tibbs.
+- Back-translate capitals passages (``begcapsphrase`` and
+  ``endcapsphrase``), thanks to Anthony Tibbs.
+- When the indicators of a multind rule don't fit the cells it matched,
+  the other rules for those cells are tried instead of swallowing the
+  cell, thanks to Anthony Tibbs.
+- A ``context`` rule that consumes nothing no longer fills the output
+  buffer in back-translation, thanks to Anthony Tibbs.
 - Fix several memory safety issues:
 
-  - an ``output->length`` underflow and buffer overflows in the grouping
-    pass actions, thanks to Kevin Valerio;
-  - a null pointer dereference in ``resolveSubtable`` when the table
-    search path is unavailable, thanks to Anthony Tibbs;
-  - undefined behaviour from incompatible function pointer casts in
-    ``metadata.c``, thanks to Yvonne.
-  - a stack-buffer-overflow in ``compileRule`` when compiling a
-    ``replace`` rule with a malformed dots operand, thanks to Darren
-    Carreras.
+  - out-of-bounds reads from malformed ``swap`` rule offsets, thanks to
+    PGZXB;
+  - a buffer overflow in ``listDir`` for long directory names on
+    ``LOUIS_TABLEPATH``, thanks to Fengxiaoxx;
+  - a cursor remapping error and input over-read in ``compbrlAtCursor``
+    mode, thanks to Bhav-ya-H;
+  - buffer overflows in ``lou_checkyaml`` with long table queries,
+    thanks to Anthony Tibbs;
+  - a stack overflow when compiling deeply nested ``include``
+    statements, thanks to Anthony Tibbs;
+  - memory and file handle leaks when table metadata is rejected, thanks
+    to Anthony Tibbs.
 
 Braille table improvements
 --------------------------
 
-- Add Russian mathematical braille definitions in ``ru-math.uti``,
-  following the Russian "System of Symbols for Math, Physics, Chemistry,
-  and Astronomy" (Bykov et al., 1982), thanks to Danil Kostenkov and
-  Andrey Yakuboy.
-- Complete the Russian grade 1 contracted table with the optional
-  contractions of Table VIII and additional ё combinations, thanks to
-  Dmitriy Lazarev.
-- Add a Haitian Creole uncontracted table, thanks to Seeing Hands. The
-  punctuation and mathematics rules it shares with French are factored
-  out into ``fr-bfu-comp6-puncs-math.uti``.
-- Implement the policy of the Braille Authority of New Zealand Aotearoa
-  Trust for Māori text, thanks to Clive Lansink and James Bowden.
-- General update of the Portuguese grade 1 table, thanks to Tiago Casal.
-  Many back-translation fixes, 6-dot computer braille, Unicode braille,
-  and support for Greek, Russian, Hebrew and Esperanto letters, along
-  with a large number of new mathematical and currency symbols.
-- Improvements to the English grade 3 table, thanks to Bue
-  Vester-Andersen.
-- Fixes to the Thai tables, thanks to Christian Egli: the
-  ``AfterAeSpell`` swap in ``th-g2.ctb`` was missing the dot pattern for
-  ง, and an unused ``swapdd`` rule in ``th-g1.uti`` used a multi-cell
-  dot pattern in its search operand, which is not allowed.
-- New forward and backward exceptions for Hungarian braille input,
-  thanks to Attila Hammer.
-- Improvements to the back-translation of the Biblical Hebrew tables,
-  thanks to Leonard de Ruijter.
-- Fixes to the UEB grade 2 table, thanks to Anthony Tibbs:
+- Add a Kyrgyz uncontracted table, thanks to Seeing Hands. The Cyrillic
+  letter definitions it shares with other tables are in
+  ``cyrillicLetterDef6Dots.uti`` and
+  ``cyrillicTableLatinCompatibility.uti``.
+- Add ``uk-eu.utb``, an uncontracted Ukrainian table that also covers
+  the letters of most European languages, thanks to Sergiy Moskalets.
+- Update the Spanish grade 0 and grade 1 tables to the current standards
+  of the Comisión Braille Española, thanks to guiador. ``es.tbl`` is
+  merged into ``es-g1.ctb``. New tables for chess (``es-chess.utb``),
+  8-dot mathematics (``es-math-8dots.utb``) and 8-dot chemistry
+  (``es-chem-8dots.utb``), and entry tables for Galician (``gl.tbl``)
+  and Basque (``eu.tbl``). The mathematics and chemistry tables need a
+  build with 32-bit Unicode.
+- Update the Spanish grade 2 table to version 3 of the CBE document B
+  16-1, thanks to ultraleetj.
+- In Spanish, back-translate dots 235 and 26 at the start of a word as ¡
+  and ¿, thanks to Anthony Tibbs, and define the underscore as dot 6,
+  thanks to ultraleetj.
+- Improvements to the Biblical Hebrew tables, thanks to Leonard de
+  Ruijter:
 
-  - the back-translation rule for ``whereabouts's`` was missing the
-    apostrophe;
-  - the redundant shortform ``match`` rules are replaced by
-    bidirectional ``word`` rules, which reduces the size of the compiled
-    table;
-  - the combining macron has the correct dot pattern.
+  - etnachta and zaqef qatan move to the end of the word also across
+    sheva and hataf patah;
+  - a holam written before its mater waw, as in several widely used BHS
+    texts, is brailled as holam male;
+  - a yod with a vowel of its own is not contracted after hiriq or
+    tsere;
+  - meteg and rafe before a shin or sin dot no longer leave a stray
+    cell.
 
-- Fixes to the back-translation rules in the Italian 6-dot and 8-dot
-  tables, thanks to Christian Comaschi.
-- Minor fixes to the Norwegian tables, thanks to Lars Bjørndal.
-- Expand Russian mathematical Braille, using the Russian mathematical
-  notation system and publication guidelines as references. Mathematical
-  multi-cell symbols are forward-only to preserve reliable literary
-  back-translation.
-- Improvements to Bulgarian back-translation and new symbols thanks to
-  Dimitar Dimitrov
-
-  - bare cells back-translate as Bulgarian letters;
-  - cells after the number sign back-translate as digits;
-  - numeric operators are handled in numeric context: +, ,, -, \*, /, =,
-    ×, ÷, and trailing 1.;
-  - / is dots 34;
-  - –, —, and • are dots 6-36, with back-translation preferring –;
-  - № no longer emits a trailing blank cell;
-  - forward mappings are added for the wider Bulgarian Braille-viewer
-    symbol set, including math, set notation, currencies, chess symbols,
-    and Greek letters.
+- The Russian table with indication of capitals now uses a double
+  capital sign for consecutive uppercase Latin letters, as for Cyrillic.
+  Roman numerals and two-letter vector names retain a single sign. Both
+  Russian literary tables back-translate uppercase Latin sequences
+  introduced by this double sign. Thanks to Danil Kostenkov.
+- Correct the ``صائم``, ``لم يلبث`` and ``أسئلة`` contractions in Arabic
+  grade 2 braille, thanks to Ammar Rahhal.
+- Line breaks and tabs are blank cells in Slovenian computer braille,
+  instead of escape sequences, thanks to Urh Strakl.
+- In the English grade 2 and British tables, insert the letter sign
+  after a number also before letters that are single-letter words
+  (``1a``), thanks to Anthony Tibbs.
+- In ``en-us-g2.ctb``, a lone ⠕ back-translates as a lowercase ``o``,
+  thanks to Quin Gillespie.
+- Keep the apostrophe after a number in the German tables, thanks to
+  Anthony Tibbs.
+- Typed ``euro`` and three dots are preserved in Polish
+  back-translation, thanks to paoscripts.
+- Update the Hungarian hyphenation dictionary to the LibreOffice version
+  of 2025-12-13, thanks to Attila Hammer and Zsolt Torma, and new
+  Hungarian forward and backward exceptions, thanks to Attila Hammer.
+- Small fixes to the Norwegian grade 3 and 8-dot tables, thanks to Lars
+  Bjørndal.
+- The DEL character is forward-only in ``it-it-comp6.utb``, thanks to
+  Quin Gillespie.
 
 Other changes
 -------------
 
-- Fix building with clang and MSVC on Windows, thanks to André
-  Polykanine, and use the native Windows directory API under MinGW too,
-  thanks to Sihu Hwang.
+- The manual is also generated as a single HTML page.
+- Corrections and additions to the manual: how tables are located, the
+  size of the typeform buffer, the backtick in ``context`` and multipass
+  rules, and multipass rules that consume nothing, thanks to Anthony
+  Tibbs and Adam Magued.
+- The NMAKE build reports the same version as the Autotools build,
+  thanks to André Polykanine.
+- The table compiler rejects some malformed rules it used to accept
+  silently. None of the tables shipped with liblouis are affected:
+
+  - the two operands of a ``swap`` rule must have the same number of
+    items, thanks to Dylan Pulver;
+  - the search operand of ``swapdd`` must be single cells, thanks to
+    Baris Ari;
+  - multipass variables only take values from 0 to 255, and ``#N+``
+    stops at 255.
 
 Deprecation notice
 ------------------
 
-- The ``spacing`` parameter of ``lou_translate``,
-  ``lou_translateString``, ``lou_backTranslate`` and
-  ``lou_backTranslateString`` is deprecated. It never worked reliably
-  and has no known users. Pass ``NULL`` instead. API and ABI
-  compatibility are preserved. Thanks to Anthony Tibbs.
+- None
 
 Backwards incompatible changes
 ------------------------------
 
+- ``es.tbl`` is removed, use ``es-g1.ctb`` instead.
+
 Invisible changes
 -----------------
 
-- Silence compiler warnings, thanks to Klaus Rettinghaus.
-- More test cases for the German grade 2 contraction dictionary, thanks
-  to Marcel Fichtner.
-- The docker images are based on debian:bookworm instead of
-  debian:bullseye, thanks to Attila Hammer.
-- Add a workflow for NMAKE, thanks to Leonard de Ruijter.
+- The Welsh and Latvian tables use ``compbrl`` instead of the deprecated
+  ``literal`` opcode, so they no longer print warnings when loaded,
+  thanks to Toprak.
+- The Thai tables name their character classes.
+- More UEB tests, and the YAML tests name their display tables.
 
 New, renamed or removed tables
 ------------------------------
@@ -149,12 +186,15 @@ New, renamed or removed tables
 New
 ~~~
 
-- ``en-nz-g1.utb``
-- ``en-nz-g2.ctb``
-- ``fr-bfu-comp6-puncs-math.uti``
-- ``ht-frenchcompatibility.uti``
-- ``ht-g1.utb``
-- ``ru-math.uti``
+- ``cyrillicLetterDef6Dots.uti``
+- ``cyrillicTableLatinCompatibility.uti``
+- ``es-chem-8dots.utb``
+- ``es-chess.utb``
+- ``es-math-8dots.utb``
+- ``eu.tbl``
+- ``gl.tbl``
+- ``ky-g1.utb``
+- ``uk-eu.utb``
 
 Renamed
 ~~~~~~~
@@ -164,13 +204,13 @@ Renamed
 Removed
 ~~~~~~~
 
-- None
+- ``es.tbl``
 
 Next release
 ============
 
-The next release will be published on November 30 2026 so please keep up
-the excellent work and keep those improvements coming.
+The next release will be published on March 8 2027 so please keep up the
+excellent work and keep those improvements coming.
 
 Share and Enjoy!
 
@@ -186,4 +226,7 @@ Footnotes
    https://github.com/liblouis/liblouisutdml
 
 .. [3]
-   https://github.com/liblouis/liblouis/milestone/49?closed=1
+   https://github.com/liblouis/liblouis/milestone/50?closed=1
+
+.. [4]
+   https://github.com/liblouis/louis-rs
