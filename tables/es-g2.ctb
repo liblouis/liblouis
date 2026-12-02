@@ -237,8 +237,8 @@ noback context `["E"]$s"hi" @7-15
 noback context `["E"]$s"Hi" @7-15
 noback context `["E"]$s"HI" @7-15
 noback context `["E"]$s"hI" @7-15
-noback pass2 @46@7@15 @5@46@15
-noback pass2 @7@15@46 @5@46@15
+noback pass2 @46@7@15 @46@5@15
+noback pass2 @7@15@46 @46@5@15
 noback context $s["U"]$s"o" @7-136
 noback context $s["U"]$s"O" @7-136
 noback context $s["U"]$s"ho" @7-136
@@ -251,8 +251,8 @@ noback context `["U"]$s"ho" @7-136
 noback context `["U"]$s"Ho" @7-136
 noback context `["U"]$s"HO" @7-136
 noback context `["U"]$s"hO" @7-136
-noback pass2 @46@7@136 @5@46@136
-noback pass2 @7@136@46 @5@46@136
+noback pass2 @46@7@136 @46@5@136
+noback pass2 @7@136@46 @46@5@136
 
 # A word with k or w that starts with a capital letter after an opening sign: the second pass
 # put the dot 5 of the word before the sign, but it belongs after the sign and before the capital
