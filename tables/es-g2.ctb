@@ -218,6 +218,37 @@ noback pass3 @0@36@456@14@1235 @0@5@36@456@14@1235
 noback pass3 @0@36@456@234@1236 @0@5@36@456@234@1236
 noback pass3 @0@36@456@145@135 @0@5@36@456@145@135
 
+# Conjunction e/u in capitals (v4 preview): E before a word with i or hi, U before one with o or ho.
+# The context rule leaves a marker (dot 7) that the second pass turns into dot 5 before the capital sign.
+noback context $s["E"]$s"i" @7-15
+noback context $s["E"]$s"I" @7-15
+noback context $s["E"]$s"hi" @7-15
+noback context $s["E"]$s"Hi" @7-15
+noback context $s["E"]$s"HI" @7-15
+noback context $s["E"]$s"hI" @7-15
+noback context `["E"]$s"i" @7-15
+noback context `["E"]$s"I" @7-15
+noback context `["E"]$s"hi" @7-15
+noback context `["E"]$s"Hi" @7-15
+noback context `["E"]$s"HI" @7-15
+noback context `["E"]$s"hI" @7-15
+noback pass2 @46@7@15 @5@46@15
+noback pass2 @7@15@46 @5@46@15
+noback context $s["U"]$s"o" @7-136
+noback context $s["U"]$s"O" @7-136
+noback context $s["U"]$s"ho" @7-136
+noback context $s["U"]$s"Ho" @7-136
+noback context $s["U"]$s"HO" @7-136
+noback context $s["U"]$s"hO" @7-136
+noback context `["U"]$s"o" @7-136
+noback context `["U"]$s"O" @7-136
+noback context `["U"]$s"ho" @7-136
+noback context `["U"]$s"Ho" @7-136
+noback context `["U"]$s"HO" @7-136
+noback context `["U"]$s"hO" @7-136
+noback pass2 @46@7@136 @5@46@136
+noback pass2 @7@136@46 @5@46@136
+
 # One dot 5 is enough when the word has its own (qué, kilómetro).
 noback pass2 @5@26@5 @26@5
 noback pass2 @5@235@5 @235@5
