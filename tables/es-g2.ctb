@@ -171,6 +171,11 @@ noback context $l["?"]"\"" @5-26
 noback context $l["?"]"»" @5-26
 noback context $l["?"]"”" @5-26
 
+# The same for the closing quotation marks after a word with k or w (Table 22; 4.2.3.1: @non@<}).
+noback context $l["»"] @5-236
+noback context $l["”"] @5-236
+noback context $l["\""] @5-236
+
 # An opening sign in front of a word in lower case: dot 5 before the sign. In front of a
 # capital letter or a number the sign for those separates it. With several opening signs the
 # dot 5 goes before the last one.
@@ -218,7 +223,7 @@ noback pass3 @0@36@456@14@1235 @0@5@36@456@14@1235
 noback pass3 @0@36@456@234@1236 @0@5@36@456@234@1236
 noback pass3 @0@36@456@145@135 @0@5@36@456@145@135
 
-# Conjunction e/u in capitals (v4 preview): E before a word with i or hi, U before one with o or ho.
+# Conjunction e/u in capitals: E before a word with i or hi, U before one with o or ho.
 # The context rule leaves a marker (dot 7) that the second pass turns into dot 5 before the capital sign.
 noback context $s["E"]$s"i" @7-15
 noback context $s["E"]$s"I" @7-15
