@@ -249,6 +249,14 @@ noback context `["U"]$s"hO" @7-136
 noback pass2 @46@7@136 @5@46@136
 noback pass2 @7@136@46 @5@46@136
 
+# A word with k or w that starts with a capital letter after an opening sign: the second pass
+# put the dot 5 of the word before the sign, but it belongs after the sign and before the capital
+# sign (4.2.3.1: {cum @laude). With several opening signs, dot 5 goes before the last one.
+noback pass3 @5@26@46 @26@5@46
+noback pass3 @5@235@46 @235@5@46
+noback pass3 @5@236@46 @236@5@46
+noback pass3 @5@126@46 @126@5@46
+
 # One dot 5 is enough when the word has its own (qué, kilómetro).
 noback pass2 @5@26@5 @26@5
 noback pass2 @5@235@5 @235@5
