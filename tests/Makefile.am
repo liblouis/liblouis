@@ -166,6 +166,7 @@ dist_braille_specs_TESTS =				  \
 	braille-specs/ka.yaml				  \
 	braille-specs/kk.yaml				  \
 	braille-specs/kmr.yaml				  \
+	braille-specs/kn.yaml				  \
 	braille-specs/ko-2006-g2_harness.yaml		  \
 	braille-specs/ko-g2_harness.yaml		  \
 	braille-specs/ky.yaml				  \

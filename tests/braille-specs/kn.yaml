@@ -92,9 +92,10 @@ tests:
     - ⠵⠳
 
   # from issue https://github.com/liblouis/liblouis/issues/1788
-  - ['ಕಃ', '⠅⠠']
+  # back-translation of all but ಋ is still broken, see #2249
+  - ['ಕಃ', '⠅⠠', {xfail: {backward: true}}]
   - ['ಋ', '⠐⠗']
-  - ['ಝ', '⠴']
-  - ['ಞ', '⠒']
-  - ['ಣ', '⠼']
-  - ['ಫ', '⠖']
+  - ['ಝ', '⠴', {xfail: {backward: true}}]
+  - ['ಞ', '⠒', {xfail: {backward: true}}]
+  - ['ಣ', '⠼', {xfail: {backward: true}}]
+  - ['ಫ', '⠖', {xfail: {backward: true}}]

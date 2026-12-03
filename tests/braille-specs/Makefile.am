@@ -105,6 +105,7 @@ EXTRA_DIST =					\
 	ka.yaml					\
 	kk.yaml					\
 	kmr.yaml				\
+	kn.yaml					\
 	ko-2006-g2_harness.yaml			\
 	ko-g2_harness.yaml			\
 	ky.yaml					\
