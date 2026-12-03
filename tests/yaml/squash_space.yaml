@@ -1,6 +1,11 @@
 # Converted from squash_space.c
 # Note: Long strings consisting of spaces cannot be folded in yaml.
 
+display: |
+  display \t 9
+  display \n 24578
+  display \x00a0 a
+  include tables/text_nabcc.dis
 table: |
   space \t 9
   space \n 24578
@@ -36,6 +41,7 @@ tests:
   - - "\n    "
     - "\n "
 
+display: tables/text_nabcc.dis
 table: |
   space \t 9
   space \x00a0 a

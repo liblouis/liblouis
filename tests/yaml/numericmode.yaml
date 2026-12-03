@@ -1,8 +1,10 @@
-table: |
+display: |
   display , 6
   display # 3456
   display ; 56
   display - 36
+  include tables/text_nabcc.dis
+table: |
   punctuation - 36
   include tables/spaces.uti
   include tables/latinLetterDef6Dots.uti
@@ -58,12 +60,14 @@ tests:
     - "#abc,abcabc"
 
 # numericmodechars vs. midendnumericmodechars
-table: |
+display: |
   display , 6
   display # 3456
   display ; 56
   display - 36
   display . 46
+  include tables/text_nabcc.dis
+table: |
   punctuation , 6
   punctuation - 36
   punctuation . 46
@@ -106,6 +110,11 @@ tests:
 # Regression test for issue #401: If same dots are defined as endcapsword and nocontractsign, they don't work as nocontractsign
 # (https://github.com/liblouis/liblouis/issues/401)
 # The issue was fixed by https://github.com/liblouis/liblouis/pull/611.
+display: |
+  display | 456
+  display ; 56
+  display # 3456
+  include tables/text_nabcc.dis
 table: |
   display | 456
   display ; 56
@@ -120,9 +129,6 @@ table: |
   nonumsign          56
   numericnocontchars abcdefghij
 table: |
-  display | 456
-  display ; 56
-  display # 3456
   include tables/latinLetterDef6Dots.uti
   include tables/digits6Dots.uti
   include tables/litdigits6Dots.uti
@@ -152,11 +158,13 @@ tests:
 # Numeric mode can also be implemented using the generic mode feature,
 # but only for forward translation, and some things are not supported
 # yet.
-table: |
+display: |
   display # 3456
   display , 6
   display ; 56
   display - 36
+  include tables/text_nabcc.dis
+table: |
   include tables/latinLetterDef6Dots.uti
   base digit 1 a
   base digit 2 b

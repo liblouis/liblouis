@@ -1,6 +1,9 @@
 # negation of attribute matcher
 
 # "!$u" matches a single character that is not a letter
+display: |
+  display ; 46
+  include tables/text_nabcc.dis
 table: |
   include tables/latinLetterDef6Dots.uti
   sign ; 46
@@ -10,6 +13,9 @@ tests:
     - ;foo
 
 # "!$u2" matches exactly two characters that are not letters
+display: |
+  display ; 46
+  include tables/text_nabcc.dis
 table: |
   include tables/latinLetterDef6Dots.uti
   sign ; 46
@@ -25,6 +31,9 @@ tests:
     - f;oo
 
 # "!$u" never matches the empty string
+display: |
+  display ; 46
+  include tables/text_nabcc.dis
 table: |
   include tables/latinLetterDef6Dots.uti
   sign ; 46

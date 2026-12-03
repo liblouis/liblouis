@@ -6,6 +6,7 @@ tests:
   - - "⠀"
     - "\\\\0/"
 
+display: tables/unicode-without-blank.dis
 table: |
   include tables/unicode.dis
   include tables/spaces.uti
@@ -29,14 +30,16 @@ tests:
     - ""
     - mode: [noUndefined]
 
-table: |
-  include tables/unicode.dis
-  include tables/spaces.uti
-  include tables/latinLetterDef6Dots.uti
+display: |
   display + 346
   display % 146
   display ( 12356
   display ) 23456
+  include tables/unicode-without-blank.dis
+table: |
+  include tables/unicode.dis
+  include tables/spaces.uti
+  include tables/latinLetterDef6Dots.uti
 flags: {testmode: backward}
 tests:
 

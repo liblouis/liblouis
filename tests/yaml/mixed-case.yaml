@@ -3,6 +3,7 @@
 # we define a very simple table and just test whether the word rule
 # matches when we encounter mixed case input. Since we do not define
 # any caps rules we expect liblouis to ignore capitalization
+display: tables/text_nabcc.dis
 table: |
   include tables/de-chardefs6.cti
   word mit 2345
@@ -16,6 +17,7 @@ tests:
 
 # same test as above basically but this time using an always rule
 # instead of a word rule
+display: tables/text_nabcc.dis
 table: |
   include tables/de-chardefs6.cti
   always mit 2345
@@ -29,6 +31,7 @@ tests:
 
 # here's another test similar to the first one just using a different
 # input text
+display: tables/text_nabcc.dis
 table: |
   include tables/de-chardefs6.cti
   word man 134
@@ -42,6 +45,9 @@ tests:
 
 # when enabling capitalization using a capsletter rule everything
 # works as expected
+display: |
+  display $ 46
+  include tables/text_nabcc.dis
 table: |
   include tables/de-chardefs6.cti
   always mit 2345
@@ -58,6 +64,7 @@ tests:
 # Now, let's try to add capitalization and remove it later in a pass2.
 # This does not work. The mixed case mIt prevents contraction, so
 # removing the capitalization doesn't help (at least no in all cases)
+display: tables/text_nabcc.dis
 table: |
   include tables/de-chardefs6.cti
   always mit 2345
@@ -74,6 +81,7 @@ tests:
 
 # Finally let's try to disable capitalization by correcting the input
 # to be all lowercase. This works.
+display: tables/text_nabcc.dis
 table: |
   include tables/de-chardefs6.cti
   word mit 2345

@@ -1,15 +1,19 @@
 # see issue https://github.com/liblouis/liblouis/issues/787
 
+display: |
+  display ^ 46
+  display = 123456
+  display : 456
+  display . 6
+  display - 25
+  include tables/text_nabcc.dis
 table: |
   include tables/latinLetterDef6Dots.uti
   space \s 0
-  display ^ 46
   capsletter 46
   begcapsword 46-46
   punctuation . 6
   sign - 25
-  display = 123456
-  display : 456
   repword - 123456
   rependword - 456,123456
   always aaa 1-1-1
