@@ -1625,6 +1625,9 @@ tests:
     - ⠨⠑ ⠨⠙⠗⠄ ⠨⠎⠩⠉⠓⠕
   - - la Dra. Vega
     - ⠄ ⠨⠙⠗⠁⠄ ⠨⠧⠑⠛⠁
+  # Example of 2.3 (p. 41): the abbreviation already in the text keeps capital and period.
+  - - Este doctor es el sustituto del Dr. López.
+    - ⠨⠵ ⠙⠗ ⠫ ⠑ ⠎⠥⠎⠞⠊⠞⠥⠞⠕ ⠲ ⠨⠙⠗⠄ ⠨⠇⠬⠏⠑⠵⠄
 
   # Chained principles com- + pre- followed by the final consonant; compre is com- + pr + e, never
   # three principles (B 16-1 v3, 3.1.1).
@@ -1653,7 +1656,7 @@ tests:
   - - león
     - ⠇⠑⠬⠝
   - - ion
-    - ⠊⠕⠝
+    - ⠊⠭
 
   # In lower case these are other words and are not abbreviated (B 16-1 v3, 2.2.2.1 rule 1:
   # cuba, chile, argentina, honduras, panamá).
@@ -1686,3 +1689,62 @@ tests:
     - ⠐⠲⠉⠕⠒⠑⠞⠯
   - - '*distrezas'
     - ⠐⠲⠙⠊⠎⠴⠑⠵⠯
+
+  # Words that are identical to a contraction, a principle or an ending are written
+  # with the general rules; the contraction itself is not used for the whole word.
+  - - dad
+    - ⠙⠹
+  - - ion
+    - ⠊⠭
+  - - ex
+    - ⠑⠭
+  - - ando
+    - ⠩⠙⠕
+  - - brete
+    - ⠆⠑⠞
+  - - menta
+    - ⠍⠢⠞⠁
+  - - mente
+    - ⠍⠢⠞
+  - - tes
+    - ⠞⠫
+  - - os
+    - ⠕⠎
+  - - pro-ONG
+    - ⠖⠕⠤⠨⠨⠭⠛
+
+  # The conjunctions e and u take dot 5 also when they are capitalized: E before a word that
+  # starts with i or hi, U before one that starts with o or ho.
+  - - E impulsivo
+    - ⠨⠐⠑ ⠜⠏⠥⠇⠎⠊⠧⠕
+  - - Es listo e inteligente. E impulsivo
+    - ⠨⠫ ⠇⠊⠎⠞⠕ ⠐⠑ ⠔⠞⠑⠇⠊⠛⠢⠞⠄ ⠨⠐⠑ ⠜⠏⠥⠇⠎⠊⠧⠕
+  - - Pedro E Hilario
+    - ⠨⠏⠑⠲⠕ ⠨⠐⠑ ⠨⠓⠊⠇⠡⠊⠕
+  - - Ana U Otro
+    - ⠨⠩⠁ ⠨⠐⠥ ⠨⠕⠴
+  - - El Dr. Sancho
+    - ⠨⠑ ⠨⠙⠗⠄ ⠨⠎⠩⠉⠓⠕
+  - - Ele
+    - ⠨⠑⠇⠑
+
+  # A capitalized word with k or w after an opening sign: the dot 5 of the word goes after the
+  # sign and before the capital sign (4.2.3, point 1.a).
+  - - ¿Kilo?
+    - ⠢⠐⠨⠅⠊⠇⠕⠐⠢
+  - - ¡Kilo!
+    - ⠖⠐⠨⠅⠊⠇⠕⠖
+  - - (Kilo)
+    - ⠣⠐⠨⠅⠊⠇⠕⠜
+  - - ¿kilo?
+    - ⠢⠐⠅⠊⠇⠕⠐⠢
+
+  # The closing quotation marks keep their dot 5 after a word with k or w (Table 22).
+  - - «kilo»
+    - ⠦⠐⠅⠊⠇⠕⠐⠦
+  - - “kilo”
+    - ⠦⠐⠅⠊⠇⠕⠐⠦
+  - - '"kilo"'
+    - ⠦⠐⠅⠊⠇⠕⠐⠦
+  - - «hola»
+    - ⠐⠦⠓⠕⠇⠁⠐⠦

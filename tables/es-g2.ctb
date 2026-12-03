@@ -171,6 +171,11 @@ noback context $l["?"]"\"" @5-26
 noback context $l["?"]"»" @5-26
 noback context $l["?"]"”" @5-26
 
+# The same for the closing quotation marks after a word with k or w (Table 22; 4.2.3.1: @non@<}).
+noback context $l["»"] @5-236
+noback context $l["”"] @5-236
+noback context $l["\""] @5-236
+
 # An opening sign in front of a word in lower case: dot 5 before the sign. In front of a
 # capital letter or a number the sign for those separates it. With several opening signs the
 # dot 5 goes before the last one.
@@ -217,6 +222,45 @@ noback pass3 @126@456@145@135 @5@126@456@145@135
 noback pass3 @0@36@456@14@1235 @0@5@36@456@14@1235
 noback pass3 @0@36@456@234@1236 @0@5@36@456@234@1236
 noback pass3 @0@36@456@145@135 @0@5@36@456@145@135
+
+# Conjunction e/u in capitals: E before a word with i or hi, U before one with o or ho.
+# The context rule leaves a marker (dot 7) that the second pass turns into dot 5 before the capital sign.
+noback context $s["E"]$s"i" @7-15
+noback context $s["E"]$s"I" @7-15
+noback context $s["E"]$s"hi" @7-15
+noback context $s["E"]$s"Hi" @7-15
+noback context $s["E"]$s"HI" @7-15
+noback context $s["E"]$s"hI" @7-15
+noback context `["E"]$s"i" @7-15
+noback context `["E"]$s"I" @7-15
+noback context `["E"]$s"hi" @7-15
+noback context `["E"]$s"Hi" @7-15
+noback context `["E"]$s"HI" @7-15
+noback context `["E"]$s"hI" @7-15
+noback pass2 @46@7@15 @46@5@15
+noback pass2 @7@15@46 @46@5@15
+noback context $s["U"]$s"o" @7-136
+noback context $s["U"]$s"O" @7-136
+noback context $s["U"]$s"ho" @7-136
+noback context $s["U"]$s"Ho" @7-136
+noback context $s["U"]$s"HO" @7-136
+noback context $s["U"]$s"hO" @7-136
+noback context `["U"]$s"o" @7-136
+noback context `["U"]$s"O" @7-136
+noback context `["U"]$s"ho" @7-136
+noback context `["U"]$s"Ho" @7-136
+noback context `["U"]$s"HO" @7-136
+noback context `["U"]$s"hO" @7-136
+noback pass2 @46@7@136 @46@5@136
+noback pass2 @7@136@46 @46@5@136
+
+# A word with k or w that starts with a capital letter after an opening sign: the second pass
+# put the dot 5 of the word before the sign, but it belongs after the sign and before the capital
+# sign (4.2.3.1: {cum @laude). With several opening signs, dot 5 goes before the last one.
+noback pass3 @5@26@46 @26@5@46
+noback pass3 @5@235@46 @235@5@46
+noback pass3 @5@236@46 @236@5@46
+noback pass3 @5@126@46 @126@5@46
 
 # One dot 5 is enough when the word has its own (qué, kilómetro).
 noback pass2 @5@26@5 @26@5
@@ -1511,7 +1555,7 @@ word sobres 23-1246
 word vodca 1236-135-14-145-1
 word as 1-234
 word os 135-234
-word ion 24-135-1345
+word ion 24-1346
 
 # B 16-1 v3, 3.4.2 rule 4: dr is not contracted in the abbreviation Dr. (Dra., Dres., Dras.)
 # when the text already has it abbreviated.
