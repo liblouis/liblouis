@@ -69,6 +69,7 @@ EXTRA_DIST =					\
 	es-math-8dots.yaml		\
 	et_harness.yaml				\
 	ethio-g1_harness.yaml			\
+	fa-ir-comp8.yaml			\
 	fa-ir-comp8-harness.yaml		\
 	fa-ir-g1-harness.yaml			\
 	fi_harness.yaml				\
