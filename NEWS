@@ -17,8 +17,8 @@ below.
 
 Thanks to Anthony, Leonard, Danil Kostenkov, Sergiy Moskalets, Seeing
 Hands, Urh Strakl, Lars, Attila Hammer, Quin Gillespie, Ammar Rahhal,
-guiador, ultraleetj, paoscripts and everybody else who contributed,
-and as always to Bert.
+guiador, Juan Pablo Bello, paoscripts and everybody else who
+contributed, and as always to Bert.
 
 For a detailed list of all the changes refer to [[https://github.com/liblouis/liblouis/milestone/50?closed=1][the list of closed
 issues]].
@@ -68,17 +68,16 @@ us what you need to switch.
 - Add ~uk-eu.utb~, an uncontracted Ukrainian table that also covers
   the letters of most European languages, thanks to Sergiy Moskalets.
 - Update the Spanish grade 0 and grade 1 tables to the current
-  standards of the Comisión Braille Española, thanks to guiador.
-  ~es.tbl~ is merged into ~es-g1.ctb~. New tables for chess
-  (~es-chess.utb~), 8-dot mathematics (~es-math-8dots.utb~) and 8-dot
-  chemistry (~es-chem-8dots.utb~), and entry tables for Galician
-  (~gl.tbl~) and Basque (~eu.tbl~). The mathematics and chemistry
-  tables need a build with 32-bit Unicode.
+  standards of the Comisión Braille Española, thanks to guiador. New
+  tables for chess (~es-chess.utb~), 8-dot mathematics
+  (~es-math-8dots.utb~) and 8-dot chemistry (~es-chem-8dots.utb~), and
+  entry tables for Galician (~gl.tbl~) and Basque (~eu.tbl~). The
+  mathematics and chemistry tables need a build with 32-bit Unicode.
 - Update the Spanish grade 2 table to version 3 of the CBE document
-  B 16-1, thanks to ultraleetj.
+  B 16-1, thanks to Juan Pablo Bello.
 - In Spanish, back-translate dots 235 and 26 at the start of a word as
   ¡ and ¿, thanks to Anthony Tibbs, and define the underscore as dot 6,
-  thanks to ultraleetj.
+  thanks to Juan Pablo Bello.
 - Improvements to the Biblical Hebrew tables, thanks to Leonard de
   Ruijter:
   - etnachta and zaqef qatan move to the end of the word also across
@@ -137,7 +136,7 @@ us what you need to switch.
 - None
 
 ** Backwards incompatible changes
-- ~es.tbl~ is removed, use ~es-g1.ctb~ instead.
+- None
 
 ** Invisible changes
 - The Welsh and Latvian tables use ~compbrl~ instead of the deprecated
@@ -162,7 +161,7 @@ us what you need to switch.
 - None
 
 *** Removed
-- ~es.tbl~
+- None
 
 * Noteworthy changes in release 3.39.0 (2026-08-31)
 A lot of dedicated work by Bue, Tiago, Clive, Leonard, Anthony,
