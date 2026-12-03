@@ -563,6 +563,25 @@ findEmphasisClass(const TranslationTableHeader *table, const TranslationTableRul
 	return -1;
 }
 
+/* Return the user-defined mode (1 to MAX_MODES - 1) that the given indicator rule
+ * belongs to, or 0 if none, and set indicatorType to the kind of indicator. Mode 0 is
+ * uppercase, which is handled separately. */
+static int
+findUserMode(const TranslationTableHeader *table, const TranslationTableRule *rule,
+		EmphCodeOffset *indicatorType) {
+	TranslationTableOffset ruleOffset =
+			(TranslationTableOffset)(((char *)rule - (char *)&table->ruleArea[0]) /
+					sizeof(TranslationTableData));
+	int i, j;
+	for (i = 1; i < MAX_MODES && table->modes[i].value; i++)
+		for (j = 0; j < lenPhraseOffset; j++)
+			if (table->emphRules[MAX_EMPH_CLASSES + i][j] == ruleOffset) {
+				*indicatorType = j;
+				return i;
+			}
+	return 0;
+}
+
 /* Return true if the given rule has the same cells as one of the table's
  * end-of-capitals-passage indicators ("endcapsphrase" or "endcaps"). */
 static int
@@ -833,6 +852,44 @@ back_selectRule(const TranslationTableHeader *table, int pos, int mode,
 						 * letter sign). */
 						if (ctx.allUpperPhrase) return;
 						break;
+					case CTO_ModeLetter:
+					case CTO_BegModeWord:
+					case CTO_EndModeWord:
+					case CTO_BegMode:
+					case CTO_EndMode:
+					case CTO_BegModePhrase:
+					case CTO_EndModePhrase: {
+						/* Indicators of user-defined modes are recognized but
+						 * dropped (see below). To avoid swallowing cells that mean
+						 * something else, require that the cell the indicator
+						 * applies to can represent a character of the mode: the
+						 * following cell for begin and letter indicators and for
+						 * "endmodephrase before" (which is placed before the last
+						 * word), the preceding cell for the other end indicators.
+						 * The cells are checked rather than the output, because
+						 * mode characters usually share their cells with other
+						 * characters. */
+						EmphCodeOffset indicatorType;
+						int m = findUserMode(table, *currentRule, &indicatorType);
+						if (m) {
+							TranslationTableCharacterAttributes cellAttributes;
+							switch (indicatorType) {
+							case endPhraseAfterOffset:
+							case endOffset:
+							case endWordOffset:
+								cellAttributes = pos > 0
+										? getDots(input->chars[pos - 1], table)
+												  ->attributes
+										: 0;
+								break;
+							default:
+								cellAttributes = afterAttributes;
+								break;
+							}
+							if (cellAttributes & table->modes[m].mode) return;
+						}
+						break;
+					}
 					case CTO_EmphLetter:
 					case CTO_BegEmphWord:
 					case CTO_EndEmphWord:
@@ -1386,6 +1443,19 @@ backTranslateString(const TranslationTableHeader *table, int mode, int currentPa
 			continue;
 			break;
 		case CTO_EndComp:
+			while (currentDotslen-- > 0) posMapping[pos++] = output->length;
+			continue;
+			break;
+		case CTO_ModeLetter:
+		case CTO_BegModeWord:
+		case CTO_EndModeWord:
+		case CTO_BegMode:
+		case CTO_EndMode:
+		case CTO_BegModePhrase:
+		case CTO_EndModePhrase:
+			/* Mode indicators other than caps are recognized but otherwise ignored:
+			 * the back-translator does not (yet) select characters based on the
+			 * active mode. */
 			while (currentDotslen-- > 0) posMapping[pos++] = output->length;
 			continue;
 			break;
