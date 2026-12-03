@@ -60,13 +60,14 @@ EXTRA_DIST =					\
 	en-us-emphasis_harness.yaml		\
 	en-us-comp8-ext-back_harness.yaml	\
 	en-us-comp8-ext-for_harness.yaml	\
+	en-us-g1.yaml				\
 	en-us-g2.yaml				\
 	en-us-g2-dictionary_harness.yaml	\
 	eo-g1_harness.yaml			\
-	es-chess.yaml			\
+	es-chess.yaml				\
 	es-g0-g1.yaml				\
 	es-g2.yaml				\
-	es-math-8dots.yaml		\
+	es-math-8dots.yaml			\
 	et_harness.yaml				\
 	ethio-g1_harness.yaml			\
 	fa-ir-comp8-harness.yaml		\
