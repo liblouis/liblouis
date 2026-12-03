@@ -242,6 +242,8 @@ table_files = \
 	hy.tbl \
 	IPA-unicode-range.uti \
 	IPA.utb \
+	id-id-g1.utb \
+	id-id-g2.ctb \
 	is-chardefs6.cti \
 	is-chardefs8.cti \
 	is.ctb \
@@ -499,13 +501,16 @@ $(fuzzing_yml): $(srcdir)/Makefile.am
 all-local: $(fuzzing_yml)
 
 # tables that use macros need to be expanded
-BUILT_SOURCES = nl-chardefs.uti nl-NL-g0.utb
-CLEANFILES = nl-chardefs.uti nl-NL-g0.utb
+BUILT_SOURCES = nl-chardefs.uti nl-NL-g0.utb id-id-g2.ctb
+CLEANFILES = nl-chardefs.uti nl-NL-g0.utb id-id-g2.ctb
 nl-chardefs.uti nl-NL-g0.utb: % : %.in Makefile
 	m4 -G $< > $@
+id-id-g2.ctb: id-id-g2.ctb.in Makefile
+	m4 -P $< > $@
 
 tablesdir = $(datadir)/liblouis/tables
 tables_DATA = $(table_files)
 EXTRA_DIST = $(table_files) \
+	id-id-g2.ctb.in \
 	nl-chardefs.uti.in \
 	nl-NL-g0.utb.in
