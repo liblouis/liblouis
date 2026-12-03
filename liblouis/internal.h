@@ -261,7 +261,6 @@ typedef enum { /* Op codes */
 	CTO_SeqBeforeChars,
 	CTO_SeqAfterChars,
 	CTO_SeqAfterPattern,
-	CTO_SeqAfterExpression,
 	CTO_EmphClass,
 
 	/* Do not change the order of the following opcodes! */
@@ -466,8 +465,6 @@ typedef struct { /* translation table */
 	EmphasisClass emphClasses[MAX_EMPH_CLASSES];
 	EmphasisClass modes[MAX_MODES];
 	int seqPatternsCount;
-	widechar seqAfterExpression[SEQPATTERNSIZE];
-	int seqAfterExpressionLength;
 	TranslationTableOffset emphRules[MAX_EMPH_CLASSES + MAX_MODES]
 									[9]; /* 9 is the size of the EmphCodeOffset enum */
 	TranslationTableOffset begComp;
