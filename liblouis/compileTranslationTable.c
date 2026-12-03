@@ -188,7 +188,6 @@ static const char *opcodeNames[CTO_None] = {
 	"seqbeforechars",
 	"seqafterchars",
 	"seqafterpattern",
-	"seqafterexpression",
 	"emphclass",
 	"emphletter",
 	"begemphword",
@@ -3900,18 +3899,6 @@ doOpcode:
 			for (int k = 0; k < ruleChars.length; k++)
 				(*table)->seqPatterns[(*table)->seqPatternsCount++] = ruleChars.chars[k];
 			(*table)->seqPatterns[(*table)->seqPatternsCount++] = 0;
-			return 1;
-
-		case CTO_SeqAfterExpression:
-			if (!getRuleCharsText(file, &ruleChars)) return 0;
-			if ((ruleChars.length + 1) > SEQPATTERNSIZE) {
-				compileError(file, "More than %d characters", SEQPATTERNSIZE);
-				return 0;
-			}
-			for (int k = 0; k < ruleChars.length; k++)
-				(*table)->seqAfterExpression[k] = ruleChars.chars[k];
-			(*table)->seqAfterExpression[ruleChars.length] = 0;
-			(*table)->seqAfterExpressionLength = ruleChars.length;
 			return 1;
 
 		case CTO_CapsModeChars:
