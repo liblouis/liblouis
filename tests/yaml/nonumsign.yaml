@@ -1,8 +1,10 @@
-table: |
+display: |
   display , 6
   display # 3456
   display ; 56
   display - 36
+  include tables/text_nabcc.dis
+table: |
   punctuation - 36
   include tables/spaces.uti
   include tables/latinLetterDef6Dots.uti

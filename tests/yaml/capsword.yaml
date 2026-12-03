@@ -1,9 +1,13 @@
-table: |
+display: |
   display , 456
   display # 3456
   display ; 56
   display . 5
   display - 36
+  display % 123456
+  display - 36
+  include tables/text_nabcc.dis
+table: |
   sign % 123456
   punctuation - 36
   include tables/spaces.uti
@@ -49,12 +53,16 @@ tests:
     - ",abc-abc"
 
 # Compare with behavior of begcaps/endcaps
-table: |
+display: |
   display , 456
   display # 3456
   display ; 56
   display . 5
   display - 36
+  display % 123456
+  display - 36
+  include tables/text_nabcc.dis
+table: |
   sign % 123456
   punctuation - 36
   include tables/spaces.uti
@@ -108,8 +116,8 @@ tests:
 # Regression test for issue #361: Consistency between for and back trans with capsword and punctuation/math
 # (https://github.com/liblouis/liblouis/issues/361)
 # The issue was fixed by https://github.com/liblouis/liblouis/pull/611.
+display: tables/unicode.dis
 table: |
-  include tables/unicode.dis
   punctuation . 3
   punctuation , 2
   punctuation - 36
@@ -131,13 +139,15 @@ tests:
 # Regression test for issue #1608: capsword mode should be terminated by
 # non-alphabetic characters within multi-character endword rule output
 # (https://github.com/liblouis/liblouis/issues/1608)
-table: |
+display: |
   display , 456
   display # 3456
   display ; 56
   display . 5
   display - 36
   display ' 3
+  include tables/text_nabcc.dis
+table: |
   sign % 123456
   punctuation - 36
   punctuation ' 3
@@ -166,10 +176,12 @@ tests:
 # The capitals passage indicator "before last word" has the same cells as
 # begcapsword. Inside a passage, it must be read as the end of the passage,
 # otherwise the passage never ends.
-table: |
+display: |
   display ^ 45
   display ~ 46
   display ' 6
+  include tables/text_nabcc.dis
+table: |
   include tables/latinLetterDef6Dots.uti
   space \s 0
   capsletter 46

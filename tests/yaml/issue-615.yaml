@@ -1,5 +1,13 @@
 # Test for issue #615: The always opcode unworking after the numeral (https://github.com/liblouis/liblouis/issues/615)
 
+display: |
+  display x 1
+  display y 2
+  display z 3
+  display 4 4
+  display a 5
+  display . 6
+  include tables/text_nabcc.dis
 table: |
   letter x 1
   letter y 2
@@ -19,6 +27,14 @@ tests:
 # reaching the next space. In this test the nocontractsign is not
 # defined so the "xy" should be contracted because there is no space
 # after the "4"
+display: |
+  display x 1
+  display y 2
+  display z 3
+  display 4 4
+  display a 5
+  display . 6
+  include tables/text_nabcc.dis
 table: |
   letter x 1
   letter y 2
