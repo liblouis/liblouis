@@ -137,16 +137,17 @@ lowercase w 2456b
 
 # Then we define a class and a swap set. The class is needed to make the negations work.
 # (does not work with only the swapdd rule: is this a bug?)
-attribute kw kw # this is the 1st class defined in this table, so we can also use $x instead of %kw
+attribute kw kw
+attribute kwspace kw\s
 # The swap set is needed for the rule that removes the virtual dots.
 swapdd kw 13b,2456b 13,2456
 # We are using the same name for both because we can.
 
 # In a first pass we add the dot 5.
 noback pass2 _$s[%kw] @5*
-noback pass2 _$s[!$xs.%kw] @5* # !$xs means "anything but a K, W or SPACE"
+noback pass2 _$s[!%kwspace.%kw] @5* # anything but a K, W or SPACE
 noback pass2 `[%kw] @5*
-noback pass2 `[!$xs.%kw] @5*
+noback pass2 `[!%kwspace.%kw] @5*
 
 # In a second pass we remove the virtual dots.
 noback pass3 %kw %kw
