@@ -5364,14 +5364,20 @@ _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 	if (srcmax < 1024) srcmax = 1024;
 	if (destmax < 1024) destmax = 1024;
 	switch (buffer) {
-	case alloc_typebuf:
-		if (destmax > sizeTypebuf) {
+	case alloc_typebuf: {
+		/* indexed by input position, and by output position after a corrections pass */
+		int bufSize;
+		if (srcmax >= destmax)
+			bufSize = srcmax;
+		else
+			bufSize = destmax;
+		if (bufSize > sizeTypebuf) {
 			if (typebuf != NULL) free(typebuf);
-			// TODO: should this be srcmax?
-			typebuf = malloc((destmax + 4) * sizeof(formtype));
+			typebuf = malloc((bufSize + 4) * sizeof(formtype));
 			if (!typebuf) _lou_outOfMemory();
-			sizeTypebuf = destmax;
+			sizeTypebuf = bufSize;
 		}
+	}
 		return typebuf;
 
 	case alloc_wordBuffer:

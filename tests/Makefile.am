@@ -32,6 +32,7 @@ check_metadata_SOURCES = check_metadata.c
 suggestChunks_SOURCES = suggestChunks.c
 swapdd_SOURCES = swapdd.c
 charToFallbackDots_SOURCES = charToFallbackDots.c
+typebufLongInput_SOURCES = typebufLongInput.c
 
 program_TESTS =					\
 	backtranslation_emphasis		\
@@ -51,7 +52,8 @@ program_TESTS =					\
 	typeform_for_emphclass			\
 	suggestChunks				\
 	swapdd					\
-	charToFallbackDots
+	charToFallbackDots			\
+	typebufLongInput
 
 check_PROGRAMS = $(program_TESTS)
 
