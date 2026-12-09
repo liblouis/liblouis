@@ -139,3 +139,44 @@ tests:
     - outputPos: [0, 0]
       inputPos: [0]
       mode: [noUndefined]
+
+# an undefined character has the attributes of a space, so the text on
+# each side of it is translated as standing alone, and emphasis puts no
+# indicator on it
+display: tables/unicode.dis
+table: tables/en-ueb-g2.ctb
+flags: {testmode: forward}
+tests:
+  # a semicolon after an undefined character, as after a space, takes
+  # the grade 1 indicator (ª and º are undefined, ¹ too)
+  - - '©; ª; «'
+    - '⠘⠉⠆⠀⠄⡳⠭⠴⠴⠁⠁⠄⠰⠆⠀⠸⠦'
+  - - '¸; ¹; º; »'
+    - '⠘⠯⠆⠀⠄⡳⠭⠴⠴⠃⠔⠄⠰⠆⠀⠄⡳⠭⠴⠴⠃⠁⠄⠰⠆⠀⠸⠴'
+  - - 'ª; b'
+    - '⠄⡳⠭⠴⠴⠁⠁⠄⠰⠆⠀⠰⠃'
+  # emphasis puts no indicator on an undefined character
+  - - '©; ª; «'
+    - '⠈⠼⠆⠘⠉⠆⠀⠄⡳⠭⠴⠴⠁⠁⠄⠰⠆⠀⠈⠼⠆⠸⠦'
+    - typeform: {trans1: '+  +  +'}
+  - - '¸; ¹; º; »'
+    - '⠈⠼⠆⠘⠯⠆⠀⠄⡳⠭⠴⠴⠃⠔⠄⠰⠆⠀⠄⡳⠭⠴⠴⠃⠁⠄⠰⠆⠀⠈⠼⠆⠸⠴'
+    - typeform: {trans1: '+  +  +  +'}
+  - - 'ª b'
+    - '⠄⡳⠭⠴⠴⠁⠁⠄⠀⠰⠃'
+    - typeform: {italic: '+  '}
+  - - 'ª b'
+    - '⠄⡳⠭⠴⠴⠁⠁⠄⠀⠰⠃'
+    - typeform: {trans1: '+  '}
+  # a letter next to an undefined character stands alone
+  - - 'ªb'
+    - '⠄⡳⠭⠴⠴⠁⠁⠄⠰⠃'
+  - - 'bª'
+    - '⠰⠃⠄⡳⠭⠴⠴⠁⠁⠄'
+  # and so does a word: "be" is the wordsign
+  - - 'ªbe'
+    - '⠄⡳⠭⠴⠴⠁⠁⠄⠆'
+  # italic over "bª" marks "b" as a single letter
+  - - 'bª c'
+    - '⠨⠆⠰⠃⠄⡳⠭⠴⠴⠁⠁⠄⠀⠰⠉'
+    - typeform: {italic: '++  '}
