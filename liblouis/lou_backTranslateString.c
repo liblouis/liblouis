@@ -305,7 +305,7 @@ _lou_backTranslate(const char *tableList, const char *displayTableList,
 		passPosMapping[realInlen] = output.length;
 		if (passPosMapping == posMapping) {
 			passPosMapping = posMapping2;
-			if (realInlen < input.length) *inlen = realInlen;
+			*inlen = realInlen;
 		} else {
 			int *prevPosMapping = posMapping3;
 			memcpy((int *)prevPosMapping, posMapping, (*inlen + 1) * sizeof(int));
