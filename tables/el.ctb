@@ -560,14 +560,14 @@ noback pass2 @135[%accent]@13456	*@136	# ου Omicron Upsilon
 noback pass2 @13456[%accent]@24	*@12456	# υι Upsilon Iota
 
 # For back translation, move the accents to before the second vowel.
-nofor pass2 [%accent]@126	@1*@24	# αι Alpha Iota
-nofor pass2 [%accent]@16	@1*@13456	# αυ Alpha Upsilon
-nofor pass2 [%accent]@146	@15*@24	# ει Epsilon Iota
-nofor pass2 [%accent]@156	@15*@13456	# ευ Epsilon Upsilon
-nofor pass2 [%accent]@1256	@345*@13456	# ηυ Eta Upsilon
-nofor pass2 [%accent]@246	@135*@24	# οι Omicron Iota
-nofor pass2 [%accent]@136	@135*@13456	# ου Omicron Upsilon
-nofor pass2 [%accent]@12456	@13456*@24	# υι Upsilon Iota
+nofor pass2 #1=0[%accent]@126	@1*@24	# αι Alpha Iota
+nofor pass2 #1=0[%accent]@16	@1*@13456	# αυ Alpha Upsilon
+nofor pass2 #1=0[%accent]@146	@15*@24	# ει Epsilon Iota
+nofor pass2 #1=0[%accent]@156	@15*@13456	# ευ Epsilon Upsilon
+nofor pass2 #1=0[%accent]@1256	@345*@13456	# ηυ Eta Upsilon
+nofor pass2 #1=0[%accent]@246	@135*@24	# οι Omicron Iota
+nofor pass2 #1=0[%accent]@136	@135*@13456	# ου Omicron Upsilon
+nofor pass2 #1=0[%accent]@12456	@13456*@24	# υι Upsilon Iota
 
 ##############
 # Indicators #
