@@ -197,10 +197,9 @@ nofor pass2 #1=1[@23456] #3=0@23456a
 nofor context @23456a "]"
 # in math context, after left braces, @13456 means "}" unless other brackets
 # are also open
-attribute brlnonumsign ⠸
-nofor pass2 #1=1#2=1#3=0#4=0!%brlnonumsign[@13456] @13456a
-nofor pass2 #1=1#2=1#3=1!%brlnonumsign[@13456] *
-nofor pass2 #1=1#2=1#4=1!%brlnonumsign[@13456] *
+nofor pass2 #1=1#2=1#3=0#4=0[@13456] @13456a
+nofor pass2 #1=1#2=1#3=1[@13456] *
+nofor pass2 #1=1#2=1#4=1[@13456] *
 nofor context @13456a "}"
 # in math context, @235 means plus sign
 nofor pass2 #1=1[@235] @235a
