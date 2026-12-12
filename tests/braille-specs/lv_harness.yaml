@@ -1,4 +1,7 @@
 # Based on the Latvian braille specifications <http://liblouis.io/braille-specs/latvian>
+# and on Gunta Bite, "Iespieddarbu latviešu valodā reprodukcija Braila
+# rakstā. Metodiskās vadlīnijas", Latvijas Neredzīgo bibliotēka, 2022
+# <https://neredzigobiblioteka.lv/wp-content/uploads/2025/03/Metodiskas-vadlinijas-Braila-rakstam.pdf>
 #
 # Copyright © 2017-2018 Rimas Kudelis
 # Copyright © 2018 Gatis Grintals
@@ -41,6 +44,11 @@ tests:
   - - Single digits
     - 1 2 3 4 5 6 7 8 9 0
     - ⠼⠁ ⠼⠃ ⠼⠉ ⠼⠙ ⠼⠑ ⠼⠋ ⠼⠛ ⠼⠓ ⠼⠊ ⠼⠚
+  # Numbers from the guidelines (Bite 2022, pp. 25-26): the numeric
+  # indicator 3456 (same cell as "ž") is written only before the first digit
+  - - Numbers
+    - 125 1257 10 1000
+    - ⠼⠁⠃⠑ ⠼⠁⠃⠑⠛ ⠼⠁⠚ ⠼⠁⠚⠚⠚
   - - Punctuation and other symbols
     - ', . ? ! ; : '' « » ( ) a-b'
     - ⠂ ⠲ ⠢ ⠖ ⠆ ⠒ ⠄ ⠦ ⠴ ⠶ ⠶ ⠁⠤⠃
@@ -71,8 +79,8 @@ tests:
     - ⠷ ⠾
   - - '{ }'
     - ⠯ ⠽
-  - - '#'
-    - ⠼
+  - - '# #a' # number sign (hashtag); 3456 is the numeric indicator and ž
+    - ⠸⠹ ⠸⠹⠁
   - - '&'
     - ⠈⠯
   - - '~'
