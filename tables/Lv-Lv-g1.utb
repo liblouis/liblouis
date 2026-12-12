@@ -26,6 +26,11 @@
 # Modifications done by Bert Frees based on input from Gatis Grintals
 # and Artis Raugulis.
 
+# Reference: Gunta Bite, "Iespieddarbu latviešu valodā reprodukcija
+# Braila rakstā. Metodiskās vadlīnijas", Latvijas Neredzīgo bibliotēka,
+# 2022.
+# <https://neredzigobiblioteka.lv/wp-content/uploads/2025/03/Metodiskas-vadlinijas-Braila-rakstam.pdf>
+
 include text_nabcc.dis
 
 space \x00a0 a
@@ -35,7 +40,7 @@ include spaces.uti
 
 punctuation ! 235				exclamation sign 						x0021
 punctuation " 356				double quote								x0022
-sign # 3456							number sign									x0023
+sign # 456-1456						number sign (hashtag)						x0023
 sign $ 4-256						dollar sign									x0024
 math % 3456-245-356					percent sign								x0025
 sign & 4-12346					ampersand										z0026
