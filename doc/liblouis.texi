@@ -979,7 +979,9 @@ the same characters to decide whether a @code{word} rule applies: the
 text before the cells must end in a delimiter (possibly followed by
 @code{seqbeforechars} characters) and the cells after them must read
 as @code{seqafterchars} characters or @code{seqafterpattern} strings
-up to the next delimiter.
+up to the next delimiter. In both directions, a delimiter next to the
+letters of a @code{sufword} or @code{prfword} rule (@pxopref{sufword},
+@pxopref{prfword}) also counts as a word boundary.
 
 Spaces do not need to be listed as
 they are automatically delimiters.

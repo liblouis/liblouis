@@ -49,8 +49,9 @@ typedef struct {
  * e.g. not fire after a hyphen. In forward translation, the
  * equivalent scenario is handled by seqdelimiter (and seqbeforechars,
  * seqafterchars and seqafterpattern). The backward translation code
- * only takes them into account for whole-word rules (see
- * back_inSequence), not yet for the nocontractsign scope.
+ * only takes them into account for word, sufword and prfword rules (see
+ * back_inSequence and followedBySeqDelimiter), not yet for the
+ * nocontractsign scope.
  */
 #define NO_CONTRACT_OFF 0	 /* not in nocontractsign scope */
 #define NO_CONTRACT_ACTIVE 1 /* after nocontractsign, contractions suppressed */
@@ -614,6 +615,45 @@ readCells(const TranslationTableHeader *table, int pos, const InString *input,
  * (it would have to consist of punctuation only). */
 #define SEQ_LOOKAHEAD 64
 
+/* Read the cells from k up to the next space as text, the way back_selectRule would
+ * read them when no word context applies, and put at most max characters of it in
+ * chars. beforeAttributes are those of the character that precedes cell k. Returns
+ * the number of characters put in chars; *complete is set to 0 if the run of cells
+ * gave more than max characters. */
+static int
+readFollowingChars(const TranslationTableHeader *table, int k, const InString *input,
+		TranslationTableCharacterAttributes beforeAttributes, int hasTypebuf,
+		widechar *chars, int max, int *complete) {
+	int length = 0;
+	*complete = 1;
+	while (k < input->length) {
+		const TranslationTableRule *r;
+		/* A space ends the run. So does an undefined cell: getDots gives it
+		 * CTC_Space, like getChar gives an undefined character in forward
+		 * translation. */
+		if (getDots(input->chars[k], table)->attributes & CTC_Space) break;
+		switch (readCells(table, k, input, beforeAttributes, hasTypebuf, &r)) {
+		case READ_NONE:
+			return length;
+		case READ_INDICATOR:
+			k += r->dotslen;
+			continue;
+		case READ_CHARS:
+			if (length + r->charslen > max) {
+				memcpy(&chars[length], &r->charsdots[0], CHARSIZE * (max - length));
+				*complete = 0;
+				return max;
+			}
+			memcpy(&chars[length], &r->charsdots[0], CHARSIZE * r->charslen);
+			length += r->charslen;
+			beforeAttributes = getChar(chars[length - 1], table)->attributes;
+			k += r->dotslen;
+			break;
+		}
+	}
+	return length;
+}
+
 /* Sequence-aware "standing alone" test for a whole-word rule, the counterpart of
  * inSequence in lou_translateString.c for tables that define seqdelimiter. The
  * sequence attributes (seqdelimiter, seqbeforechars, seqafterchars,
@@ -624,34 +664,28 @@ static int
 back_inSequence(const TranslationTableHeader *table, int pos, const InString *input,
 		const OutString *output, const TranslationTableRule *rule, int hasTypebuf) {
 	widechar after[SEQ_LOOKAHEAD];
-	int length = 0;
-	int k = pos + rule->dotslen;
-	TranslationTableCharacterAttributes beforeAttributes =
-			getChar(rule->charsdots[rule->charslen - 1], table)->attributes;
+	int length, complete;
 	if (!_lou_inSequenceBefore(table, output->chars, output->length)) return 0;
-	while (k < input->length) {
-		const TranslationTableRule *r;
-		/* A space ends the run. So does an undefined cell: getDots gives it
-		 * CTC_Space, like getChar gives an undefined character in forward
-		 * translation. */
-		if (getDots(input->chars[k], table)->attributes & CTC_Space) break;
-		switch (readCells(table, k, input, beforeAttributes, hasTypebuf, &r)) {
-		case READ_NONE:
-			goto done;
-		case READ_INDICATOR:
-			k += r->dotslen;
-			continue;
-		case READ_CHARS:
-			if (length + r->charslen > SEQ_LOOKAHEAD) return 0;
-			memcpy(&after[length], &r->charsdots[0], CHARSIZE * r->charslen);
-			length += r->charslen;
-			beforeAttributes = getChar(after[length - 1], table)->attributes;
-			k += r->dotslen;
-			break;
-		}
-	}
-done:
+	length = readFollowingChars(table, pos + rule->dotslen, input,
+			getChar(rule->charsdots[rule->charslen - 1], table)->attributes, hasTypebuf,
+			after, SEQ_LOOKAHEAD, &complete);
+	if (!complete) return 0;
 	return _lou_inSequenceAfter(table, after, 0, length);
+}
+
+/* Do the cells that follow rule at pos read as a seqdelimiter character? Forward
+ * translation applies prfword and sufword rules next to one (see for_selectRule). */
+static int
+followedBySeqDelimiter(const TranslationTableHeader *table, int pos,
+		const InString *input, const TranslationTableRule *rule, int hasTypebuf) {
+	widechar next;
+	int complete;
+	if (!table->usesSequences) return 0;
+	if (!readFollowingChars(table, pos + rule->dotslen, input,
+				getChar(rule->charsdots[rule->charslen - 1], table)->attributes,
+				hasTypebuf, &next, 1, &complete))
+		return 0;
+	return (getChar(next, table)->attributes & CTC_SeqDelimiter) != 0;
 }
 
 static int
@@ -1051,13 +1085,18 @@ back_selectRule(const TranslationTableHeader *table, int pos, int mode,
 						break;
 					case CTO_SuffixableWord:
 						if (ctx.noContractMode || ctx.itsANumber) break;
-						if (beforeAttributes & (CTC_Space | CTC_Punctuation)) return;
+						if (beforeAttributes &
+								(CTC_Space | CTC_Punctuation | CTC_SeqDelimiter))
+							return;
 						break;
 					case CTO_PrefixableWord:
 						if (ctx.noContractMode || ctx.itsANumber) break;
 						if ((beforeAttributes &
-									(CTC_Space | CTC_Letter | CTC_Punctuation)) &&
-								isEndWord(table, pos, mode, input, *currentDotslen))
+									(CTC_Space | CTC_Letter | CTC_Punctuation |
+											CTC_SeqDelimiter)) &&
+								(isEndWord(table, pos, mode, input, *currentDotslen) ||
+										followedBySeqDelimiter(table, pos, input,
+												*currentRule, hasTypebuf)))
 							return;
 						break;
 					case CTO_BegWord:
