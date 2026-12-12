@@ -2,6 +2,9 @@
 
 # Regression test for https://github.com/liblouis/liblouis/issues/1877:
 # sufword and prfword should match when adjacent character is a seqdelimiter
+# Back-translation must do the same:
+# https://github.com/liblouis/liblouis/issues/2253 ("/" is a math character in
+# no-no-g0.utb, not punctuation, so only seqdelimiter makes it a word boundary)
 # ----------------------------------------------------------------------------------
 
 # word already handles seqdelimiter correctly (baseline)
@@ -10,9 +13,14 @@ table: |
   include tables/no-no-g0.utb
   seqdelimiter /
   word for 1246
+flags: {testmode: bothDirections}
 tests:
   - - "for/bak"
     - "⠫⠌⠃⠁⠅"
+  - - "bak/for"
+    - "⠃⠁⠅⠌⠫"
+  - - "bak/for/bak"
+    - "⠃⠁⠅⠌⠫⠌⠃⠁⠅"
 
 # sufword should also treat seqdelimiter as a word boundary
 display: tables/unicode.dis
@@ -20,9 +28,14 @@ table: |
   include tables/no-no-g0.utb
   seqdelimiter /
   sufword for 1246
+flags: {testmode: bothDirections}
 tests:
   - - "for/bak"
     - "⠫⠌⠃⠁⠅"
+  - - "bak/for"
+    - "⠃⠁⠅⠌⠫"
+  - - "bak/for/bak"
+    - "⠃⠁⠅⠌⠫⠌⠃⠁⠅"
 
 # prfword should also treat seqdelimiter as a word boundary
 display: tables/unicode.dis
@@ -30,9 +43,14 @@ table: |
   include tables/no-no-g0.utb
   seqdelimiter /
   prfword for 1246
+flags: {testmode: bothDirections}
 tests:
   - - "for/bak"
     - "⠫⠌⠃⠁⠅"
+  - - "bak/for"
+    - "⠃⠁⠅⠌⠫"
+  - - "bak/for/bak"
+    - "⠃⠁⠅⠌⠫⠌⠃⠁⠅"
 
 # Tests for real-world tables
 
