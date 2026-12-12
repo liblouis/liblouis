@@ -1909,7 +1909,7 @@ inSequence(const TranslationTableHeader *table, int pos, const InString *input,
 				/* matching */
 				if (match == 1) {
 					if (table->seqPatterns[s]) {
-						if (input->chars[j] == table->seqPatterns[s])
+						if (j < input->length && input->chars[j] == table->seqPatterns[s])
 							match = 1;
 						else {
 							match = -1;
@@ -1930,7 +1930,7 @@ inSequence(const TranslationTableHeader *table, int pos, const InString *input,
 				/* looking for match */
 				else if (match == 0) {
 					if (table->seqPatterns[s]) {
-						if (input->chars[j] == table->seqPatterns[s])
+						if (j < input->length && input->chars[j] == table->seqPatterns[s])
 							match = 1;
 						else {
 							match = -1;
