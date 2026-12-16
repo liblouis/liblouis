@@ -1225,7 +1225,10 @@ _lou_translate(const char *tableList, const char *displayTableList,
 		cursorPosition = *cursorPos;
 		if ((mode & (compbrlAtCursor | compbrlLeftCursor))) {
 			compbrlStart = cursorPosition;
-			if (checkCharAttr(input.chars[compbrlStart], CTC_Space, table))
+			/* a cursor at the end of the input has no character under it; it counts
+			 * as being in the last word */
+			if (compbrlStart < input.length &&
+					checkCharAttr(input.chars[compbrlStart], CTC_Space, table))
 				/* It would have been simpler to just set compbrlStart and compbrlEnd to
 				 * -1 (i.e. disable compbrlAtCursor/compbrlLeftCursor mode) if the cursor
 				 * is set on a space. But maybe there are cases where a space in computer
@@ -1235,10 +1238,9 @@ _lou_translate(const char *tableList, const char *displayTableList,
 				 */
 				compbrlEnd = compbrlStart + 1;
 			else {
-				while (compbrlStart >= 0 &&
-						!checkCharAttr(input.chars[compbrlStart], CTC_Space, table))
+				while (compbrlStart > 0 &&
+						!checkCharAttr(input.chars[compbrlStart - 1], CTC_Space, table))
 					compbrlStart--;
-				compbrlStart++;
 				compbrlEnd = cursorPosition;
 				if (!(mode & compbrlLeftCursor))
 					while (compbrlEnd < input.length &&

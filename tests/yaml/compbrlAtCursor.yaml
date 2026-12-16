@@ -50,3 +50,19 @@ tests:
     - ⠼⠁⠀⠼⠃⠀⠼⠉⠀⠼⠙⠀⠭⠀⠽
     - mode: [compbrlAtCursor]
       cursorPos: 8
+
+# A cursor at the end of the input counts as being in the last word, so the
+# whole word comes out in computer braille. The character past the input must
+# not be read.
+display: tables/unicode.dis
+table: tables/en-ueb-g2.ctb
+flags: {testmode: forward}
+tests:
+  - - abcdefghij
+    - ⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚
+    - mode: [compbrlAtCursor]
+      cursorPos: 10
+  - - abcdefghij
+    - ⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚
+    - mode: [compbrlLeftCursor]
+      cursorPos: 10
