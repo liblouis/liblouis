@@ -160,7 +160,7 @@ noback pass2 @3456%thaidigit @6*
 # If 3 or more consecutive . marks are found, change to dot 6.
 noback context "..." @6-6-6#1=1
 noback context #1=1"." @6
-noback context #1=1 #1=0
+noback context #1=1[]!$p #1=0
 
 # Remove the virtual dots from the Thai Digit.
 noback pass3 @245b @245
