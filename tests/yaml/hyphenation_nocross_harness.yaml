@@ -54,3 +54,24 @@ tests:
   - [denounce, ⠙⠑⠝⠕⠥⠝⠉⠑] # de-nounce
   - [denial, ⠙⠑⠝⠊⠁⠇] # de-nial
   - [dental, ⠿⠞⠁⠇] # den-tal
+
+# A nocross rule that does not start with a letter: there is no word to
+# hyphenate at that position.
+table: |
+  include tables/latinLetterDef8Dots.uti
+  punctuation \x0027 6
+  nocross always 'ex 123456
+  include hyphenation.dic
+
+flags: {testmode: forward}
+tests:
+  - ["a'exb", ⠁⠿⠃]
+
+# A hyphenation pattern with a value before the first letter of the word.
+table: |
+  include tables/latinLetterDef8Dots.uti
+  nocross always ab 1-1
+  include hyphenation_nocross.dic
+
+tests:
+  - [ab, ⠁⠁]
