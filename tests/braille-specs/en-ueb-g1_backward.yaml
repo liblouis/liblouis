@@ -27,6 +27,12 @@ tests:
   - [⠉⠂, "c,"]
   - [⠙⠂, "d,"]
 
+  # #2238: single quotation marks (UEB 7.6.2) back-translate as U+2018 and
+  # U+2019, not as double quotes.
+  - [⠠⠦⠛⠕⠠⠴, ‘go’]
+  - [⠁ ⠠⠦⠃⠠⠴ ⠉, a ‘b’ c]
+  - [⠦⠠⠓⠑ ⠎⠁⠊⠙ ⠠⠦⠝⠕⠠⠴⠲⠴, "\"He said ‘no’.\""]
+
   # Backtranslation emphasis detection tests
   # These verify that emphasis indicators in braille are correctly detected
   # and the typeform buffer is populated during backtranslation.
