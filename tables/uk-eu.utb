@@ -61,9 +61,15 @@
 #  and abroad, to read Ukrainian and the language of the country they
 #  live in with one table, without switching tables, one cell per
 #  character:
-#  - Foreign letters have NO indicators. Latin 'a' and Cyrillic 'а' give
+#  - Latin letters have NO indicators. Latin 'a' and Cyrillic 'а' give
 #    the same cell (1), Latin 'i' and Cyrillic 'и' the same cell (24);
 #    the language is clear from the context.
+#  - Greek letters, which in Ukrainian texts are single letters in maths
+#    and physics, are marked with dots 56 (capital: 45-56), once for a
+#    run of Greek letters. See section GREEK ALPHABET.
+#  - A Roman numeral is dots 46 and small Latin letters (XX = 46-1346-1346),
+#    as in the other Ukrainian tables. See section ROMAN NUMERALS.
+#  - Italic, bold and underlined text: dots 456 before it and after it.
 #  - Capitals are marked (45, whole word 45-45), as in uk-detailed.utb.
 #  - Parentheses are 126 / 345, as in the first Ukrainian table (2018)
 #    and as Russian and Belarusian braille still write them.
@@ -90,6 +96,12 @@
 #    sign such as % ° ! ? . » or another bracket. After a Ukrainian letter
 #    it stays 'є', so there ')' is typed as 6-345. 6-345 always gives ')',
 #    6-126 always '(' and 6-34 always '/'.
+#  - Curly brackets are dot 5 followed by the round bracket: 5-126 and
+#    5-345, for reading and for typing alike (as in the first Ukrainian
+#    table of 2018, which used 46-126 / 46-345, and as Duxbury writes
+#    them). The single cells 246 and 135 of the Russian table are also
+#    'less than' and 'greater than' and the letters ö and о, so {так}
+#    could not be told from other text and was not typed back.
 #  Details: section MATHS SIGNS AND CLOSING PARENTHESIS below.
 #
 #  ASYMMETRIC BACK-TRANSLATION (The Perkins Priority Rule):
@@ -99,25 +111,26 @@
 #  Latin letters can be typed as in uk.utb: dot 6 before a word gives
 #  lowercase Latin letters until the end of the word, dots 46 a capital
 #  Latin letter. This is needed for passwords, e-mail and web addresses.
+#  In such a word 345, 246, 1256, 2346 and 16 give ä, ö, ü, ß and å, so
+#  German, Swedish and Finnish can be typed in full. A Roman numeral is
+#  typed as a capital Latin word: 46-46 and the letters.
 # =====================================================================
 
 # Braille indicators:
 numsign 3456
 
 # Emphasis indication signs:
+# Italic, bold and underlined text are marked alike: dots 456 before the
+# emphasised text and dots 456 after it, whether it is a part of a word,
+# a word or several words (as in uk.utb, World Braille Usage and the
+# Ukrainian Duxbury table).
 emphclass italic
 emphclass underline
 emphclass bold
-begemphword italic 46
-endemphword italic 46
-begemphphrase italic 46
-endemphphrase italic after 46
-begemphword bold 45-456
-endemphword bold 45-456
-begemphphrase bold 45-456
-endemphphrase bold after 45-456
-begemphword underline 456
-endemphword underline 456
+begemphphrase italic 456
+endemphphrase italic after 456
+begemphphrase bold 456
+endemphphrase bold after 456
 begemphphrase underline 456
 endemphphrase underline after 456
 
@@ -244,12 +257,10 @@ nofor punctuation ] 6-23456      # 93
 sign ^ 56-26                     # 94 circumflex accent
 sign _ 456                       # 95 underscore
 sign ` 4                         # 96 grave accent
-noback punctuation { 246         # 123
-nofor punctuation { 4-246        # 123
+punctuation { 5-126              # 123 curly bracket: dot 5 + round bracket
 noback sign | 456                # 124
 nofor sign | 6-456               # 124
-noback punctuation } 135         # 125
-nofor punctuation } 4-135        # 125
+punctuation } 5-345              # 125
 noback sign ~ 26                 # 126 tilde
 
 # Quotation marks, dashes, typography
@@ -275,11 +286,28 @@ noback punctuation \x00a1 235    # ¡ (Spanish, same as !)
 noback punctuation \x00bf 26     # ¿ (Spanish, same as ?)
 noback math \x00b7 3             # · multiplication dot; Catalan l·l
 sign \x2022 56-35                # • bullet
+noback sign \x25a0 56-35         # ■ black square, used as a list bullet
+noback sign \x25aa 56-35         # ▪ small black square (bullet)
+noback sign \x25cf 56-35         # ● black circle (bullet)
+noback sign \x25e6 56-35         # ◦ white bullet
+noback sign \x25a1 56-35         # □ white square (bullet)
+noback sign \x25ab 56-35         # ▫ small white square (bullet)
+noback sign \x25cb 56-35         # ○ white circle (bullet)
 sign \x00a7 346                  # § section sign
 noback sign \x00b6 6-1234-345    # ¶ pilcrow
 noback sign \x00a9 126-14-345    # © = (c)
 noback sign \x00ae 126-1235-345  # ® = (r)
 noback sign \x2122 126-2345-134-345  # ™ = (tm)
+
+# Emoji with a usual text smiley are shown as that smiley, the way it is
+# shown when typed as text. Emoji above U+FFFF need 32-bit liblouis, so
+# only these are here. The emoji presentation selectors are ignored.
+noback sign \x263a 25-345            # ☺ = :)
+noback sign \x2639 25-126            # ☹ = :(
+noback sign \x2665 246-3456-14       # ♥ = <3
+noback sign \x2764 246-3456-14       # ❤ = <3
+noback correct "\xfe0f" ?
+noback correct "\xfe0e" ?
 
 # Currency
 noback sign \x20ac 4-15          # € euro
@@ -720,6 +748,28 @@ base uppercase \x038f \x03ce   # Ώ
 base uppercase \x03aa \x03ca   # Ϊ
 base uppercase \x03ab \x03cb   # Ϋ
 
+# Greek letters have the same cells as the Latin and Ukrainian ones, so
+# they are marked. Dots 56 are written before a Greek word or a single
+# Greek letter: π = 56-1234, sin α = ... 56-1. A capital Greek letter is
+# the capital sign 45, then 56 and the letter: Ω = 45-56-2456 (the
+# capital sign and the Greek sign put together, as English, French,
+# Danish or Swedish braille do; the single sign 456 of the Russian table
+# is also the underscore, the vertical bar and the emphasis sign here).
+# The sign is written once for a run of Greek letters. A Latin or
+# Ukrainian letter right after a Greek one gets dot 5 before it, as a
+# letter after a number does: 2πr = 3456-12, 56-1234, 5-1235.
+# Dot 5 is put in the correction pass as sign U+F8F2.
+# Variable #2: 1 = inside a run of Greek letters.
+attribute ukcyrletter \x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+attribute uklatletter abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+attribute ukgreek \x03b1\x03b2\x03b3\x03b4\x03b5\x03b6\x03b7\x03b8\x03b9\x03ba\x03bb\x03bc\x03bd\x03be\x03bf\x03c0\x03c1\x03c2\x03c3\x03c4\x03c5\x03c6\x03c7\x03c8\x03c9\x03ac\x03ad\x03ae\x03af\x03cc\x03cd\x03ce\x03ca\x03cb\x0390\x03b0\x0391\x0392\x0393\x0394\x0395\x0396\x0397\x0398\x0399\x039a\x039b\x039c\x039d\x039e\x039f\x03a0\x03a1\x03a3\x03a4\x03a5\x03a6\x03a7\x03a8\x03a9\x0386\x0388\x0389\x038a\x038c\x038e\x038f\x03aa\x03ab
+noback sign \xf8f2 5
+swapcc ukgreeksame \x03b1\x03b2\x03b3\x03b4\x03b5\x03b6\x03b7\x03b8\x03b9\x03ba\x03bb\x03bc\x03bd\x03be\x03bf\x03c0\x03c1\x03c2\x03c3\x03c4\x03c5\x03c6\x03c7\x03c8\x03c9\x03ac\x03ad\x03ae\x03af\x03cc\x03cd\x03ce\x03ca\x03cb\x0390\x03b0\x0391\x0392\x0393\x0394\x0395\x0396\x0397\x0398\x0399\x039a\x039b\x039c\x039d\x039e\x039f\x03a0\x03a1\x03a3\x03a4\x03a5\x03a6\x03a7\x03a8\x03a9\x0386\x0388\x0389\x038a\x038c\x038e\x038f\x03aa\x03ab \x03b1\x03b2\x03b3\x03b4\x03b5\x03b6\x03b7\x03b8\x03b9\x03ba\x03bb\x03bc\x03bd\x03be\x03bf\x03c0\x03c1\x03c2\x03c3\x03c4\x03c5\x03c6\x03c7\x03c8\x03c9\x03ac\x03ad\x03ae\x03af\x03cc\x03cd\x03ce\x03ca\x03cb\x0390\x03b0\x0391\x0392\x0393\x0394\x0395\x0396\x0397\x0398\x0399\x039a\x039b\x039c\x039d\x039e\x039f\x03a0\x03a1\x03a3\x03a4\x03a5\x03a6\x03a7\x03a8\x03a9\x0386\x0388\x0389\x038a\x038c\x038e\x038f\x03aa\x03ab
+noback correct [%ukgreeksame]%uklatletter %ukgreeksame"\xf8f2"
+noback correct [%ukgreeksame]%ukcyrletter %ukgreeksame"\xf8f2"
+noback context #2=0[%ukgreek] @56*#2=1
+noback context #2=1[]!$l #2=0
+
 # =====================================================================
 #  NUMBERS & QUOTES
 # =====================================================================
@@ -739,6 +789,98 @@ numericnocontchars \x0430\x0431\x0446\x0434\x0435\x0444\x0433\x0445\x0438\x0436
 noback correct "\x2018" "'"
 noback correct "\x2019" "'"
 
+# Signs often typed in place of others, so that they are not shown as codes:
+# ´ after a vowel is the stress mark (за´мок, like за́мок); ´ or ` between two
+# other letters is an apostrophe (п´ять, п`ять); ´ elsewhere is shown like `;
+# º is mostly a degree sign typed by mistake (27º тепла).
+attribute ukstressvowel \x0430\x0435\x0454\x0438\x0456\x0457\x043e\x0443\x044e\x044f\x0410\x0415\x0404\x0418\x0406\x0407\x041e\x0423\x042e\x042f
+noback correct %ukstressvowel["\x00b4"] "\x0301"
+noback correct $l["\x00b4"]$l "'"
+noback correct $l["`"]$l "'"
+noback correct "\x00b4" "`"
+noback correct "\x00ba" "\x00b0"
+
+# No space before a dash, a space after it (as in uk.utb and in the 2024
+# recommendations of the Ukrainian State Service on Medicines): слово — слово
+# becomes слово⠤ слово. A spaced hyphen between two numbers is a minus (5 - 3).
+noback correct $dD$s["-"$s]$dD "\x2212"
+# A straight quote right before such a dash closes the quotation; once the
+# space is gone it would no longer be at a word end, so make it a closing one.
+attribute ukstraightquote \x0022
+noback correct !$s[%ukstraightquote]$s"\x2014" "\x201d"
+noback correct !$s[%ukstraightquote]$s"\x2013"$s "\x201d"
+noback correct !$s[%ukstraightquote]$s"-"$s "\x201d"
+noback correct [$s]"\x2014" ?
+noback correct [$s]"\x2013"$s ?
+noback correct [$s]"-"$s ?
+noback sign \x2032 35                 # ′ prime (minutes, feet), as in uk.utb
+noback sign \x2033 35-35              # ″ double prime, as in uk.utb
+noback sign \x2020 235                # † (died in), shown as +
+noback lowercase \x0463 15-34         # ѣ yat (old spelling), as in uk.utb
+noback uppercase \x0462 15-34         # Ѣ
+
+# =====================================================================
+#  ROMAN NUMERALS
+# =====================================================================
+# A Roman numeral is written with dots 46 and small Latin letters, with
+# no capital sign: XX = 46-1346-1346, XIX = 46-1346-24-1346. This is how
+# the other Ukrainian tables and the whole Cyrillic braille family write
+# it; a word in capital Latin letters keeps 45-45 (USB, OK).
+# What is taken for a Roman numeral:
+# - a word of two or more letters I, V, X standing alone (II, IV, XIX,
+#   XXI). In Ukrainian texts these are numerals; numerals with L, C, D,
+#   M are rare, while CD, DC, CV, ID and single C, D are mostly names,
+#   so those stay ordinary capital letters;
+# - the same typed with the Cyrillic look-alike letters, which is common
+#   in Ukrainian texts (ХІХ, ХХ, ІІ typed with Cyrillic Х and І);
+# - a single I, V or X after a Ukrainian word (Петро I, розділ V), or
+#   joined by a hyphen or a dash to another Roman numeral (I-III, IX—X).
+#   Elsewhere a single letter stays a letter (English "I", вітамін C),
+#   also before an English word (пісня I Will Survive).
+# The numeral is marked in the correction pass: sign U+F8F0 (dots 46)
+# is put before it and its letters are made small.
+attribute ukromandigit IVX\x0406\x0425
+swapcc ukromanlow IVX\x0406\x0425 ivxix
+swapcc ukromanone IVX ivx
+swapcc ukromansame IVX IVX
+swapcc ukromancyr \x0406\x0425 \x0406\x0425
+noback sign \xf8f0 46
+# two or more letters; Cyrillic letters next to a slash are an abbreviation
+# (ГХХ/ХХ), not a numeral
+noback correct _"/"[%ukromancyr2-20]!$ld %ukromancyr
+noback correct _"/"[%ukromancyr2-20]~ %ukromancyr
+noback correct `[%ukromancyr2-20]"/" %ukromancyr
+noback correct _!$ld[%ukromancyr2-20]"/" %ukromancyr
+noback correct `[%ukromanlow2-20]!$ld "\xf8f0"%ukromanlow
+noback correct _!$ld[%ukromanlow2-20]!$ld "\xf8f0"%ukromanlow
+noback correct `[%ukromanlow2-20]~ "\xf8f0"%ukromanlow
+noback correct _!$ld[%ukromanlow2-20]~ "\xf8f0"%ukromanlow
+# a single letter joined to another Roman numeral by a hyphen or a dash
+noback correct `[%ukromanlow]"-"%ukromandigit "\xf8f0"%ukromanlow
+noback correct _!$ld[%ukromanlow]"-"%ukromandigit "\xf8f0"%ukromanlow
+noback correct `[%ukromanlow]"\x2013"%ukromandigit "\xf8f0"%ukromanlow
+noback correct _!$ld[%ukromanlow]"\x2013"%ukromandigit "\xf8f0"%ukromanlow
+noback correct `[%ukromanlow]"\x2014"%ukromandigit "\xf8f0"%ukromanlow
+noback correct _!$ld[%ukromanlow]"\x2014"%ukromandigit "\xf8f0"%ukromanlow
+noback correct `[%ukromanlow]$s"\x2013"$s%ukromandigit "\xf8f0"%ukromanlow
+noback correct _!$ld[%ukromanlow]$s"\x2013"$s%ukromandigit "\xf8f0"%ukromanlow
+noback correct `[%ukromanlow]$s"\x2014"$s%ukromandigit "\xf8f0"%ukromanlow
+noback correct _!$ld[%ukromanlow]$s"\x2014"$s%ukromandigit "\xf8f0"%ukromanlow
+noback correct _2%ukromandigit"-"[%ukromanlow]!$ld "\xf8f0"%ukromanlow
+noback correct _2%ukromandigit"-"[%ukromanlow]~ "\xf8f0"%ukromanlow
+noback correct _2%ukromandigit"\x2013"[%ukromanlow]!$ld "\xf8f0"%ukromanlow
+noback correct _2%ukromandigit"\x2013"[%ukromanlow]~ "\xf8f0"%ukromanlow
+noback correct _2%ukromandigit"\x2014"[%ukromanlow]!$ld "\xf8f0"%ukromanlow
+noback correct _2%ukromandigit"\x2014"[%ukromanlow]~ "\xf8f0"%ukromanlow
+noback correct _4%ukromandigit$s"\x2013"$s[%ukromanlow]!$ld "\xf8f0"%ukromanlow
+noback correct _4%ukromandigit$s"\x2013"$s[%ukromanlow]~ "\xf8f0"%ukromanlow
+noback correct _4%ukromandigit$s"\x2014"$s[%ukromanlow]!$ld "\xf8f0"%ukromanlow
+noback correct _4%ukromandigit$s"\x2014"$s[%ukromanlow]~ "\xf8f0"%ukromanlow
+# a single I, V, X after a Ukrainian word; not before an English word
+noback correct _2%ukcyrletter$s[%ukromansame]$s%uklatletter %ukromansame
+noback correct _2%ukcyrletter$s[%ukromanone]!$ld "\xf8f0"%ukromanone
+noback correct _2%ukcyrletter$s[%ukromanone]~ "\xf8f0"%ukromanone
+
 # =====================================================================
 #  NO SPACE AFTER COMMA AND SEMICOLON
 # =====================================================================
@@ -746,7 +888,7 @@ noback correct "\x2019" "'"
 # after a comma or a semicolon.
 # After a digit the space after a comma is kept, because a comma keeps
 # numeric mode: without the space "5, а" would read as the number 5,1.
-noback correct !$D","["\s"] ?
+noback correct _!$D[",\s"] ","
 noback correct ";"["\s"] ?
 
 # Back-translation: dots 2 / 23 give the comma / semicolon followed by
@@ -771,6 +913,9 @@ nofor endnum ;\s 23
 
 attribute ukoperand 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ([{\x221a\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
 attribute ukoperandend 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3\x2074\x2075\x2076\x2077\x2078\x2079\x2070\x2081\x2082\x2083\x2084\x2085\x2086\x2087\x2088\x2089\x2080!\x0430\x0431\x0432\x0433\x0491\x0434\x0435\x0454\x0436\x0437\x0438\x0456\x0457\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044c\x044e\x044f\x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f
+# Greek letters are terms too: α+β -> α +β
+attribute ukoperand \x03b1\x03b2\x03b3\x03b4\x03b5\x03b6\x03b7\x03b8\x03b9\x03ba\x03bb\x03bc\x03bd\x03be\x03bf\x03c0\x03c1\x03c2\x03c3\x03c4\x03c5\x03c6\x03c7\x03c8\x03c9\x03ac\x03ad\x03ae\x03af\x03cc\x03cd\x03ce\x03ca\x03cb\x0390\x03b0\x0391\x0392\x0393\x0394\x0395\x0396\x0397\x0398\x0399\x039a\x039b\x039c\x039d\x039e\x039f\x03a0\x03a1\x03a3\x03a4\x03a5\x03a6\x03a7\x03a8\x03a9\x0386\x0388\x0389\x038a\x038c\x038e\x038f\x03aa\x03ab
+attribute ukoperandend \x03b1\x03b2\x03b3\x03b4\x03b5\x03b6\x03b7\x03b8\x03b9\x03ba\x03bb\x03bc\x03bd\x03be\x03bf\x03c0\x03c1\x03c2\x03c3\x03c4\x03c5\x03c6\x03c7\x03c8\x03c9\x03ac\x03ad\x03ae\x03af\x03cc\x03cd\x03ce\x03ca\x03cb\x0390\x03b0\x0391\x0392\x0393\x0394\x0395\x0396\x0397\x0398\x0399\x039a\x039b\x039c\x039d\x039e\x039f\x03a0\x03a1\x03a3\x03a4\x03a5\x03a6\x03a7\x03a8\x03a9\x0386\x0388\x0389\x038a\x038c\x038e\x038f\x03aa\x03ab
 attribute ukmathsign +=\x2212\x00f7\x00b1
 attribute uktimesbefore 0123456789)]}
 attribute ukparenbefore 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ)]}%\x00b0\x00b9\x00b2\x00b3\x2074\x2075\x2076\x2077\x2078\x2079\x2070!?.\x00bb\x201c\x201d\x2026\x0022
@@ -940,15 +1085,38 @@ noback always \x042f\x0301 45-4-1246  # Я́
 #  Needed for passwords, e-mail and web addresses, logins.
 #  Dot 6 before a word: the word is typed in small Latin letters.
 #  Dots 46 before a word: the word starts with a capital Latin letter.
-#  The Latin word ends at a space or at a sign other than a Latin letter
-#  or one of . @ - _ / : ' & (so a whole e-mail or web address needs one dot 6).
-#  Variable #1: 0 = Ukrainian letters, 1 = Latin word, 2 = capital Latin letter next.
+#  The capital sign 45 works too: 6-45 or 45-6 for one capital letter,
+#  6-45-45, 45-45-6 or 46-46 for a capital word.
+#  The Latin word ends at a space or at a sign other than a letter, a digit
+#  or one of . @ - _ / : ' & (so a whole e-mail or web address needs one dot 6,
+#  also with digits in it). A cell without a Latin letter of its own inside
+#  the word gives its usual sign, and the rest of the word stays Latin.
+#  Variable #1: 0 = Ukrainian letters, 1 = Latin word, 2 = capital Latin letter next,
+#  3 = capital Latin word.
 # =====================================================================
 
-attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.@-_/:'&
+# Cells that are only signs (number sign 3456, letter sign 5, capital signs 45
+# and 46) do not end a Latin word: they get placeholder characters in uklatin.
+noback sign \xf8f5 3456
+noback sign \xf8f6 45
+attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#\x00e4\x00f6\x00fc\x00c4\x00d6\x00dc\x00df\x1e9e\x00e5\x00c5\x0430\x0431\x0432\x0433\x0434\x0435\x0436\x0437\x0438\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044a\x044b\x044c\x044d\x044e\x044f\x0410\x0411\x0412\x0413\x0414\x0415\x0416\x0417\x0418\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042a\x042b\x042c\x042d\x042e\x042f\x0454\x0456\x0457\x0491\x0404\x0406\x0407\x0490.@-_/:'&\xf8f0\xf8f2\xf8f5\xf8f6
 
 nofor context [@6] #1=1
 nofor context [@46] #1=2
+# A Latin word that begins with a small å: dots 6-16 are the backslash, so
+# such a word is typed with dot 6 twice: 6-6-16 (år, åka). A capital Å at
+# the start is 46-16, å inside a word is just 16 (på, går).
+nofor context #1=0[@6-6-16] "\x00e5"#1=1
+# The capital sign 45, as shown when reading, also works in a Latin word:
+# 6-45 or 45-6 before a letter make it capital, 6-45-45, 45-45-6 or 46-46
+# make the rest of the word capital (USB). Variable #1 = 3: capital word.
+nofor context [@6-45-45] #1=3
+nofor context [@45-45-6] #1=3
+nofor context [@46-46] #1=3
+nofor context [@6-45] #1=2
+nofor context [@45-6] #1=2
+nofor context #1=1[@45-45] #1=3
+nofor context #1=1[@45] #1=2
 
 nofor context #1=2@1 "A"#1=1
 nofor context #1=1@1 "a"
@@ -1003,7 +1171,63 @@ nofor context #1=1@13456 "y"
 nofor context #1=2@1356 "Z"#1=1
 nofor context #1=1@1356 "z"
 
-nofor context !#1=0[!%uklatin] *#1=0
+# Letters with diacritics in a Latin word: 345 = ä, 246 = ö, 1256 = ü (as in
+# uk.utb), 2346 = ß and 16 = å. With them German, Swedish and Finnish can be
+# typed in full, besides Ukrainian and English. A cell can give one letter
+# only, and these cells are shared by letters of several languages (345 is
+# also æ, 246 also ø and ś, 16 also â and ą), so the languages were chosen
+# whose whole alphabet fits: the letters of Polish, Czech, French or Spanish
+# partly stand on cells that are signs in a Latin word (@ / ( # [ ]).
+nofor context #1=2@345 "\x00c4"#1=1
+nofor context #1=1@345 "\x00e4"
+nofor context #1=2@246 "\x00d6"#1=1
+nofor context #1=1@246 "\x00f6"
+nofor context #1=2@1256 "\x00dc"#1=1
+nofor context #1=1@1256 "\x00fc"
+nofor context #1=2@2346 "\x1e9e"#1=1
+nofor context #1=1@2346 "\x00df"
+nofor context #1=2@16 "\x00c5"#1=1
+nofor context #1=1@16 "\x00e5"
+
+nofor context #1=3@1 "A"
+nofor context #1=3@12 "B"
+nofor context #1=3@14 "C"
+nofor context #1=3@145 "D"
+nofor context #1=3@15 "E"
+nofor context #1=3@124 "F"
+nofor context #1=3@1245 "G"
+nofor context #1=3@125 "H"
+nofor context #1=3@24 "I"
+nofor context #1=3@245 "J"
+nofor context #1=3@13 "K"
+nofor context #1=3@123 "L"
+nofor context #1=3@134 "M"
+nofor context #1=3@1345 "N"
+nofor context #1=3@135 "O"
+nofor context #1=3@1234 "P"
+nofor context #1=3@12345 "Q"
+nofor context #1=3@1235 "R"
+nofor context #1=3@234 "S"
+nofor context #1=3@2345 "T"
+nofor context #1=3@136 "U"
+nofor context #1=3@1236 "V"
+nofor context #1=3@2456 "W"
+nofor context #1=3@1346 "X"
+nofor context #1=3@13456 "Y"
+nofor context #1=3@1356 "Z"
+nofor context #1=3@345 "\x00c4"
+nofor context #1=3@246 "\x00d6"
+nofor context #1=3@1256 "\x00dc"
+nofor context #1=3@2346 "\x1e9e"
+nofor context #1=3@16 "\x00c5"
+
+# The Latin word ends at a space, a letter, digit, punctuation or maths cell
+# that is not in uklatin. Cells that are only signs do not end it: the number
+# sign and the letter sign after a number (dot 5), so sergiy1975@gmail.com and
+# user12ab need one dot 6.
+# The rule consumes no cell, so the next cell is translated by its own rule;
+# written this way it loads and works the same in liblouis and louis-rs.
+nofor context !#1=0[]!%uklatin_ #1=0
 
 # =====================================================================
 #  CELLS WITHOUT A UKRAINIAN LETTER (back-translation only)
@@ -1012,33 +1236,25 @@ nofor context !#1=0[!%uklatin] *#1=0
 #  ё -> йо (at the start of a word or after a vowel) or ьо (after a
 #  consonant). Other cells without a meaning produce nothing instead of
 #  escape sequences like \246/.
+#  In a Latin word cell 16 is the letter å (see above).
 # =====================================================================
 
 nofor always \x0435 246              # э typed out of habit -> е
 nofor always \x0438 2346             # ы -> и
 nofor always ' 12356                 # ъ -> apostrophe
-nofor always \x0439\x043e 16         # ё -> йо
-nofor always б\x044c\x043e 12-16
-nofor always в\x044c\x043e 2456-16
-nofor always г\x044c\x043e 1245-16
-nofor always ґ\x044c\x043e 12456-16
-nofor always д\x044c\x043e 145-16
-nofor always ж\x044c\x043e 245-16
-nofor always з\x044c\x043e 1356-16
-nofor always к\x044c\x043e 13-16
-nofor always л\x044c\x043e 123-16
-nofor always м\x044c\x043e 134-16
-nofor always н\x044c\x043e 1345-16
-nofor always п\x044c\x043e 1234-16
-nofor always р\x044c\x043e 1235-16
-nofor always с\x044c\x043e 234-16
-nofor always т\x044c\x043e 2345-16
-nofor always ф\x044c\x043e 124-16
-nofor always х\x044c\x043e 125-16
-nofor always ц\x044c\x043e 14-16
-nofor always ч\x044c\x043e 12345-16
-nofor always ш\x044c\x043e 156-16
-nofor always щ\x044c\x043e 1346-16
+# ё: cell 16 first gives the letter ё (with its capital), and the
+# correction rules turn it into the Ukrainian spelling: ьо after a
+# consonant (лён -> льон), йо elsewhere (ёлка -> йолка, приём -> прийом).
+nofor lowercase \x0451 16
+attribute ukconsonant \x0431\x0432\x0433\x0491\x0434\x0436\x0437\x043a\x043b\x043c\x043d\x043f\x0440\x0441\x0442\x0444\x0445\x0446\x0447\x0448\x0449\x0411\x0412\x0413\x0490\x0414\x0416\x0417\x041a\x041b\x041c\x041d\x041f\x0420\x0421\x0422\x0424\x0425\x0426\x0427\x0428\x0429
+attribute ukupperletter \x0410\x0411\x0412\x0413\x0490\x0414\x0415\x0404\x0416\x0417\x0418\x0406\x0407\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042c\x042e\x042f\x0401
+nofor correct %ukconsonant["\x0451"] "\x044c\x043e"
+nofor correct %ukconsonant["\x0401"] "\x042c\x041e"
+# A capital Ё typed last waits for the next letter: ЁЛКА -> ЙОЛКА, Ёлка -> Йолка.
+nofor correct ["\x0401"]~ ?
+nofor correct ["\x0401"]%ukupperletter "\x0419\x041e"
+nofor correct "\x0401" "\x0419\x043e"
+nofor correct "\x0451" "\x0439\x043e"
 nofor always = 2356                  # equals sign, as in forward translation
 
 # Cells without a meaning of their own (56, 123456) typed alone give
@@ -1055,6 +1271,9 @@ nofor pass2 @123456 ?
 # 34 typed last (slash or upper index sign), and number sign + zero typed
 # last right after a digit (the beginning of the percent sign).
 nofor pass2 [@34]~ ?
+# Dot 5 typed last waits for the next cell: it begins a curly bracket
+# (5-126, 5-345) or separates a number from a letter.
+nofor pass2 [@5]~ ?
 nofor pass2 @1[@3456-245]~ ?
 nofor pass2 @12[@3456-245]~ ?
 nofor pass2 @14[@3456-245]~ ?

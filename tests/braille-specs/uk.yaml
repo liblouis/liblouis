@@ -44,7 +44,7 @@ tests:
     - "⠼⠑⠚⠼⠚⠴⠂⠼⠃⠚⠨⠴⠂⠝ ⠼⠛⠂ ⠼⠓⠑ ⠍⠌⠆"
   # Пунктуація
   - - "«Так» — сказав він… „Ні“ – (так)!"
-    - "⠦⠘⠞⠁⠅⠴ ⠤ ⠎⠅⠁⠵⠁⠺ ⠺⠽⠝⠲⠲⠲ ⠦⠘⠝⠽⠴ ⠤ ⠣⠞⠁⠅⠜⠖"
+    - "⠦⠘⠞⠁⠅⠴⠤ ⠎⠅⠁⠵⠁⠺ ⠺⠽⠝⠲⠲⠲ ⠦⠘⠝⠽⠴⠤ ⠣⠞⠁⠅⠜⠖"
   - - "€ 100, ₴ 50, £ 5, § 5"
     - "⠈⠑ ⠼⠁⠚⠚⠂ ⠈⠛ ⠼⠑⠚⠂ ⠈⠇ ⠼⠑⠂ ⠬ ⠼⠑"
   - - "$ 20, 100 $"
@@ -101,8 +101,9 @@ tests:
     - "⠘⠱⠁⠍⠗⠥⠝⠂⠘⠻⠥⠯⠮⠂⠡⠊⠅⠅⠥⠇⠁⠞⠁⠂⠯⠑⠃⠃⠥⠻⠲"
   - - "Eĥoŝanĝo ĉiuĵaŭde."
     - "⠘⠑⠳⠕⠮⠁⠝⠻⠕ ⠩⠊⠥⠺⠁⠬⠙⠑⠲"
+  # Greek: dots 56 before a Greek word, 45-56 before a capital letter
   - - "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία. Καλημέρα σας, Ελλάδα."
-    - "⠘⠭⠑⠎⠅⠑⠏⠈⠁⠵⠺ ⠞⠚⠝ ⠽⠥⠉⠕⠋⠓⠈⠕⠗⠁ ⠃⠙⠑⠇⠥⠛⠍⠈⠊⠁⠲ ⠘⠅⠁⠇⠚⠍⠈⠑⠗⠁ ⠎⠁⠎⠂⠘⠑⠇⠇⠈⠁⠙⠁⠲"
+    - "⠘⠰⠭⠑⠎⠅⠑⠏⠈⠁⠵⠺ ⠰⠞⠚⠝ ⠰⠽⠥⠉⠕⠋⠓⠈⠕⠗⠁ ⠰⠃⠙⠑⠇⠥⠛⠍⠈⠊⠁⠲ ⠘⠰⠅⠁⠇⠚⠍⠈⠑⠗⠁ ⠰⠎⠁⠎⠂⠘⠰⠑⠇⠇⠈⠁⠙⠁⠲"
   - - "Съешь же ещё этих мягких французских булок, да выпей чаю."
     - "⠘⠎⠷⠑⠱⠾ ⠚⠑ ⠑⠭⠡ ⠪⠞⠊⠓ ⠍⠫⠛⠅⠊⠓ ⠋⠗⠁⠝⠉⠥⠵⠎⠅⠊⠓ ⠃⠥⠇⠕⠅⠂⠙⠁ ⠺⠮⠏⠑⠯ ⠟⠁⠳⠲"
   - - "У Іўі худы жвавы чорт у зялёнай камізэльцы пабег пад’есці фаршу з юшкай."
@@ -165,6 +166,55 @@ tests:
   # A plus that is not between two terms keeps its spacing
   - - "тел. +380, 18+ і C++"
     - "⠞⠑⠇⠲ ⠖⠼⠉⠓⠚⠂ ⠼⠁⠓⠖ ⠽ ⠘⠉⠖⠖"
+  # Squares and circles used as list bullets are shown as a bullet
+  - - "■ пункт ▪ пункт ● пункт ◦ пункт"
+    - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
+  - - "□ пункт ▫ пункт ○ пункт"
+    - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
+  # Signs typed in place of others are not shown as codes
+  - - "за´мок замо´к Мари´на м´ята"
+    - "⠵⠈⠁⠍⠕⠅ ⠵⠁⠍⠈⠕⠅ ⠘⠍⠁⠗⠈⠊⠝⠁ ⠍⠄⠫⠞⠁"
+  - - "п´ять п`ять `code` 27º тепла 23° 27′ († 300) Вѣдомости"
+    - "⠏⠄⠫⠞⠾ ⠏⠄⠫⠞⠾ ⠈⠉⠕⠙⠑⠈ ⠼⠃⠛⠨⠴ ⠞⠑⠏⠇⠁ ⠼⠃⠉⠨⠴ ⠼⠃⠛⠔ ⠣⠖ ⠼⠉⠚⠚⠜ ⠘⠺⠑⠌⠙⠕⠍⠕⠎⠞⠊"
+  # No space before a dash; a spaced hyphen between numbers is a minus
+  - - "слово — слово, слово - слово, 5 - 3 = 2, якийсь-то"
+    - "⠎⠇⠕⠺⠕⠤ ⠎⠇⠕⠺⠕⠂⠎⠇⠕⠺⠕⠤ ⠎⠇⠕⠺⠕⠂⠼⠑ ⠤⠼⠉ ⠶⠼⠃⠂ ⠫⠅⠊⠯⠎⠾⠤⠞⠕"
+  - - '"Що?" — спитав'
+    - "⠦⠘⠭⠕⠢⠴⠤ ⠎⠏⠊⠞⠁⠺"
+  # Emoji with a usual text smiley are shown as that smiley
+  - - "Добре ☺ погано ☹️ люблю ❤️ ♥ :) :("
+    - "⠘⠙⠕⠃⠗⠑ ⠒⠜ ⠏⠕⠛⠁⠝⠕ ⠒⠣ ⠇⠳⠃⠇⠳ ⠪⠼⠉ ⠪⠼⠉ ⠒⠜ ⠒⠣"
+  # Curly brackets: dot 5 and the round bracket, unlike > and the letters о, ö
+  - - "{так} A = {1, 2, 3}, рівня {i}, {0} з {1}"
+    - "⠐⠣⠞⠁⠅⠐⠜ ⠘⠁ ⠶⠐⠣⠼⠁⠂ ⠼⠃⠂ ⠼⠉⠐⠜⠂⠗⠽⠺⠝⠫ ⠐⠣⠊⠐⠜⠂⠐⠣⠼⠚⠐⠜ ⠵ ⠐⠣⠼⠁⠐⠜"
+  - - "{x} öxo, a } b, a > b"
+    - "⠐⠣⠭⠐⠜ ⠪⠭⠕⠂⠁ ⠐⠜ ⠃⠂⠁ ⠕ ⠃"
+  # A Latin or Ukrainian letter right after a Greek one has dot 5 before it
+  - - "кут α, sin β, 2πr, S=πR², Ω і ΔT, α+β=γ, 5 Ом"
+    - "⠅⠥⠞ ⠰⠁⠂⠎⠊⠝ ⠰⠃⠂⠼⠃⠰⠏⠐⠗⠂⠘⠎ ⠶⠰⠏⠐⠘⠗⠌⠆⠂⠘⠰⠺ ⠽ ⠘⠰⠙⠐⠘⠞⠂⠰⠁ ⠖⠰⠃ ⠶⠰⠛⠂⠼⠑ ⠘⠕⠍"
+  # Roman numerals: dots 46 and small Latin letters, also when typed with the
+  # Cyrillic look-alike letters; a single I, V, X after a Ukrainian word or
+  # joined to another numeral
+  - - "У XX ст., XIX століття, Людовик XIV і Петро I."
+    - "⠘⠥ ⠨⠭⠭ ⠎⠞⠲⠂⠨⠭⠊⠭ ⠎⠞⠕⠇⠽⠞⠞⠫⠂⠘⠇⠳⠙⠕⠺⠊⠅ ⠨⠭⠊⠧ ⠽ ⠘⠏⠑⠞⠗⠕ ⠨⠊⠲"
+  - - "школи I-III ступенів, IX—X ст., розділ V, ХІХ і ХХ ст."
+    - "⠱⠅⠕⠇⠊ ⠨⠊⠤⠨⠊⠊⠊ ⠎⠞⠥⠏⠑⠝⠽⠺⠂⠨⠊⠭⠤⠨⠭ ⠎⠞⠲⠂⠗⠕⠵⠙⠽⠇ ⠨⠧⠂⠨⠭⠊⠭ ⠽ ⠨⠭⠭ ⠎⠞⠲"
+  # Other capital Latin words and single letters keep the capital sign 45
+  - - "USB, CD, DVD, XL, вітамін C, I love you, пісня I Will Survive, X-промені"
+    - "⠘⠘⠥⠎⠃⠂⠘⠘⠉⠙⠂⠘⠘⠙⠧⠙⠂⠘⠘⠭⠇⠂⠺⠽⠞⠁⠍⠽⠝ ⠘⠉⠂⠘⠊ ⠇⠕⠧⠑ ⠽⠕⠥⠂⠏⠽⠎⠝⠫ ⠘⠊ ⠘⠺⠊⠇⠇ ⠘⠎⠥⠗⠧⠊⠧⠑⠂⠘⠭⠤⠏⠗⠕⠍⠑⠝⠽"
+  # Italic, bold and underlined text: dots 456 before it and after it
+  - - "це слово тут, два слова тут"
+    - "⠉⠑ ⠸⠎⠇⠕⠺⠕⠸ ⠞⠥⠞⠂⠸⠙⠺⠁ ⠎⠇⠕⠺⠁⠸ ⠞⠥⠞"
+    - typeform:
+        italic: "   +++++      +++++++++    "
+  - - "сама назва «Кобзар» жирним"
+    - "⠎⠁⠍⠁ ⠝⠁⠵⠺⠁ ⠦⠸⠘⠅⠕⠃⠵⠁⠗⠸⠴ ⠚⠊⠗⠝⠊⠍"
+    - typeform:
+        bold: "            ++++++        "
+  - - "підкреслене слово і XX ст."
+    - "⠸⠏⠽⠙⠅⠗⠑⠎⠇⠑⠝⠑⠸ ⠎⠇⠕⠺⠕ ⠽ ⠸⠨⠭⠭ ⠎⠞⠲⠸"
+    - typeform:
+        underline: "+++++++++++         ++++++"
 
 flags: {testmode: backward}
 tests:
@@ -259,6 +309,30 @@ tests:
     - "2 +3 =5"
   - - "⠦⠞⠁⠅⠴"
     - "«так»"
+  # In a Latin word (dot 6 or dots 46 before it) 345, 246 and 1256 give ä, ö and ü
+  - - "⠨⠍⠳⠇⠇⠑⠗ ⠨⠅⠪⠃⠑⠝⠓⠁⠧⠝ ⠨⠜⠗⠛⠑⠗"
+    - "Müller Köbenhavn Ärger"
+  - - "⠠⠍⠳⠇⠇⠑⠗⠲⠙⠑ ⠍⠳"
+    - "müller.de мю"
+  # Digits, the number sign and other letters inside a Latin word do not end it
+  - - "⠠⠎⠑⠗⠛⠊⠽⠼⠁⠊⠛⠑⠩⠛⠍⠁⠊⠇⠲⠉⠕⠍ ⠠⠥⠎⠑⠗⠼⠁⠃⠐⠁⠃ ⠠⠛⠙⠁⠹⠎⠅"
+    - "sergiy1975@gmail.com user12ab gdaїsk"
+  - - "⠠⠁⠃⠼⠁⠃⠂ ⠃⠁ ⠠⠁⠔⠃"
+    - "ab12, ба a*б"
+  # The capital sign 45 also works in a typed Latin word
+  - - "⠠⠘⠍⠁⠝⠞⠊⠎ ⠘⠠⠍⠁⠝⠞⠊⠎ ⠠⠘⠘⠥⠎⠃ ⠨⠨⠥⠎⠃ ⠠⠍⠁⠉⠘⠃⠕⠕⠅ ⠘⠘⠜⠎"
+    - "Mantis Mantis USB USB macBook ЄС"
+  # Curly brackets are typed as they are read: 5-126 and 5-345
+  - - "⠐⠣⠞⠁⠅⠐⠜ ⠐⠣⠼⠁⠂ ⠼⠃⠐⠜ ⠍⠕⠜⠐⠜ ⠼⠑⠐⠁"
+    - "{так} {1, 2} моє} 5а"
+  # In a Latin word 2346 and 16 give ß and å; a word that begins with a small
+  # å is typed with dot 6 twice (6-16 is the backslash); outside a Latin
+  # word 16 still gives the Ukrainian equivalent of ё
+  - - "⠠⠎⠞⠗⠁⠮⠑ ⠨⠛⠪⠞⠑⠃⠕⠗⠛ ⠠⠏⠡ ⠨⠡⠇⠁⠝⠙ ⠠⠠⠡⠗ ⠇⠡⠝"
+    - "straße Göteborg på Åland år льон"
+  # A Roman numeral is typed as a capital Latin word (46-46)
+  - - "⠨⠨⠭⠭ ⠎⠞⠲ ⠨⠨⠭⠊⠭"
+    - "XX ст. XIX"
 
 # Tests for Russian based literary braille table
 
