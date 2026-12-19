@@ -93,9 +93,10 @@ main(int argc, char **argv) {
 	} else if (optind == argc - 2) {
 		const char *key = argv[optind];
 		const char *table = argv[optind + 1];
-		const char *value = lou_getTableInfo(table, key);
+		char *value = lou_getTableInfo(table, key);
 		if (value != NULL) {
 			printf("%s\n", value);
+			lou_freeTableInfo(value);
 			exit(EXIT_SUCCESS);
 		} else {
 			fprintf(stderr, "%s: no such field in %s\n", key, table);
