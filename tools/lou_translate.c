@@ -264,10 +264,10 @@ main(int argc, char **argv) {
 			if (queryHasColon) {
 				// first try query
 				table = lou_findTable(tableOption);
-				if (table != NULL && !display_table)
-					mode |= dotsIO | ucBrl;
-				else
+				if (table == NULL)
 					table = strdup(argv[optind]);
+				else if (!display_table)
+					mode |= dotsIO | ucBrl;
 				if (!lou_checkTable(table)) goto failure;
 			} else {
 				// first try file list (note that this will currently never happen, but
