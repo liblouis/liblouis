@@ -1242,6 +1242,7 @@ lou_getTableInfo(const char *table, const char *key) {
 		int cmp = strcasecmp(f->feature.key, key);
 		if (cmp == 0) {
 			if (lineNumber < 0 || lineNumber > f->lineNumber) {
+				free(value);
 				if (isLanguageTag(key, MAXSTRING))
 					value = serializeLanguageTag(f->feature.val);
 				else
