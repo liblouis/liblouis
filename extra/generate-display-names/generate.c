@@ -27,12 +27,13 @@ append(char *pos, const char *end, const char *format, ...) {
 	return pos + length;
 }
 
-static const char *
+/* The Go helpers return a string from C.CString, which the caller frees. */
+static char *
 displayLanguage(const char *lang) {
 	return DisplayLanguage((char *)lang);
 }
 
-static const char *
+static char *
 displayRegion(const char *region) {
 	return DisplayRegion((char *)region);
 }
@@ -71,7 +72,9 @@ generateDisplayName(const char *table) {
 		free(query);
 		return NULL;
 	}
-	n = append(n, nameEnd, "%s", displayLanguage(language));
+	char *l = displayLanguage(language);
+	n = append(n, nameEnd, "%s", l);
+	free(l);
 	q = append(q, queryEnd, "language:%s", language);
 	region = lou_getTableInfo(table, "region");
 	if (region) q = append(q, queryEnd, " region:%s", region);
@@ -253,6 +256,7 @@ generateDisplayName(const char *table) {
 			region[strlen(language)] == '-') {
 		char *r = displayRegion(&region[strlen(language) + 1]);
 		if (r && *r) n = append(n, nameEnd, " as used in %s", r);
+		free(r);
 	}
 	lou_freeTableInfo(region);
 	lou_freeTableInfo(language);
