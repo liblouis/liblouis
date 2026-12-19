@@ -3056,8 +3056,11 @@ doOpcode:
 					tmpFile.linepos = 0;
 					tmpFile.linelen = 0;
 					int argument_count = 0;
-					CharsString *arguments =
-							malloc(m->argument_count * sizeof(CharsString));
+					CharsString *arguments = NULL;
+					if (m->argument_count > 0) {
+						arguments = malloc(m->argument_count * sizeof(CharsString));
+						if (!arguments) _lou_outOfMemory();
+					}
 					while (argument_count < m->argument_count) {
 						if (getToken(file, &token, "macro argument"))
 							arguments[argument_count++] = token;
@@ -3066,6 +3069,7 @@ doOpcode:
 					}
 					if (argument_count < m->argument_count) {
 						compileError(file, "Expected %d arguments", m->argument_count);
+						free(arguments);
 						return 0;
 					}
 					int i = 0;
@@ -3082,6 +3086,7 @@ doOpcode:
 											"result of macro expansion was: %s",
 											_lou_showString(
 													tmpFile.line, tmpFile.linelen, 0));
+									free(arguments);
 									return 0;
 								}
 								tmpFile.linepos = 0;
@@ -3091,6 +3096,7 @@ doOpcode:
 										"Line exceeds %d characters (post macro "
 										"expansion)",
 										MAXSTRING);
+								free(arguments);
 								return 0;
 							} else
 								tmpFile.line[tmpFile.linelen++] = c;
@@ -3111,11 +3117,13 @@ doOpcode:
 										"result of macro expansion was: %s",
 										_lou_showString(
 												tmpFile.line, tmpFile.linelen, 0));
+								free(arguments);
 								return 0;
 							}
 							break;
 						}
 					}
+					free(arguments);
 					return 1;
 				}
 				macros = macros->tail;
