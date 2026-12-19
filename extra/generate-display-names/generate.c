@@ -5,8 +5,27 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <limits.h>
+#include <stdarg.h>
 #include "internal.h"
 #include "displayLanguage.h"
+
+#define BUFFER_SIZE 1024
+
+/* Write the formatted string at pos, in a buffer that ends at end, and
+ * return the position after it. Stop if it doesn't fit. */
+static char *
+append(char *pos, const char *end, const char *format, ...) {
+	va_list args;
+	va_start(args, format);
+	int length = vsnprintf(pos, end - pos, format, args);
+	va_end(args);
+	if (length < 0 || length >= end - pos) {
+		fprintf(stderr, "Display name or table query longer than %d bytes\n",
+				BUFFER_SIZE - 1);
+		exit(EXIT_FAILURE);
+	}
+	return pos + length;
+}
 
 static const char *
 displayLanguage(const char *lang) {
@@ -35,10 +54,16 @@ generateDisplayName(const char *table) {
 	char *q;
 	char **m;
 	int tableLen = strlen(table);
-	name = (char *)malloc(100 * sizeof(*name));
+	name = (char *)malloc(BUFFER_SIZE * sizeof(*name));
 	n = name;
-	query = (char *)malloc(100 * sizeof(*query));
+	const char *nameEnd = name + BUFFER_SIZE;
+	query = (char *)malloc(BUFFER_SIZE * sizeof(*query));
 	q = query;
+	const char *queryEnd = query + BUFFER_SIZE;
+	if (!name || !query) {
+		fprintf(stderr, "Out of memory\n");
+		exit(EXIT_FAILURE);
+	}
 	language = lou_getTableInfo(table, "language");
 	if (!language || language[0] == '*') {
 		lou_freeTableInfo(language);
@@ -46,13 +71,13 @@ generateDisplayName(const char *table) {
 		free(query);
 		return NULL;
 	}
-	n += sprintf(n, "%s", displayLanguage(language));
-	q += sprintf(q, "language:%s", language);
+	n = append(n, nameEnd, "%s", displayLanguage(language));
+	q = append(q, queryEnd, "language:%s", language);
 	region = lou_getTableInfo(table, "region");
-	if (region) q += sprintf(q, " region:%s", region);
+	if (region) q = append(q, queryEnd, " region:%s", region);
 	{
 		char *q_save = q;
-		q += sprintf(q, " type:literary");
+		q = append(q, queryEnd, " type:literary");
 		matches = lou_findTables(query);
 		if (matches) {
 			for (m = matches; *m; m++) {
@@ -86,7 +111,7 @@ generateDisplayName(const char *table) {
 			fullyContracted = !strcmp(contraction, "full");
 			partiallyContracted = !strcmp(contraction, "partial");
 			otherUncontracted = 0;
-			q += sprintf(q, " contraction:no");
+			q = append(q, queryEnd, " contraction:no");
 			matches = lou_findTables(query);
 			if (matches) {
 				if (!uncontracted || matches[0] && matches[1]) otherUncontracted = 1;
@@ -97,7 +122,7 @@ generateDisplayName(const char *table) {
 			otherPartiallyContracted = 0;
 			twoOrMorePartiallyContracted = 0;
 			grade = NULL;
-			q += sprintf(q, " contraction:partial");
+			q = append(q, queryEnd, " contraction:partial");
 			matches = lou_findTables(query);
 			if (matches) {
 				for (m = matches; *m; m++) {
@@ -125,7 +150,7 @@ generateDisplayName(const char *table) {
 			q = q_save;
 			*q = '\0';
 			otherFullyContracted = 0;
-			q += sprintf(q, " contraction:full");
+			q = append(q, queryEnd, " contraction:full");
 			matches = lou_findTables(query);
 			if (matches) {
 				if (!fullyContracted || matches[0] && matches[1])
@@ -140,7 +165,7 @@ generateDisplayName(const char *table) {
 			int otherDots = 0;
 			char *q_save = q;
 			if (contraction)
-				q += sprintf(q, " contraction:%s", contraction);
+				q = append(q, queryEnd, " contraction:%s", contraction);
 			matches = lou_findTables(query);
 			if (matches) {
 				for (m = matches; *m; m++) {
@@ -152,36 +177,36 @@ generateDisplayName(const char *table) {
 				}
 				lou_freeTableFiles(matches);
 			}
-			if (otherDots) n += sprintf(n, " %s-dot", dots);
+			if (otherDots) n = append(n, nameEnd, " %s-dot", dots);
 			q = q_save;
 			*q = '\0';
-			q += sprintf(q, " dots:%s", dots);
+			q = append(q, queryEnd, " dots:%s", dots);
 			lou_freeTableInfo(dots);
 		}
 		lou_freeTableInfo(contraction);
 		if (uncontracted) {
 			if (otherFullyContracted || otherPartiallyContracted)
-				n += sprintf(n, " uncontracted");
+				n = append(n, nameEnd, " uncontracted");
 		} else if (fullyContracted) {
 			if (otherPartiallyContracted) {
 				if (twoOrMorePartiallyContracted && grade)
-					n += sprintf(n, " grade %s contracted", grade);
+					n = append(n, nameEnd, " grade %s contracted", grade);
 				else
-					n += sprintf(n, " contracted");
+					n = append(n, nameEnd, " contracted");
 			} else if (otherUncontracted) {
-				n += sprintf(n, " contracted");
+				n = append(n, nameEnd, " contracted");
 			}
 		} else if (partiallyContracted) {
 			if (twoOrMorePartiallyContracted && grade)
-				n += sprintf(n, " grade %s contracted", grade);
+				n = append(n, nameEnd, " grade %s contracted", grade);
 			else
-				n += sprintf(n, " partially contracted");
+				n = append(n, nameEnd, " partially contracted");
 		}
 		lou_freeTableInfo(grade);
 	} else {
 		{
 			char *q_save = q;
-			q += sprintf(q, " type:computer");
+			q = append(q, queryEnd, " type:computer");
 			matches = lou_findTables(query);
 			if (matches) {
 				for (m = matches; *m; m++) {
@@ -204,30 +229,30 @@ generateDisplayName(const char *table) {
 			dots = lou_getTableInfo(table, "dots");
 			if (dots) {
 				if (!strcmp(dots, "6")) {
-					n += sprintf(n, " %s-dot", dots);
+					n = append(n, nameEnd, " %s-dot", dots);
 				} else {
 					char *q_save = q;
-					q += sprintf(q, " dots:6");
+					q = append(q, queryEnd, " dots:6");
 					matches = lou_findTables(query);
 					if (matches) {
-						n += sprintf(n, " %s-dot", dots);
+						n = append(n, nameEnd, " %s-dot", dots);
 						lou_freeTableFiles(matches);
 					}
 					q = q_save;
 					*q = '\0';
 				}
-				q += sprintf(q, " dots:%s", dots);
+				q = append(q, queryEnd, " dots:%s", dots);
 				lou_freeTableInfo(dots);
 			}
-			n += sprintf(n, " computer");
+			n = append(n, nameEnd, " computer");
 		}
 	}
-	n += sprintf(n, " braille");
+	n = append(n, nameEnd, " braille");
 	if (region && strlen(region) > strlen(language) &&
 			!strncmp(language, region, strlen(language)) &&
 			region[strlen(language)] == '-') {
 		char *r = displayRegion(&region[strlen(language) + 1]);
-		if (r && *r) n += sprintf(n, " as used in %s", r);
+		if (r && *r) n = append(n, nameEnd, " as used in %s", r);
 	}
 	lou_freeTableInfo(region);
 	lou_freeTableInfo(language);
@@ -244,7 +269,7 @@ generateDisplayName(const char *table) {
 				}
 			}
 			lou_freeTableFiles(matches);
-			if (otherVersions) n += sprintf(n, " (%s standard)", version);
+			if (otherVersions) n = append(n, nameEnd, " (%s standard)", version);
 		}
 		lou_freeTableInfo(version);
 	}
