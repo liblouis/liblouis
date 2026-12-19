@@ -15,8 +15,15 @@ permissions:  # added using https://github.com/step-security/secure-workflows
 
 jobs:
   build:
-    name: Make distcheck
+    name: Make distcheck with ${{ matrix.ucs }}
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - ucs: ucs2
+            flags: ""
+          - ucs: ucs4
+            flags: --enable-ucs4
 
     steps:
     - name: Harden Runner
@@ -32,4 +39,4 @@ jobs:
     - name: Configure
       run: ./configure
     - name: Make distcheck
-      run: make distcheck
+      run: make distcheck DISTCHECK_CONFIGURE_FLAGS="${{ matrix.flags }}"
