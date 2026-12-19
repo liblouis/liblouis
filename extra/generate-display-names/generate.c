@@ -25,9 +25,9 @@ generateDisplayName(const char *table) {
 	char *region;
 	int typeIsLiterary = 0;
 	int typeIsComputer = 0;
-	char *dots;
-	char *contraction;
-	char *grade;
+	char *dots = NULL;
+	char *contraction = NULL;
+	char *grade = NULL;
 	char *version;
 	char *query;
 	char **matches;
@@ -40,7 +40,12 @@ generateDisplayName(const char *table) {
 	query = (char *)malloc(100 * sizeof(*query));
 	q = query;
 	language = lou_getTableInfo(table, "language");
-	if (!language || language[0] == '*') return NULL;
+	if (!language || language[0] == '*') {
+		lou_freeTableInfo(language);
+		free(name);
+		free(query);
+		return NULL;
+	}
 	n += sprintf(n, "%s", displayLanguage(language));
 	q += sprintf(q, "language:%s", language);
 	region = lou_getTableInfo(table, "region");
@@ -58,9 +63,8 @@ generateDisplayName(const char *table) {
 						q_save = q;
 					}
 				}
-				// free(*m);
 			}
-			// free(matches);
+			lou_freeTableFiles(matches);
 		}
 		if (!typeIsLiterary) {
 			q = q_save;
@@ -86,8 +90,7 @@ generateDisplayName(const char *table) {
 			matches = lou_findTables(query);
 			if (matches) {
 				if (!uncontracted || matches[0] && matches[1]) otherUncontracted = 1;
-				// for (m = matches; *m; m++) free(*m);
-				// free(matches);
+				lou_freeTableFiles(matches);
 			}
 			q = q_save;
 			*q = '\0';
@@ -103,15 +106,17 @@ generateDisplayName(const char *table) {
 						if (g) {
 							if (!grade)
 								grade = g;
-							else if (strcmp(grade, g))
-								twoOrMorePartiallyContracted = 1;
+							else {
+								if (strcmp(grade, g)) twoOrMorePartiallyContracted = 1;
+								lou_freeTableInfo(g);
+							}
 						}
 					}
-					// free(*m);
 				}
-				// free(matches);
+				lou_freeTableFiles(matches);
 				if (!partiallyContracted || twoOrMorePartiallyContracted)
 					otherPartiallyContracted = 1;
+				lou_freeTableInfo(grade);
 				if (twoOrMorePartiallyContracted)
 					grade = lou_getTableInfo(table, "grade");
 				else
@@ -125,8 +130,7 @@ generateDisplayName(const char *table) {
 			if (matches) {
 				if (!fullyContracted || matches[0] && matches[1])
 					otherFullyContracted = 1;
-				// for (m = matches; *m; m++) free(*m);
-				// free(matches);
+				lou_freeTableFiles(matches);
 			}
 			q = q_save;
 			*q = '\0';
@@ -143,18 +147,18 @@ generateDisplayName(const char *table) {
 					if (!otherDots) {
 						char *d = lou_getTableInfo(*m, "dots");
 						if (d && strcmp(dots, d)) otherDots = 1;
+						lou_freeTableInfo(d);
 					}
-					// free(*m);
 				}
-				// free(matches);
+				lou_freeTableFiles(matches);
 			}
 			if (otherDots) n += sprintf(n, " %s-dot", dots);
 			q = q_save;
 			*q = '\0';
 			q += sprintf(q, " dots:%s", dots);
-			// free(dots);
+			lou_freeTableInfo(dots);
 		}
-		// free(contraction);
+		lou_freeTableInfo(contraction);
 		if (uncontracted) {
 			if (otherFullyContracted || otherPartiallyContracted)
 				n += sprintf(n, " uncontracted");
@@ -173,7 +177,7 @@ generateDisplayName(const char *table) {
 			else
 				n += sprintf(n, " partially contracted");
 		}
-		// free(grade);
+		lou_freeTableInfo(grade);
 	} else {
 		{
 			char *q_save = q;
@@ -188,9 +192,8 @@ generateDisplayName(const char *table) {
 							q_save = q;
 						}
 					}
-					// free(*m);
 				}
-				// free(matches);
+				lou_freeTableFiles(matches);
 			}
 			if (!typeIsComputer) {
 				q = q_save;
@@ -208,14 +211,13 @@ generateDisplayName(const char *table) {
 					matches = lou_findTables(query);
 					if (matches) {
 						n += sprintf(n, " %s-dot", dots);
-						// for (m = matches; *m; m++) free(*m);
-						// free(matches);
+						lou_freeTableFiles(matches);
 					}
 					q = q_save;
 					*q = '\0';
 				}
 				q += sprintf(q, " dots:%s", dots);
-				// free(dots);
+				lou_freeTableInfo(dots);
 			}
 			n += sprintf(n, " computer");
 		}
@@ -227,8 +229,8 @@ generateDisplayName(const char *table) {
 		char *r = displayRegion(&region[strlen(language) + 1]);
 		if (r && *r) n += sprintf(n, " as used in %s", r);
 	}
-	// free(region);
-	// free(language);
+	lou_freeTableInfo(region);
+	lou_freeTableInfo(language);
 	version = lou_getTableInfo(table, "version");
 	if (version) {
 		int otherVersions = 0;
@@ -238,14 +240,15 @@ generateDisplayName(const char *table) {
 				if (!otherVersions) {
 					char *v = lou_getTableInfo(*m, "version");
 					if (!v || strcmp(version, v)) otherVersions = 1;
+					lou_freeTableInfo(v);
 				}
-				// free(*m);
 			}
-			// free(matches);
+			lou_freeTableFiles(matches);
 			if (otherVersions) n += sprintf(n, " (%s standard)", version);
 		}
-		// free(version);
+		lou_freeTableInfo(version);
 	}
+	free(query);
 	return name;
 }
 
@@ -341,6 +344,7 @@ main(int argc, char **argv) {
 		for (int k = 0; k < tableCount; k++) {
 			if (tables[k]) {
 				if (!strcmp(&tables[k][cwdLen + 1], table)) {
+					free(tables[k]);
 					tables[k] = NULL;
 					found = 1;
 					break;
@@ -351,7 +355,7 @@ main(int argc, char **argv) {
 			fprintf(stderr, "Table not in table path: %s\n", table);
 			result = 1;
 		}
-		const char *actualIndexName = lou_getTableInfo(table, "index-name");
+		char *actualIndexName = lou_getTableInfo(table, "index-name");
 		if (!actualIndexName) {
 			fprintf(stderr, "No index-name field in table %s\n", table);
 			result = 1;
@@ -367,7 +371,8 @@ main(int argc, char **argv) {
 				result = 1;
 			}
 		}
-		const char *actualDisplayName = lou_getTableInfo(table, "display-name");
+		lou_freeTableInfo(actualIndexName);
+		char *actualDisplayName = lou_getTableInfo(table, "display-name");
 		if (!actualDisplayName) {
 			fprintf(stderr, "No display-name field in table %s\n", table);
 			result = 1;
@@ -382,7 +387,7 @@ main(int argc, char **argv) {
 				fprintf(stderr, "   mv %s.tmp %s\n", table, table);
 				result = 1;
 			}
-			const char *generatedDisplayName = generateDisplayName(table);
+			char *generatedDisplayName = generateDisplayName(table);
 			if (!generatedDisplayName || !*generatedDisplayName) {
 				if (generate) {
 					fprintf(stderr, "No display-name could be generated for table %s\n",
@@ -402,7 +407,9 @@ main(int argc, char **argv) {
 					result = 1;
 				}
 			}
+			free(generatedDisplayName);
 		}
+		lou_freeTableInfo(actualDisplayName);
 		continue;
 	parse_error:
 		fprintf(stderr, "Could not parse line: %s\n", line);
