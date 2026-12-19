@@ -1095,7 +1095,11 @@ noback always \x042f\x0301 45-4-1246  # Я́
 #  3 = capital Latin word.
 # =====================================================================
 
-attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#\x00e4\x00f6\x00fc\x00c4\x00d6\x00dc\x00df\x1e9e\x00e5\x00c5\x0430\x0431\x0432\x0433\x0434\x0435\x0436\x0437\x0438\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044a\x044b\x044c\x044d\x044e\x044f\x0410\x0411\x0412\x0413\x0414\x0415\x0416\x0417\x0418\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042a\x042b\x042c\x042d\x042e\x042f\x0454\x0456\x0457\x0491\x0404\x0406\x0407\x0490.@-_/:'&
+# Cells that are only signs (number sign 3456, letter sign 5, capital signs 45
+# and 46) do not end a Latin word: they get placeholder characters in uklatin.
+noback sign \xf8f5 3456
+noback sign \xf8f6 45
+attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#\x00e4\x00f6\x00fc\x00c4\x00d6\x00dc\x00df\x1e9e\x00e5\x00c5\x0430\x0431\x0432\x0433\x0434\x0435\x0436\x0437\x0438\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044a\x044b\x044c\x044d\x044e\x044f\x0410\x0411\x0412\x0413\x0414\x0415\x0416\x0417\x0418\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042a\x042b\x042c\x042d\x042e\x042f\x0454\x0456\x0457\x0491\x0404\x0406\x0407\x0490.@-_/:'&\xf8f0\xf8f2\xf8f5\xf8f6
 
 nofor context [@6] #1=1
 nofor context [@46] #1=2
@@ -1221,7 +1225,9 @@ nofor context #1=3@16 "\x00c5"
 # that is not in uklatin. Cells that are only signs do not end it: the number
 # sign and the letter sign after a number (dot 5), so sergiy1975@gmail.com and
 # user12ab need one dot 6.
-nofor context !#1=0$sldDpmUu_[!%uklatin] *#1=0
+# The rule consumes no cell, so the next cell is translated by its own rule;
+# written this way it loads and works the same in liblouis and louis-rs.
+nofor context !#1=0[]!%uklatin_ #1=0
 
 # =====================================================================
 #  CELLS WITHOUT A UKRAINIAN LETTER (back-translation only)
