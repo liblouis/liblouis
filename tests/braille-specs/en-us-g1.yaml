@@ -8,3 +8,25 @@ table:
 tests:
   - - 'This…is…a…test'
     - '⠠⠞⠓⠊⠎⠄⠄⠄⠊⠎⠄⠄⠄⠁⠄⠄⠄⠞⠑⠎⠞'
+
+# An apostrophe that starts an elision is the apostrophe (dot 3), also when
+# the word is capitalised, and not the opening single quotation mark (6-236).
+flags: {testmode: bothDirections}
+tests:
+  - ["'tis", ⠄⠞⠊⠎]
+  - ["'Tis", ⠄⠠⠞⠊⠎]
+  - ["'TIS", ⠄⠠⠠⠞⠊⠎]
+  - ["'twas", ⠄⠞⠺⠁⠎]
+  - ["'Twas", ⠄⠠⠞⠺⠁⠎]
+  - ["'Em", ⠄⠠⠑⠍]
+  - ["'twill", ⠄⠞⠺⠊⠇⠇]
+  - ["'Twere", ⠄⠠⠞⠺⠑⠗⠑]
+  - ["He said 'Tis so.", ⠠⠓⠑ ⠎⠁⠊⠙ ⠄⠠⠞⠊⠎ ⠎⠕⠲]
+
+flags: {testmode: forward}
+tests:
+  - ["\"'Tis\"", ⠦⠄⠠⠞⠊⠎⠴]
+  # the word goes on, so this is a quotation mark
+  - ["'tisane", ⠠⠦⠞⠊⠎⠁⠝⠑]
+  - ["'emma'", ⠠⠦⠑⠍⠍⠁⠴⠄]
+  - ["'hello'", ⠠⠦⠓⠑⠇⠇⠕⠴⠄]

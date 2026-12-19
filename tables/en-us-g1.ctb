@@ -87,6 +87,12 @@ noback always ( 2356
 postpunc ) 2356
 word ) 4-2356
 noback always ) 2356
+# An apostrophe that starts an elision ('tis, 'Twas, 'em, ...) is an apostrophe,
+# not an opening quotation mark, whatever the case of the word. The rule covers
+# only the apostrophe, so that a capital indicator can follow it: a rule such as
+# word 'tis cannot match "'Tis", because a rule may not contain a capital after
+# its first character. It must come before prepunc '.
+noback match %[^_.] ' ([eE][mM]|[tT]([iI][sS]|[wW]([aA][sS]|[iI][lL][lL]|[eE][rR][eE])))(^|!%a) 3
 prepunc " 236
 postpunc " 356
 word " 4-236
@@ -94,9 +100,6 @@ prepunc ` 6-236
 prepunc ' 6-236
 postpunc ' 356-3
 word ' 4-3
-word 'em = 
-word 'tis =
-word 'twas =
 begnum # 456-1456 print number sign before number
 midnum , 2
 postpunc , 2
