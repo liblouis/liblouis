@@ -32,6 +32,7 @@
 #include "config.h"
 
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -5367,6 +5368,19 @@ static int *posMapping2 = NULL;
 static int sizePosMapping2 = 0;
 static int *posMapping3 = NULL;
 static int sizePosMapping3 = 0;
+/* Allocate count + 4 elements of elementSize bytes. The size is computed in
+ * size_t, so that a count close to INT_MAX doesn't overflow; a size that
+ * doesn't fit is treated like any other failed allocation. */
+static void *
+allocBuffer(int count, size_t elementSize, int zeroed) {
+	size_t n = (size_t)count + 4;
+	void *buffer = NULL;
+	if (n <= SIZE_MAX / elementSize)
+		buffer = zeroed ? calloc(n, elementSize) : malloc(n * elementSize);
+	if (!buffer) _lou_outOfMemory();
+	return buffer;
+}
+
 void *EXPORT_CALL
 _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 	if (srcmax < 1024) srcmax = 1024;
@@ -5376,8 +5390,7 @@ _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 		if (destmax > sizeTypebuf) {
 			if (typebuf != NULL) free(typebuf);
 			// TODO: should this be srcmax?
-			typebuf = malloc((destmax + 4) * sizeof(formtype));
-			if (!typebuf) _lou_outOfMemory();
+			typebuf = allocBuffer(destmax, sizeof(formtype), 0);
 			sizeTypebuf = destmax;
 		}
 		return typebuf;
@@ -5385,15 +5398,13 @@ _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 	case alloc_wordBuffer:
 
 		if (wordBuffer != NULL) free(wordBuffer);
-		wordBuffer = calloc(srcmax + 4, sizeof(unsigned int));
-		if (wordBuffer == NULL) _lou_outOfMemory();
+		wordBuffer = allocBuffer(srcmax, sizeof(unsigned int), 1);
 		return wordBuffer;
 
 	case alloc_emphasisBuffer:
 
 		if (emphasisBuffer != NULL) free(emphasisBuffer);
-		emphasisBuffer = calloc(srcmax + 4, sizeof(EmphasisInfo));
-		if (emphasisBuffer == NULL) _lou_outOfMemory();
+		emphasisBuffer = allocBuffer(srcmax, sizeof(EmphasisInfo), 1);
 		return emphasisBuffer;
 
 	case alloc_passbuf:
@@ -5403,8 +5414,7 @@ _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 		}
 		if (destmax > sizePassbuf[index]) {
 			if (passbuf[index] != NULL) free(passbuf[index]);
-			passbuf[index] = malloc((destmax + 4) * CHARSIZE);
-			if (!passbuf[index]) _lou_outOfMemory();
+			passbuf[index] = allocBuffer(destmax, CHARSIZE, 0);
 			sizePassbuf[index] = destmax;
 		}
 		return passbuf[index];
@@ -5416,8 +5426,7 @@ _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 			mapSize = destmax;
 		if (mapSize > sizePosMapping1) {
 			if (posMapping1 != NULL) free(posMapping1);
-			posMapping1 = malloc((mapSize + 4) * sizeof(int));
-			if (!posMapping1) _lou_outOfMemory();
+			posMapping1 = allocBuffer(mapSize, sizeof(int), 0);
 			sizePosMapping1 = mapSize;
 		}
 	}
@@ -5430,8 +5439,7 @@ _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 			mapSize = destmax;
 		if (mapSize > sizePosMapping2) {
 			if (posMapping2 != NULL) free(posMapping2);
-			posMapping2 = malloc((mapSize + 4) * sizeof(int));
-			if (!posMapping2) _lou_outOfMemory();
+			posMapping2 = allocBuffer(mapSize, sizeof(int), 0);
 			sizePosMapping2 = mapSize;
 		}
 	}
@@ -5444,8 +5452,7 @@ _lou_allocMem(AllocBuf buffer, int index, int srcmax, int destmax) {
 			mapSize = destmax;
 		if (mapSize > sizePosMapping3) {
 			if (posMapping3 != NULL) free(posMapping3);
-			posMapping3 = malloc((mapSize + 4) * sizeof(int));
-			if (!posMapping3) _lou_outOfMemory();
+			posMapping3 = allocBuffer(mapSize, sizeof(int), 0);
 			sizePosMapping3 = mapSize;
 		}
 	}
