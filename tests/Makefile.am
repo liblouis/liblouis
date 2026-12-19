@@ -63,6 +63,7 @@ dist_check_SCRIPTS +=	 			\
 	check_all_tables.pl			\
 	check_deep_include.pl			\
 	check_endless_loop.pl			\
+	check_translate_query.pl		\
 	multiple_table_path.pl
 endif
 
