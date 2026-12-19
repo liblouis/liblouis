@@ -21,6 +21,12 @@ tests:
   - ["⠁ ⠍⠁⠞⠞⠻ ⠕⠴⠄ ⠞⠺⠕", "a matter o' two"]
   - ["⠠⠕⠂ ⠠⠊ ⠎⠑⠑", "O, I see"]
 
+# 'em is translated by the elision rule of en-us-g1.ctb, also when capitalised
+flags: {testmode: bothDirections}
+tests:
+  - ["'em", ⠄⠑⠍]
+  - ["'Em", ⠄⠠⠑⠍]
+
 # Converted from backtranslate_with_letsign.c
 flags: {testmode: bothDirections}
 tests:
