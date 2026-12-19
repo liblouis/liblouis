@@ -280,3 +280,12 @@ tests:
     - expected_typeform:
         italic: '++++'
         bold: '++++'
+
+# #2238: single quotation marks (UEB 7.6.2) back-translate as U+2018 and
+# U+2019, not as double quotes.
+flags: {testmode: bothDirections}
+tests:
+  - [‘go’, ⠠⠦⠛⠠⠴]
+  - [‘hello’, ⠠⠦⠓⠑⠇⠇⠕⠠⠴]
+  - [a ‘b’ c, ⠁ ⠠⠦⠰⠃⠠⠴ ⠰⠉]
+  - [it's ‘mine’, ⠭⠄⠎ ⠠⠦⠍⠔⠑⠠⠴]
