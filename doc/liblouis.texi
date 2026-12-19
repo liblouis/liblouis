@@ -2331,9 +2331,21 @@ recognizes the letter sign if it is followed by a letter and takes
 appropriate action. It also recognizes the capital sign if it is
 followed by a letter. But when there is a letter sign followed by a
 capital sign it fails to recognize the letter sign unless the sequence
-has been defined with @code{multind}. A @code{multind} entry may not
-contain a comment because liblouis would attempt to interpret it as an
-opcode.
+has been defined with @code{multind}.
+
+The indicators are applied in the order they are listed, and the cells
+of the rule are consumed together, after the last indicator. The number
+of indicators does not have to match the number of cells: in
+@file{pt-comp6.utb}, @code{multind 56 nonumsign endcapsword} says that
+the single cell 56 ends both a number and a capitalized word. An
+indicator that the table does not define is skipped. If none of the
+indicators is defined, or one of them is longer than the cells of the
+rule, the rule is not used and the other rules for the same cells are
+tried instead.
+
+@code{multind} is only used in back-translation, so @code{noback}
+turns the rule off. A @code{multind} entry may not contain a comment
+because liblouis would attempt to interpret it as an opcode.
 
 @end table
 
