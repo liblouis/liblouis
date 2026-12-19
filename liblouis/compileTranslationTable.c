@@ -2932,9 +2932,19 @@ compileRule(FileInfo *file, TranslationTableHeader **table,
 	TranslationTableCharacterAttributes before = 0;
 	int noback, nofor, nocross;
 	noback = nofor = nocross = 0;
+	/* Set to the last prefix opcode (noback, nofor, nocross, before, after,
+	 * empmatchbefore or empmatchafter) when the line is read again after it. */
+	opcode = CTO_None;
 doOpcode:
-	if (!getToken(file, &token, NULL)) return 1;				  /* blank line */
-	if (token.chars[0] == '#' || token.chars[0] == '<') return 1; /* comment */
+	if (!getToken(file, &token, NULL) || token.chars[0] == '#' || token.chars[0] == '<') {
+		/* blank line or comment */
+		if (opcode != CTO_None) {
+			compileError(file, "%s must be followed by an opcode",
+					_lou_findOpcodeName(opcode));
+			return 0;
+		}
+		return 1;
+	}
 	if (file->lineNumber == 1 &&
 			(eqasc2uni((unsigned char *)"ISO", token.chars, 3) ||
 					eqasc2uni((unsigned char *)"UTF-8", token.chars, 5))) {
