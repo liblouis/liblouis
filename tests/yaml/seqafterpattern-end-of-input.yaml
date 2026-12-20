@@ -4,12 +4,15 @@
 # it used to compare input->chars[j] without checking j first, so a pattern
 # starting in the last character of the input read one character past the end.
 #
-# The table below is the one from sufword_prfword.yaml with a seqafterpattern
-# added. tables/en-ueb-g2.ctb has the same shape: seqdelimiter, plus
-# seqafterpattern 'd, 'll, 're, 's and 't next to its contraction rules.
+# The table has no correct rules on purpose. With them the corrections pass
+# runs first and the main pass reads its output buffer, which has spare
+# entries past the end, instead of the caller's input, and the read stays
+# inside liblouis's own allocation.
 display: tables/unicode.dis
 table: |
-  include tables/no-no-g0.utb
+  include tables/latinLetterDef6Dots.uti
+  space \s 0
+  punctuation / 34
   seqdelimiter /
   seqafterpattern /ba
   word for 1246
