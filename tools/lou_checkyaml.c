@@ -599,7 +599,7 @@ read_cursorPos(yaml_parser_t *parser, int *cursorPos, int *expected_cursorPos, i
 			yaml_error(YAML_SCALAR_EVENT, &event);
 		*cursorPos = parse_number((const char *)event.data.scalar.value,
 				"cursor position", event.start_mark.line + 1);
-		if ((0 > *cursorPos) || (*cursorPos >= wrdlen))
+		if ((0 > *cursorPos) || (*cursorPos > wrdlen))
 			error_at_line(EXIT_FAILURE, 0, file_name, event.start_mark.line + 1,
 					"Cursor position (%i) outside of input string of length %i\n",
 					*cursorPos, wrdlen);
@@ -624,7 +624,7 @@ read_cursorPos(yaml_parser_t *parser, int *cursorPos, int *expected_cursorPos, i
 		/* it's just a single value: just read the initial cursor position */
 		*cursorPos = parse_number((const char *)event.data.scalar.value,
 				"cursor position before", event.start_mark.line + 1);
-		if ((0 > *cursorPos) || (*cursorPos >= wrdlen))
+		if ((0 > *cursorPos) || (*cursorPos > wrdlen))
 			error_at_line(EXIT_FAILURE, 0, file_name, event.start_mark.line + 1,
 					"Cursor position (%i) outside of input string of length %i\n",
 					*cursorPos, wrdlen);
