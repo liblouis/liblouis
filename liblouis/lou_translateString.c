@@ -1450,6 +1450,8 @@ hyphenateWord(const widechar *word, int wordSize, char *hyphens,
 	HyphenationTrans *transitionsArray;
 	char *hyphenPattern;
 	int patternOffset;
+	/* nothing to hyphenate */
+	if (wordSize < 1) return 0;
 	if (!table->hyphenStatesArray || (wordSize + 3) > MAXSTRING) return 0;
 	prepWord = (widechar *)calloc(wordSize + 3, sizeof(widechar));
 	/* prepWord is of the format ".hello."
@@ -1493,9 +1495,10 @@ hyphenateWord(const widechar *word, int wordSize, char *hyphens,
 
 			/* Need to ensure that we don't overrun hyphens,
 			 * in some cases hyphenPattern is longer than the remaining letters,
-			 * and if we write out all of it we would have overshot our buffer. */
+			 * and if we write out all of it we would have overshot our buffer.
+			 * It can also start before the first letter. */
 			limit = MIN((int)strlen(hyphenPattern), wordSize - patternOffset);
-			for (k = 0; k < limit; k++) {
+			for (k = patternOffset < 0 ? -patternOffset : 0; k < limit; k++) {
 				if (hyphens[patternOffset + k] < hyphenPattern[k])
 					hyphens[patternOffset + k] = hyphenPattern[k];
 			}
@@ -1568,7 +1571,10 @@ syllableBreak(const TranslationTableHeader *table, int pos, const InString *inpu
 	 * wordEnd is the 0 based index of the last letter in the word.
 	 * example: "hello" wordstart=0, wordEnd=4. */
 	wordSize = wordEnd - wordStart + 1;
+	/* wordStart is pos + 1 and wordEnd is pos - 1 when there is no letter at pos */
+	if (wordSize < 1) return 0;
 	hyphens = (char *)calloc(wordSize + 1, sizeof(char));
+	if (!hyphens) return 0;
 	if (!hyphenateWord(&input->chars[wordStart], wordSize, hyphens, table)) {
 		free(hyphens);
 		return 0;

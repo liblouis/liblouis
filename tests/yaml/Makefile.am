@@ -17,6 +17,7 @@ EXTRA_DIST =					\
 	face-with-tears-of-joy-ucs4.yaml        \
 	hyphenation.dic				\
 	hyphenation.yaml			\
+	hyphenation_nocross.dic			\
 	hyphenation_nocross_harness.yaml	\
 	inpos_outpos.yaml			\
 	input-length.yaml			\
