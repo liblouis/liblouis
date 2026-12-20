@@ -276,6 +276,7 @@ dist_yaml_TESTS =				\
 	yaml/precedence.yaml			\
 	yaml/present_progressive.yaml		\
 	yaml/repword.yaml			\
+	yaml/seqafterpattern-end-of-input.yaml	\
 	yaml/squash_space.yaml			\
 	yaml/sufword_prfword.yaml		\
 	yaml/syllable.yaml			\
