@@ -50,7 +50,7 @@ include fr-bfu-comp6.utb
 attribute con bcçdfghjklmnpqrstvwxzBCÇDFGHJKLMNPQRSTVWXZ
 attribute voy aeiouyéàèùâêîôûëïüœAEIOUYÉÀÈÙÂÊÄËÏÜŒ
 attribute bmp bmpBMP
-attribute apost '\x2018\x2019
+attribute apost '\x2018\x2019\xfff8
 
 #Pour désabréger, il nous faut une classe contenant les consonnes et les abréviations commençant par une consonne
 attribute conabr bcçdfghjklmnpqrstvwxzBCÇDFGHJKLMNPQRSTVWXZ⠘⠆⠷⠩⠒⠹⠶⠻⠸⠫⠖⠴
@@ -72,12 +72,12 @@ attribute urlPuncs :./
 
 letsign 56
 #multind 56-46 letsign begcaps
-noletsignafter '\x2018\x2019
+noletsignafter '\x2018\x2019\xfff8
 
 # Characters that join a word to another one
 attribute lowEnd ⠂⠆⠒⠲⠖⠴
 attribute lowStart ⠦⠶
-attribute joiner '\x2018\x2019-
+attribute joiner '\x2018\x2019\xfff8-
 hyphen - 36
 space _ 5-36
 noback begcomp 56
@@ -128,6 +128,7 @@ comp6 Ï 46-12456
 comp6 Ü 46-1256
 
 #Caractères de substitution pour certains traitements en forward
+noback punctuation \xfff8 3	apostrophe between an elided capital and a capitalized word
 noback punctuation \xfff9 256a
 nofor space \xfffa 6a	pour repérer lettre suivie d'un chiffre en backward
 sign \xfffb 256b	point dans un sigle
@@ -4397,6 +4398,17 @@ nofor correct ".q"["u"]"." ?
 nofor correct ".Q"["u"]"." ?
 nofor correct "qu"["u"] ?
 nofor correct "QU"["U"] ?
+# The right single quotation mark is the preferred character for the
+# apostrophe, handle it as such between a letter and a letter, a digit or an
+# opening mark (aujourd’hui, l’«œuvre»)
+# In "L'Europe", the capitals are not a sequence
+noback correct $U["\x2019"]$U$u "\xfff8"
+noback correct $U["'"]$U$u "\xfff8"
+noback correct $l["\x2019"]$l "'"
+noback correct $l["\x2019"]$d "'"
+noback correct $l["\x2019"]"\x00ab" "'"
+noback correct $l["\x2019"]"\x201c" "'"
+noback correct $l["\x2019"]"(" "'"
 #gestion du tiret en début de mot
 noback correct `"-"$l "`"*
 noback correct $s["-"]$l "`-"

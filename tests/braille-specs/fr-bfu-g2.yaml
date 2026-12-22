@@ -1247,6 +1247,30 @@ tests:
     - ["encadrant", "⠢⠉⠁⠙⠗⠹"]
     - ["encerclait", "⠢⠉⠦⠉⠇⠩"]
     - ["possède", "⠏⠕⠎⠎⠮⠙⠑"]
+  # right single quotation mark used as an apostrophe
+    - ["aujourd’hui", "⠅⠄⠓"]
+    - ["L’Europe", "⠨⠇⠄⠨⠐⠗⠕⠏⠑"]
+    - ["L'Europe", "⠨⠇⠄⠨⠐⠗⠕⠏⠑"]
+    - ["L'Homme", "⠨⠇⠄⠨⠓⠍"]
+    - ["L'EUROPE", "⠨⠨⠇⠄⠐⠗⠕⠏⠑"]
+    - ["d’aujourd’hui", "⠙⠄⠅⠄⠓"]
+    - ["d’abord", "⠙⠄⠁"]
+    - ["c’est-à-dire", "⠉⠄⠑⠤⠷⠤⠙"]
+    - ["parce qu’il", "⠏⠸⠟⠄⠊"]
+    - ["tandis qu’elle", "⠞⠸⠟⠄⠵"]
+    - ["lorsqu’on", "⠇⠟⠄⠬"]
+    - ["l’été", "⠇⠄⠶"]
+    - ["s’en", "⠎⠄⠢"]
+    - ["d’après", "⠙⠄⠁⠖"]
+    - ["prud’homme", "⠖⠥⠙⠄⠓⠍"]
+    - ["l’«œuvre»", "⠇⠄⠶⠪⠧⠶"]
+    - ["‘mot’", "⠶⠍⠕⠞⠶"]
+  # elision before a symbol or a phrase (rule 33)
+    - ["puisqu'il", "⠏⠟⠄⠊"]
+    - ["tandis qu'elle", "⠞⠸⠟⠄⠵"]
+    - ["lorsqu'on", "⠇⠟⠄⠬"]
+    - ["d'aujourd'hui", "⠙⠄⠅⠄⠓"]
+    - ["d'autre part", "⠙⠄⠅⠸⠏"]
 
 table:
   language: fr
@@ -2557,3 +2581,9 @@ tests:
     - ["⠢⠉⠁⠙⠗⠹", "encadrant"]
     - ["⠢⠉⠦⠉⠇⠩", "encerclait"]
     - ["⠏⠕⠎⠎⠮⠙⠑", "possède"]
+  # elision before a symbol or a phrase (rule 33)
+    - ["⠏⠟⠄⠊", "puisqu'il"]
+    - ["⠞⠸⠟⠄⠵", "tandis qu'elle"]
+    - ["⠇⠟⠄⠬", "lorsqu'on"]
+    - ["⠙⠄⠅⠄⠓", "d'aujourd'hui"]
+    - ["⠙⠄⠅⠸⠏", "d'autre part"]
