@@ -487,7 +487,12 @@ midword inkl 35-13-123
 noback midword ien 256
 nofor after conabr midword ien 256
 nofor midword ienn 256-1345
-endword ien 24-26
+# "ien" is always contracted (rule 10). The general rule is forward only:
+# in the other direction a final 256 is most often a full stop, so the words
+# ending in "ien" have to be listed (see below).
+noback endword ien 256
+noback endword iens 256-234
+nofor endword ien 24-26
 
 midendword ieu 6
 
@@ -754,8 +759,37 @@ begword rées 1235-123456-156
 
 prfword tient 2345-256-2345
 prfword vient 1236-256-2345
+# Rule 11: "ient" is 256-2345, except in the verbs in -ier (ils oublient).
+# As a word class can't be detected, the nouns and adjectives are listed.
 endword ient 24-126
+word coefficient 14-135-15-124-124-24-14-256-2345
+word déficient 145-123456-124-24-14-256-2345
+word efficient 15-124-124-24-14-256-2345
+word émollient 123456-134-135-456-256-2345
+word escient 156-14-256-2345
+word expédient 1346-1234-123456-145-256-2345
+word excipient 1346-14-24-1234-256-2345
+word gradient 12456-1-145-256-2345
+word immunodéficient 246-134-136-1345-135-145-123456-124-24-14-256-2345
+word impatient 246-1234-1-2345-256-2345
+word inconvénient 35-25-1236-123456-1345-256-2345
+word inefficient 35-15-124-124-24-14-256-2345
+word ingrédient 35-12456-123456-145-256-2345
+word obédient 135-12-123456-145-256-2345
+word omniscient 2456-1345-24-234-14-256-2345
+word orient 135-1235-256-2345
+word patient 1234-1-2345-256-2345
+word préconscient 235-123456-25-234
+word préconscients 235-123456-25-234-234
+word prescient 235-15-234-14-256-2345
+word quotient 12345-135-2345-256-2345
+word récipient 1235-123456-14-24-1234-256-2345
+word transient 356-2-234-256-2345
+word résilient 1235-123456-234-24-123-256-2345
 word balbutient 12-1-123-12-136-2345-24-126
+word amnistient 1-134-1345-24-234-2345-24-126
+word châtient 12356-16-2345-24-126
+word obvient 135-12-1236-24-126
 word initient 35-24-2345-24-126
 word dévient 145-123456-1236-24-126
 word envient 26-1236-24-126
@@ -1227,8 +1261,12 @@ word conscient		25-234
 word conscients		25-234-234
 word consciente		25-234-15
 word conscientes	25-234-156
+word inconscient 35-25-234
+word inconscients 35-25-234-234
 word inconsciente		35-25-234-15
 word inconscientes	35-25-234-156
+word subconscient 234-136-12-25-234
+word subconscients 234-136-12-25-234-234
 word subconsciente		234-136-12-25-234-15
 word subconscientes	234-136-12-25-234-156
 word conséquemment	14-12345-134
@@ -3539,6 +3577,17 @@ word gê 56-1245-126
 word korê 13-135-1235-126
 
 #mots finissant par "ien"
+word estonien 156-2345-135-1345-256
+word indonésien 35-145-135-1345-123456-234-256
+word lituanien 123-24-2345-136-1-1345-256
+word logisticien 123-135-1245-24-234-2345-24-14-256
+word maintien 134-1-35-2345-256
+word soutien 234-1256-2345-256
+word sébastien 234-123456-12-1-234-2345-256
+word géorgien 1245-123456-56-1245-256
+word ougrien 1256-12456-256
+word statisticien 234-2345-1-2345-24-234-2345-24-14-256
+word éthiopien 123456-2345-125-24-135-1234-256
 word	acadien	1-14-1-145-256
 word	acanthodien	1-14-2-2345-125-135-145-256
 always	acarien	1-14-1-1235-256
@@ -3853,7 +3902,7 @@ word	leptorhinien	123-15-1234-2345-56-125-24-1345-256
 word	lesbien	123-15-234-12-256
 word	levalloisien	123-15-1236-1-456-23456-234-256
 word	lezguien	123-15-1356-1245-136-256
-after space word	lien	123-256
+word lien 123-256
 word	ligurien	123-24-1245-136-1235-256
 word	lilliputien	123-24-456-24-1234-136-2345-256
 word	liquidien	123-24-12345-24-145-256
