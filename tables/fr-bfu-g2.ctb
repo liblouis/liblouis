@@ -34,7 +34,7 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 # liblouis  comes with ABSOLUTELY NO WARRANTY.
 #
-#	Référence :
+#	Reference:
 #		Manuel d'Abrégé Braille Français - Adaptation du CBFU 2008 - Révision 2013
 #		https://www.avh.asso.fr/sites/default/files/medias/file/2024-10/2024/10/manuel_abrege2013_complet_noir_0.pdf
 #		Association Valentin Haüy
@@ -52,20 +52,21 @@ attribute voy aeiouyéàèùâêîôûëïüœAEIOUYÉÀÈÙÂÊÄËÏÜŒ
 attribute bmp bmpBMP
 attribute apost '\x2018\x2019\xfff8
 
-#Pour désabréger, il nous faut une classe contenant les consonnes et les abréviations commençant par une consonne
+# For back-translation: consonants and contractions starting with a consonant
 attribute conabr bcçdfghjklmnpqrstvwxzBCÇDFGHJKLMNPQRSTVWXZ⠘⠆⠷⠩⠒⠹⠶⠻⠸⠫⠖⠴
-#Pour désabréger, extension de la classe bmp aux abréviations commençant par b, m ou p
+# For back-translation: the bmp class plus the contractions starting with b, m or p
 attribute bmpabr bmpBMP⠘⠆⠫⠖
 
-#Pour désabréger, il nous faut une classe contenant les voyelles et les abréviations commençant par une voyelle excepté celles dont la représentation peut être confondue avec un chiffre
+# For back-translation: vowels and contractions starting with a vowel, except
+# those whose dots can be confused with a digit
 attribute bvoy aeiouyéàèùAEIOUYÉÀÈÙœŒ⠈⠅⠜⠢⠦⠐⠨⠵⠠⠾⠺⠬⠸
 
-#Pour désabréger, une classe contenant les abréviations identiques aux chiffres ou à certains opérateurs
+# For back-translation: contractions with the same dots as digits or some operators
 attribute bvoyy ⠼⠡⠣⠩⠹⠱⠫⠻⠳⠪⠲⠌⠂⠔
-#Enfin, une classe regroupant les deux précédentes pour simplifier certaines règles
+# Both previous classes together, to make some rules simpler
 attribute bvoyyy aeiouyéàèùAEIOUYÉÀÈÙœŒ⠈⠅⠜⠢⠦⠐⠨⠵⠠⠾⠺⠬⠰⠸⠼⠡⠣⠩⠹⠱⠫⠻⠳⠪⠲⠌⠂⠔
 
-#En désabrègement, cette classe permet de savoir si nous sommes dans une opération mathématique ou non
+# For back-translation: used to know whether we are in a mathematical expression
 attribute frmath ⠬⠼⠡⠣⠩⠹⠱⠫⠻⠳⠪⠂⠆⠒⠲⠖⠶⠦⠔⠴⠤⠄⠐⠠⠌⠘⠷⠾⠜⠃⠨⠈
 attribute puncEnd ⠂,;:.?!")]}
 attribute urlPuncs :./
@@ -127,18 +128,18 @@ comp6 Ë 46-1246
 comp6 Ï 46-12456
 comp6 Ü 46-1256
 
-#Caractères de substitution pour certains traitements en forward
+# Substitution characters for some forward processing
 noback punctuation \xfff8 3	apostrophe between an elided capital and a capitalized word
 noback punctuation \xfff9 256a
-nofor space \xfffa 6a	pour repérer lettre suivie d'un chiffre en backward
-sign \xfffb 256b	point dans un sigle
-noback letter \xfffc 12345678a	Tiret en fin de mot
-noback math \xfffd 12356	crochet droit mathématique
-noback math \xfffe 23456	crochet gauche matnématique
+nofor space \xfffa 6a	letter followed by a digit, in back-translation
+sign \xfffb 256b	full stop inside an acronym
+noback letter \xfffc 12345678a	hyphen at the end of a word
+noback math \xfffd 12356	mathematical opening bracket
+noback math \xfffe 23456	mathematical closing bracket
 
 ###
-### 1. Assemblages de lettres représentés par un seul symbole,
-###    et finales représentées par deux ou trois symboles;
+### 1. Groups of letters represented by a single sign,
+###    and endings represented by two or three signs
 endword able 45
 endword ables 45-234
 endword ablement 45-134
@@ -830,7 +831,7 @@ word trin 2345-1235-35
 word (la 236-123-1
 
 ###
-### 2. Mots représentés par un seul symbole
+### 2. Words represented by a single sign
 ###
 
 noback word a 1
@@ -944,7 +945,7 @@ before apost sufword S 234
 before apost sufword T 2345
 
 ###
-### 3. Mots représentés par deux ou plusieurs symboles
+### 3. Words represented by two or more signs
 ###
 
 noback always -t- 36-2345-36 -
@@ -2924,7 +2925,7 @@ word regarde 1235-1245-15
 word regardes 1235-1245-156
 
 ###
-### 4. Locutions
+### 4. Phrases
 ###
 
 word à\scause 12356-456-14
@@ -2979,7 +2980,7 @@ before apost sufword presqu 235-12345
 before apost sufword puisqu 1234-12345
 before apost sufword tandis\squ 2345-456-12345
 
-#Lettres isolées
+# Single letters
 contraction b
 contraction c
 contraction d
@@ -3037,7 +3038,7 @@ contraction td
 contraction obs
 
 
-#Mots contenant un "æ" mal interprétés par les règles précédentes
+# Words with "æ" that the previous rules get wrong
 word althæa 1-123-2345-125-345-1
 nofor word æolidia 345-135-123-24-145-24-1
 nofor word æolis 345-135-123-24-234
@@ -3054,7 +3055,7 @@ word lonchæa 123-346-12356-345-1
 word penæus 1234-15-1345-345-136-234
 word tæniasis 2345-345-1345-24-1-234-24-234
 
-#Mots contenant un "ï" mal interprétés par les règles précédentes
+# Words with "ï" that the previous rules get wrong
 word anchoïade 2-12356-135-12456-1-145-15
 begword baïan 12-1-12456-1-1345
 word baïonnette 12-1-12456-346-1345-15-2456-15
@@ -3121,7 +3122,7 @@ sufword thaï 3245-125-1-12456
 word tupaïa 2345-136-1234-1-12456-1
 word zaouïa 1356-1-1256-12456-1
 
-#Mots contenant un "ü" mal interprétés par les règles précédentes
+# Words with "ü" that the previous rules get wrong
 word alaüs 1-123-1-1256-234
 noback begword argü 4-1245-1256
 prfword thioüracile 2345-125-24-135-1256-1235-1-14-24-123-15
@@ -3144,7 +3145,7 @@ word Kümmel 13-1256-134-134-15-123
 word türbe 2345-1256-1235-12-15
 begword würm 2456-1256-1235-134
 
-#mots finissant par "ek"
+# Words ending in "ek"
 word chebek 12356-15-12-15-13
 endword eek 15-15-13
 endword eeks 15-15-13-234
@@ -3162,7 +3163,7 @@ word uzbeks 136-1356-12-15-13-234
 word zek 1356-15-13
 word zondek 1356-346-145-15-13
 
-#Mots comprenant un "W" entre deux voyelles
+# Words with a "w" between two vowels
 always	arawak	1-1235-1-2456-1-13
 word	Tawara	2345-1-2456-1-1235-1
 word	awacs	1-2456-1-14-234
@@ -3236,7 +3237,7 @@ endword wyg 2456-13456-1245
 word	zawiya	1356-1-2456-24-13456-1
 word	zelkowa	1356-15-123-13-135-2456-1
 
-#Mots finissant par "z"
+# Words ending in "z"
 word barometz 56-12-1-1235-135-134-15-2345-1356
 word benz 12-26-1356
 word berlioz 12-236-123-24-135-1356
@@ -3297,7 +3298,7 @@ begword taiw 2345-34-2456
 word trez 356-1356
 prfword witz 2456-24-2345-1356
 
-#Mots finissant par "en"
+# Words ending in "en"
 nofor prfword	abdomen	1-12-145-135-134-26
 nofor word	achéen	1-12356-123456-26
 nofor word	acheuléen	1-12356-5-123-123456-26
@@ -3505,7 +3506,7 @@ word	zen	1356-15-1345
 nofor word	zéen	1356-123456-26
 nofor word	zimbabwéen	1356-24-134-12-1-12-2456-123456-26
 
-#Différencier au mieux "k" et "au" en désabréviation
+# Tell "k" from "au" as well as possible in back-translation
 word (au) 236-1-136-356
 word (k) 56-236-13-356
 nofor partword bok 12-135-13
@@ -3673,14 +3674,14 @@ nofor word diktats 145-24-13-2345-1-2345-234
 nofor partword uiker 23-13-236
 nofor begword ekta 15-13-2345-1
 
-#mots finissant par "ê"
+# Words ending in "ê"
 word boulê 56-12-135-136-123-126
 word épistémê 123456-1234-24-234-2345-123456-134-126
 word épochê 123456-1234-135-12356-126
 word gê 56-1245-126
 word korê 13-135-1235-126
 
-#mots finissant par "ien"
+# Words ending in "ien"
 nofor word estonien 156-2345-135-1345-256
 nofor word indonésien 35-145-135-1345-123456-234-256
 nofor word lituanien 123-24-2345-136-1-1345-256
@@ -4304,7 +4305,7 @@ nofor word	zéphyrien	1356-123456-1234-125-13456-1235-256
 nofor word	zoroastrien	1356-135-1235-135-1-234-356-256
 nofor word	zwinglien	1356-2456-35-345-256
 
-#Mots comportant un "q" non suivi de "u"
+# Words with a "q" not followed by "u"
 nofor midword qch 12345-12356
 word	bicocq	56-12-24-14-135-14-12345
 word	bicoq	56-12-24-14-135-12345
@@ -4354,7 +4355,7 @@ word	videcoqs	56-1236-24-145-15-14-135-12345-234
 word weiqi 2456-15-24-12345-24
 
 
-#Quelques mots ou suites de caractères difficiles à intégrer dans les règles ci-dessus"
+# Some words or strings that are hard to cover with the rules above
 word allô 56-1-123-123-1456
 word auer 1-136-15-1235
 word à-peu-près 12356-36-1234-5-36-235-234
@@ -4427,7 +4428,7 @@ nofor after apost always été? 2356-26
 nofor after apost always été! 2356-235
 nofor after apost always été) 2356-356
 
-#Ponctuations suivies d'un signe
+# Punctuation marks followed by a sign
 nofor postpunc ." 256-2356
 nofor postpunc .) 256-356
 nofor postpunc .] 256-356-12
@@ -4449,7 +4450,7 @@ nofor postpunc !) 235-356
 nofor postpunc !] 235-356-12
 nofor postpunc !} 235-356-3-3
 
-#Signes suivis d'une ponctuation
+# Signs followed by a punctuation mark
 nofor postpunc ), 356-2
 nofor postpunc ); 356-23
 nofor postpunc ): 356-25
@@ -4479,7 +4480,7 @@ word ( 56-236
 word ) 56-356
 
 
-#Quelques corrections après traitement
+# Some corrections after processing
 nofor pass3 [@36-134-356] @14-135-134-134-15-2345-2345-1235-15
 nofor correct "q"["u"]"."$l ?
 nofor correct "Q"["u"]"."$l ?
@@ -4498,21 +4499,21 @@ noback correct $l["\x2019"]$d "'"
 noback correct $l["\x2019"]"\x00ab" "'"
 noback correct $l["\x2019"]"\x201c" "'"
 noback correct $l["\x2019"]"(" "'"
-#gestion du tiret en début de mot
+# Hyphen at the beginning of a word
 noback correct `"-"$l "`"*
 noback correct $s["-"]$l "`-"
 
-#Parenthèse dans un mot
+# Parenthesis inside a word
 noback correct $l["("] "\x201E("
 nofor correct $l["„"]"(" ?
 
-#Minuscule suivie d'une majuscule
+# Lowercase letter followed by an uppercase one
 noback correct $l$u[]$U$l "\xfffb"
 noback pass2 @256b ?
 
-#opérations mathématiques
+# Mathematical expressions
 
-#éliminer les chaînes n'étant pas des expressions mathématiques
+# Rule out the strings that are not mathematical expressions
 nofor pass4 @6-36%frmath.$s @12345678*
 nofor pass4 @6-36%frmath.~ @12345678*
 
@@ -4521,14 +4522,14 @@ nofor pass3 $s[@6-36]!$s @13678
 nofor pass3 $l[@6-36]$d @36-6
 nofor pass3 @12345678 ?
 
-#Traitement des accolades"
+# Curly brackets
 nofor pass4 @6-6-236[]%frmath.$s @6
 nofor pass4 @6-6-236%frmath.~ #4=1*
 nofor pass4 #4=0@6-6-236[] @0-8-0
 nofor pass4 !@0[]@356-3-3 @0-8-0
 
-#Une expression commençant par un point 6 est maintenant forcément une expression mathématique
-#Elle se termine par un espace, un letsign ou une fin de chaîne.
+# From here on, what starts with dot 6 has to be a mathematical expression.
+# It ends with a space, a letsign or the end of the string.
 nofor pass2 `@6 #1=1*
 nofor pass2 $s@6 #1=1*
 nofor pass2 `!@6 #1=0*
@@ -4536,36 +4537,36 @@ nofor pass2 $s!@6 #1=0*
 nofor pass2 @56 #1=0*
 nofor pass2 $s@6-6-236!%frmath #1=0*
 
-#Cas particulier des mots finissant par "lieues"
+# Special case of the words ending in "lieues"
 nofor pass3 @123-6-156~ #1=0*
 nofor pass3 @123-6-156$s #1=0*
 nofor pass3 @123-6-156!$l #1=0*
 
-#Traitement des opérateurs
+# Operators
 nofor pass2 #1=1[@235] @2358	plus
-nofor pass2 #1=1[@36] @368	moins
-nofor pass2 #1=1[@35] @358	multiplié
-nofor pass2 #1=1[@34] @348	divisé
-nofor pass2 #1=1[@4] @47	puissance
+nofor pass2 #1=1[@36] @368	minus
+nofor pass2 #1=1[@35] @358	times
+nofor pass2 #1=1[@34] @348	divided by
+nofor pass2 #1=1[@4] @47	power
 
-nofor pass2 #1=1[@2356] @23568	égal
-nofor pass2 #1=1[@5-126] @238	inférieur à
-nofor pass2 #1=1[@5-345] @756	supérieur à
+nofor pass2 #1=1[@2356] @23568	equal
+nofor pass2 #1=1[@5-126] @238	less than
+nofor pass2 #1=1[@5-345] @756	greater than
 
-nofor pass2 #1=1[@236] @2368	parenthèse gauche
+nofor pass2 #1=1[@236] @2368	opening parenthesis
 
-nofor pass2 #1=1[@45-236] @12356a	crochet gauche
-nofor pass2 #1=1[@12356] @12356a	crochet gauche
-nofor pass2 #1=1[@356-12] @23456a	crochet droit
-nofor pass2 #1=1[@23456] @23456a	crochet droit
+nofor pass2 #1=1[@45-236] @12356a	opening bracket
+nofor pass2 #1=1[@12356] @12356a	opening bracket
+nofor pass2 #1=1[@356-12] @23456a	closing bracket
+nofor pass2 #1=1[@23456] @23456a	closing bracket
 
-nofor pass2 #1=1[@6-6-236] @2378	accolade gauche
-nofor pass2 #1=1[@356-3-3] @3568	accolade droite
+nofor pass2 #1=1[@6-6-236] @2378	opening curly bracket
+nofor pass2 #1=1[@356-3-3] @3568	closing curly bracket
 
-nofor pass2 #1=0[@356-12]$sp @234568	crochet droit littéraire
+nofor pass2 #1=0[@356-12]$sp @234568	closing bracket in a text
 nofor pass2 #1=0[@356-12]~ @234568
 
-#Les chiffres
+# Digits
 nofor pass2 #1=1[@16] @168
 nofor pass2 #1=1[@126] @1268
 nofor pass2 #1=1[@146] @1468
@@ -4607,7 +4608,7 @@ nofor context @3568 "}"
 nofor context @6-2368-6-6-2368 "({"
 nofor context @6-6-2368-6-2368 "{("
 
-#Crochets mathématiques en forward
+# Mathematical brackets, forward
 noback correct `["["]$dmp "`\xfffd"
 noback correct $s["["]$dmp "`\xfffd"
 noback correct ["["]$dmp "\xfffd"
@@ -4616,9 +4617,9 @@ noback correct $dm2["]"] "\xfffe"
 noback pass2 @12356[@6]$dm ?
 noback pass2 @23456[@6]$dm ?
 noback pass2 $d[@6]$d ?
-#Fin opérations mathématiques
+# End of mathematical expressions
 
-#Sigles contenants des points ou des tirets
+# Acronyms with full stops or hyphens
 noback compbrl \xfff9
 noback correct $l.["."]$l "\xfff9"#2=1
 noback correct #2=1$pl[]$d "`"
@@ -4661,7 +4662,7 @@ nofor context @25a-34a-34a "://"
 nofor context @36a-36a "-"
 nofor context @3458 "@"
 nofor correct "\s\xfffb\xfffb\s" ?
-#Fin sigles
+# End of acronyms
 
 nofor pass2 $a[@36-3-36]$a @36-123-1-36
 nofor correct "grèo" "ïsso"
@@ -4671,18 +4672,18 @@ nofor correct $l["-te-"]"en" "-t-"
 nofor correct $l["-te-"]"on" "-t-"
 nofor correct $l["-te-"]"y" "-t-"
 
-# lettres suivi nombre
+# Letters followed by a number
 nofor pass3 $l[]@6$d @6a
 nofor pass3 $d[]@56-46$l @6a
 nofor correct "\xfffa" ?
 nofor correct "\s\\8/\s" ?
 
-# nombre suivi lettres sans pts 56
+# Number followed by letters without dots 56
 nofor pass3 @6$d[]@1 @56
 nofor pass3 @6$d[]@15 @56
 nofor pass3 $d@0[]$d @0-8-0
 
-# quelques suppressions de pts 56 ou 6 en forward
+# Remove some dots 56 or 6, forward
 noback pass2 @6$d[@56]$l ?
 noback pass2 [@56]@1$s ?
 noback pass2 [@56]@15$s ?
@@ -4814,7 +4815,7 @@ word te. 2345-15-256
 
 word cor) 14-135-1235-356
 
-# Séquences de caractères particulières
+# Special character sequences
 compbrl :// URLs
 compbrl ()
 compbrl mailto:
