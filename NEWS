@@ -9,6 +9,15 @@ issues]].
 ** New features
 ** Bug fixes
 ** Braille table improvements
+- Bring the French contracted table closer to the reference manual
+  (AVH, 2013): contract final "ien" and "ient", follow the rules on
+  lower signs next to punctuation, don't contract proper nouns, treat
+  ’ as an apostrophe (#930), don't use the contraction of a word in
+  unrelated words, and fix many typos in dot patterns. Many words are
+  also back-translated better, including the ones spelled out after the
+  base value indicator. A few words deviate from the manual on purpose,
+  as they could not be read back (parisien, italien/italien). Thanks to
+  André-Abush Clause, assisted by AI (Claude).
 ** Other changes
 ** Deprecation notice
 - None
