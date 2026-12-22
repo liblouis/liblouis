@@ -50,6 +50,12 @@ noback math \x00D7 6-35	multiplication sign
 noback sign ¼ 6-16-34-1456
 noback sign ½ 6-16-34-126
 noback sign ¾ 6-146-34-1456
+noback word \x2014 36-36	em dash
+noback sign \x2013 36-36	en dash
+noback sign \x2014 36-36
+noback midnum \x2013 36
+nofor always \x2013 36-36
+nofor always «\x2013 2356-36-36
 
 include fr-bfu-comp6.utb
 
@@ -282,6 +288,8 @@ nofor endword clablement 146-45-134
 nofor before con begword cock 14-135-14-13
 nofor word cocautions 14-135-14-13-2345-3456-234
 nofor word cocaution 14-135-14-13-2345-3456
+attribute dash -
+noback after dash before bmp begword com 14-2456
 noback before bmp begword com 36
 noback before bmp always -com 36-14-2456
 nofor before bmpabr begword com 36
