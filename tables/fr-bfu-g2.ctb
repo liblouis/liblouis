@@ -73,6 +73,11 @@ attribute urlPuncs :./
 letsign 56
 #multind 56-46 letsign begcaps
 noletsignafter '\x2018\x2019
+
+# Characters that join a word to another one
+attribute lowEnd ⠂⠆⠒⠲⠖⠴
+attribute lowStart ⠦⠶
+attribute joiner '\x2018\x2019-
 hyphen - 36
 space _ 5-36
 noback begcomp 56
@@ -492,7 +497,15 @@ nofor midword ienn 256-1345
 # ending in "ien" have to be listed (see below).
 noback endword ien 256
 noback endword iens 256-234
-nofor endword ien 24-26
+# "i" + 26 is "ien" before a full stop (musicien.), otherwise "i?"
+attribute fullStop ⠲
+nofor before fullStop endword ien 24-26
+nofor endword i? 24-26
+nofor word été? 123456-2345-123456-26
+# Rule 15: when a sign would be followed by the same one, only the second is used
+noback endword ien. 24-26-256
+noback endword en? 15-1345-26
+noback word en? 15-1345-26
 
 midendword ieu 6
 
@@ -807,6 +820,12 @@ before con begword ren 1235-26
 always ssè 234-234-2346
 word (en 236-15-1345
 word entrer 15-1345-356-236
+word contrer 14-346-356-236
+word ancrer 1-1345-25-236
+word encrer 15-1345-25-236
+word brin 12-1235-35
+word crin 14-1235-35
+word trin 2345-1235-35
 word (la 236-123-1
 
 ###
@@ -839,11 +858,23 @@ lowword du 236
 nofor word dû 145-156
 word elle 1356
 word elles 1356-234
-word en 26
-word en? 15-1345-26
 word est 156
 word et 23456
-word été 2356
+# Rule 14: a sequence of lower signs and punctuation needs at least one upper
+# sign, so these words are not contracted next to a punctuation mark, unless
+# they are joined to another word (s'en, l'été, en-tête).
+nofor word en 26
+noback lowword en 26
+noback after joiner word en 26
+noback before joiner word en 26
+nofor word si 35
+noback lowword si 35
+noback after joiner word si 35
+noback before joiner word si 35
+nofor word été 2356
+noback lowword été 2356
+noback after joiner word été 2356
+noback before joiner word été 2356
 word étés 2356-234
 word faire 124
 word festoù 56-124-15-234-2345-135-23456
@@ -879,7 +910,6 @@ word rien 1235
 word riens 1235-234
 word sans 2346
 word se 234
-word si 35
 word son 246
 word sons 246-234
 lowword sous 356
@@ -3036,7 +3066,7 @@ word hübnérite 125-1256-12-1345-123456-1235-24-2345-15
 word krümper 13-1235-1256-134-1234-236
 word külliye 13-1256-456-24-13456-15
 word schüller 234-12356-1256-456-236
-word dülmen 145-1256-123-134-26
+nofor word dülmen 145-1256-123-134-26
 word Kümmel 13-1256-134-134-15-123
 word türbe 2345-1256-1235-12-15
 begword würm 2456-1256-1235-134
@@ -3081,11 +3111,11 @@ prfword	walls	2456-1-123-123-234
 begword	gewurz	1245-15-2456-136-1235-1356
 word	grauwacke	12456-13-2456-1-14-13-15
 word	grewia	12456-15-2456-24-1
-word	halloween	125-1-456-135-2456-15-26
+nofor word	halloween	125-1-456-135-2456-15-26
 word	haniwa	125-1-1345-24-2456-1
 partword	hawai	125-1-2456-1-24
 partword	hawaï	125-1-2456-1-12456
-word	hawaïen	125-1-2456-1-12456-26
+nofor word	hawaïen	125-1-2456-1-12456-26
 word	hawaïens	125-1-2456-1-12456-26-234
 always	wood	2456-135-135-145
 word	power	1234-135-2456-236
@@ -3195,212 +3225,212 @@ word trez 356-1356
 prfword witz 2456-24-2345-1356
 
 #Mots finissant par "en"
-prfword	abdomen	1-12-145-135-134-26
-word	achéen	1-12356-123456-26
-word	acheuléen	1-12356-5-123-123456-26
-word	achilléen	1-12356-24-456-123456-26
-word agen 1-1245-26
-word	albumen	1-123-12-136-134-26
-word	alizéen	1-123-24-1356-123456-26
-word allen 1-456-26
-endword ansen 2-234-26
-word	appaméen	1-1234-1234-1-134-123456-26
-word	arachnéen	1-1235-1-12356-1345-123456-26
-word	araméen	1-1235-1-134-123456-26
-word	archéen	4-12356-123456-26
-word	aryen	1-1235-13456-26
-word	ascolichen	1-234-14-135-123-24-12356-26
-word assen 1-2346-26
-word	assidéen	1-2346-24-145-123456-26
+nofor prfword	abdomen	1-12-145-135-134-26
+nofor word	achéen	1-12356-123456-26
+nofor word	acheuléen	1-12356-5-123-123456-26
+nofor word	achilléen	1-12356-24-456-123456-26
+nofor word agen 1-1245-26
+nofor word	albumen	1-123-12-136-134-26
+nofor word	alizéen	1-123-24-1356-123456-26
+nofor word allen 1-456-26
+nofor endword ansen 2-234-26
+nofor word	appaméen	1-1234-1234-1-134-123456-26
+nofor word	arachnéen	1-1235-1-12356-1345-123456-26
+nofor word	araméen	1-1235-1-134-123456-26
+nofor word	archéen	4-12356-123456-26
+nofor word	aryen	1-1235-13456-26
+nofor word	ascolichen	1-234-14-135-123-24-12356-26
+nofor word assen 1-2346-26
+nofor word	assidéen	1-2346-24-145-123456-26
 word	aven	1-1236-15-1345
-word	azuréen	1-1356-136-1235-123456-26
-word	baboen	12-1-12-135-26
-word baden 12-1-145-26
-word	Hagen	125-1-1245-26
+nofor word	azuréen	1-1356-136-1235-123456-26
+nofor word	baboen	12-1-12-135-26
+nofor word baden 12-1-145-26
+nofor word	Hagen	125-1-1245-26
 nofor word been 12-15-26
-word	bigouden	12-24-1245-1256-145-26
-word	biscaïen	12-24-234-14-1-12456-26
-word	biscayen	12-24-234-14-1-13456-26
-word	booléen	12-135-135-123-123456-26
-word	Boyden	12-135-13456-145-26
+nofor word	bigouden	12-24-1245-1256-145-26
+nofor word	biscaïen	12-24-234-14-1-12456-26
+nofor word	biscayen	12-24-234-14-1-13456-26
+nofor word	booléen	12-135-135-123-123456-26
+nofor word	Boyden	12-135-13456-145-26
 word	bren	12-1235-26
-word	bunsen	12-136-1345-234-26
+nofor word	bunsen	12-136-1345-234-26
 word	businessmen	12-136-234-24-1345-15-2346-134-26
-word	cadméen	14-1-145-134-123456-26
+nofor word	cadméen	14-1-145-134-123456-26
 word caen 14-1-15-1345
-word	calcanéen	14-1-123-14-1-1345-123456-26
-word	cananéen	14-1-1345-1-1345-123456-26
-word	caribéen	14-1-1235-24-12-123456-26
-word	carragheen	14-4-1235-1-1245-125-15-26
-word	céruléen	14-123456-1235-136-123-123456-26
-word	cérumen	14-123456-1235-136-134-26
-word	chaldéen	12356-1-123-145-123456-26
-word	chasséen	12356-1-2346-123456-26
-prfword	chelléen	12356-15-456-123456-26
-word chen 12356-26
-word	chondrichtyen	12356-346-1456-24-12356-2345-13456-26
-word	chondrostéen	12356-346-1456-135-234-2345-123456-26
-word	chörten	12356-246-1235-2345-26
-word	chouchen	12356-1256-12356-26
-word	citizen	14-24-2345-24-1356-26
-word	citoyen	14-24-2345-135-13456-26
-word	clinamen	146-24-1345-1-134-26
-word	cognomen	14-135-2356-135-134-26
-word cohen 14-135-125-26
-word	collinéen	14-135-456-24-1345-123456-26
-word	concitoyen	25-14-24-2345-135-13456-26
-word	confucéen	25-124-136-14-123456-26
-word	coréen	14-135-1235-123456-26
-word	cornéen	14-56-1345-123456-26
-word	crossmen	25-135-234-234-134-26
-word	crosswomen	25-135-234-234-2456-135-134-26
-word	doyen	145-135-13456-26
-word	cyclamen	14-13456-146-1-134-26
-word	cyclopéen	14-13456-146-135-1234-123456-26
-word	cyrénéen	14-13456-1235-123456-1345-123456-26
-word	dahoméen	145-1-125-135-134-123456-26
-word	deben	145-15-12-26
-word	dédaléen	145-123456-145-1-123-123456-26
-word	dolmen	145-135-123-134-26
-word	drachen	1456-1-12356-26
-word dupuytren 145-136-1234-136-13456-356-26
-word	duramen	145-136-1235-1-134-26
-word	éburnéen	123456-12-136-1235-1345-123456-26
-word	échiquéen	123456-12356-24-12345-123456-26
-word	écocitoyen	123456-14-135-14-24-2345-135-13456-26
-word	éden	123456-145-26
-word	égéen	123456-1245-123456-26
-word	éléen	123456-123-123456-26
-word	élyséen	123456-123-13456-234-123456-26
-word	épitrochléen	123456-1234-24-356-135-12356-123-123456-26
-word	érythréen	123456-1235-13456-2345-125-1235-123456-26
-word	européen	5-1235-135-1234-123456-26
-word	examen	15-1346-1-134-26
-word	félibréen	124-123456-123-24-23-123456-26
-word	féroïen	124-123456-1235-135-12456-26
-word	foramen	124-135-1235-1-134-26
-word	galiléen	1245-1-123-24-123-123456-26
-word	garden	1245-4-145-26
-word	germen	1245-236-134-26
-word	gerzéen	1245-236-1356-123456-26
-word	ghanéen	1245-125-1-1345-123456-26
-word	gluten	345-136-2345-26
-word	golden	1245-135-123-145-26
-word	gomorrhéen	1245-135-134-56-1235-125-123456-26
-word	gouren	1245-1256-1235-26
-word	graben	12456-1-12-26
-word	green	12456-15-26
-word	greisen	12456-15-24-234-26
-word	gretchen	12456-15-2345-12356-26
-word	groschen	12456-135-234-12356-26
-word	guadeloupéen	1245-136-1-145-15-123-1256-1234-123456-26
-word	guinéen	1245-23-1345-123456-26
-word	gulden	1245-136-123-145-26
-word	harappéen	125-1-1235-1-1234-1234-123456-26
-word	henequen	125-15-1345-15-12345-26
-word	herculéen	125-236-14-136-123-123456-26
-word	himalayen	125-24-134-1-123-1-13456-26
-word	holostéen	125-135-123-135-234-2345-123456-26
-word	hymen	125-13456-134-26
-word	hyperboréen	125-13456-1234-236-12-135-1235-123456-26
-word	judéen	245-136-145-123456-26
-word	kafkaïen	13-1-124-13-1-12456-26
-word	kyogen	13-13456-135-1245-26
-word	larsen	123-4-234-26
-word	leben	123-15-12-26
-word	libyen	123-24-12-13456-26
-word	lichen	123-24-12356-26
-word	linnéen	123-35-1345-123456-26
-word	loden	123-135-145-26
-word	lumen	123-136-134-26
-word	lumpen	123-136-134-1234-26
-word	lycéen	123-13456-14-123456-26
-word	macanéen	134-1-14-1-1345-123456-26
-word	maghzen	134-1-1245-125-1356-26
-word	makhzen	134-1-13-125-1356-26
-word	mandéen	134-2-145-123456-26
-word	manichéen	134-1-1345-24-12356-123456-26
-word	marmoréen	134-4-134-135-1235-123456-26
-word	mayen	134-1-13456-26
-word	mazdéen	134-1-1356-145-123456-26
-word	méditerranéen	134-123456-145-24-2345-236-1235-1-1345-123456-26
+nofor word	calcanéen	14-1-123-14-1-1345-123456-26
+nofor word	cananéen	14-1-1345-1-1345-123456-26
+nofor word	caribéen	14-1-1235-24-12-123456-26
+nofor word	carragheen	14-4-1235-1-1245-125-15-26
+nofor word	céruléen	14-123456-1235-136-123-123456-26
+nofor word	cérumen	14-123456-1235-136-134-26
+nofor word	chaldéen	12356-1-123-145-123456-26
+nofor word	chasséen	12356-1-2346-123456-26
+nofor prfword	chelléen	12356-15-456-123456-26
+nofor word chen 12356-26
+nofor word	chondrichtyen	12356-346-1456-24-12356-2345-13456-26
+nofor word	chondrostéen	12356-346-1456-135-234-2345-123456-26
+nofor word	chörten	12356-246-1235-2345-26
+nofor word	chouchen	12356-1256-12356-26
+nofor word	citizen	14-24-2345-24-1356-26
+nofor word	citoyen	14-24-2345-135-13456-26
+nofor word	clinamen	146-24-1345-1-134-26
+nofor word	cognomen	14-135-2356-135-134-26
+nofor word cohen 14-135-125-26
+nofor word	collinéen	14-135-456-24-1345-123456-26
+nofor word	concitoyen	25-14-24-2345-135-13456-26
+nofor word	confucéen	25-124-136-14-123456-26
+nofor word	coréen	14-135-1235-123456-26
+nofor word	cornéen	14-56-1345-123456-26
+nofor word	crossmen	25-135-234-234-134-26
+nofor word	crosswomen	25-135-234-234-2456-135-134-26
+nofor word	doyen	145-135-13456-26
+nofor word	cyclamen	14-13456-146-1-134-26
+nofor word	cyclopéen	14-13456-146-135-1234-123456-26
+nofor word	cyrénéen	14-13456-1235-123456-1345-123456-26
+nofor word	dahoméen	145-1-125-135-134-123456-26
+nofor word	deben	145-15-12-26
+nofor word	dédaléen	145-123456-145-1-123-123456-26
+nofor word	dolmen	145-135-123-134-26
+nofor word	drachen	1456-1-12356-26
+nofor word dupuytren 145-136-1234-136-13456-356-26
+nofor word	duramen	145-136-1235-1-134-26
+nofor word	éburnéen	123456-12-136-1235-1345-123456-26
+nofor word	échiquéen	123456-12356-24-12345-123456-26
+nofor word	écocitoyen	123456-14-135-14-24-2345-135-13456-26
+nofor word	éden	123456-145-26
+nofor word	égéen	123456-1245-123456-26
+nofor word	éléen	123456-123-123456-26
+nofor word	élyséen	123456-123-13456-234-123456-26
+nofor word	épitrochléen	123456-1234-24-356-135-12356-123-123456-26
+nofor word	érythréen	123456-1235-13456-2345-125-1235-123456-26
+nofor word	européen	5-1235-135-1234-123456-26
+nofor word	examen	15-1346-1-134-26
+nofor word	félibréen	124-123456-123-24-23-123456-26
+nofor word	féroïen	124-123456-1235-135-12456-26
+nofor word	foramen	124-135-1235-1-134-26
+nofor word	galiléen	1245-1-123-24-123-123456-26
+nofor word	garden	1245-4-145-26
+nofor word	germen	1245-236-134-26
+nofor word	gerzéen	1245-236-1356-123456-26
+nofor word	ghanéen	1245-125-1-1345-123456-26
+nofor word	gluten	345-136-2345-26
+nofor word	golden	1245-135-123-145-26
+nofor word	gomorrhéen	1245-135-134-56-1235-125-123456-26
+nofor word	gouren	1245-1256-1235-26
+nofor word	graben	12456-1-12-26
+nofor word	green	12456-15-26
+nofor word	greisen	12456-15-24-234-26
+nofor word	gretchen	12456-15-2345-12356-26
+nofor word	groschen	12456-135-234-12356-26
+nofor word	guadeloupéen	1245-136-1-145-15-123-1256-1234-123456-26
+nofor word	guinéen	1245-23-1345-123456-26
+nofor word	gulden	1245-136-123-145-26
+nofor word	harappéen	125-1-1235-1-1234-1234-123456-26
+nofor word	henequen	125-15-1345-15-12345-26
+nofor word	herculéen	125-236-14-136-123-123456-26
+nofor word	himalayen	125-24-134-1-123-1-13456-26
+nofor word	holostéen	125-135-123-135-234-2345-123456-26
+nofor word	hymen	125-13456-134-26
+nofor word	hyperboréen	125-13456-1234-236-12-135-1235-123456-26
+nofor word	judéen	245-136-145-123456-26
+nofor word	kafkaïen	13-1-124-13-1-12456-26
+nofor word	kyogen	13-13456-135-1245-26
+nofor word	larsen	123-4-234-26
+nofor word	leben	123-15-12-26
+nofor word	libyen	123-24-12-13456-26
+nofor word	lichen	123-24-12356-26
+nofor word	linnéen	123-35-1345-123456-26
+nofor word	loden	123-135-145-26
+nofor word	lumen	123-136-134-26
+nofor word	lumpen	123-136-134-1234-26
+nofor word	lycéen	123-13456-14-123456-26
+nofor word	macanéen	134-1-14-1-1345-123456-26
+nofor word	maghzen	134-1-1245-125-1356-26
+nofor word	makhzen	134-1-13-125-1356-26
+nofor word	mandéen	134-2-145-123456-26
+nofor word	manichéen	134-1-1345-24-12356-123456-26
+nofor word	marmoréen	134-4-134-135-1235-123456-26
+nofor word	mayen	134-1-13456-26
+nofor word	mazdéen	134-1-1356-145-123456-26
+nofor word	méditerranéen	134-123456-145-24-2345-236-1235-1-1345-123456-26
 word men 134-15-1345
-word	menhaden	134-26-125-1-145-26
+nofor word	menhaden	134-26-125-1-145-26
 word mens 134-15-1345-234
-word	mésogéen	134-123456-234-135-1245-123456-26
-word	minoen	134-24-1345-135-26
-word	mitoyen	134-24-2345-135-13456-26
-word	moyen	134-135-13456-26
-word	Münchhausen	134-1256-1345-12356-125-13-324-26
-word	nabatéen	1345-1-12-1-2345-123456-26
-word	nazaréen	1345-1-1356-1-1235-123456-26
-word	naziréen	1345-1-1356-24-1235-123456-26
-word	nicaraguayen	1345-24-14-1-1235-1-1245-136-1-13456-26
-word	nietzschéen	1345-24-15-2345-1356-234-12356-123456-26
-word	numen	1345-136-134-26
+nofor word	mésogéen	134-123456-234-135-1245-123456-26
+nofor word	minoen	134-24-1345-135-26
+nofor word	mitoyen	134-24-2345-135-13456-26
+nofor word	moyen	134-135-13456-26
+nofor word	Münchhausen	134-1256-1345-12356-125-13-324-26
+nofor word	nabatéen	1345-1-12-1-2345-123456-26
+nofor word	nazaréen	1345-1-1356-1-1235-123456-26
+nofor word	naziréen	1345-1-1356-24-1235-123456-26
+nofor word	nicaraguayen	1345-24-14-1-1235-1-1245-136-1-13456-26
+nofor word	nietzschéen	1345-24-15-2345-1356-234-12356-123456-26
+nofor word	numen	1345-136-134-26
 word	open	135-1234-15-1345
-word	ostéichtyen	135-234-2345-123456-24-12356-2345-13456-26
-word	ourartéen	1256-1235-4-2345-123456-26
-word	païen	1234-1-12456-26
-prfword	paludéen	1234-1-123-136-145-123456-26
-word	panaméen	1234-1-1345-1-134-123456-26
-word	paraguayen	1234-1-1235-1-1245-136-1-13456-26
-word	pecten	1234-15-14-2345-26
-word	peléen	1234-15-123-123456-26
-word	péléen	1234-123456-123-123456-26
-word peulven 1234-5-123-1236-26
-word	phocéen	1234-125-135-14-123456-26
-word	pollen	1234-135-456-26
-word	prométhéen	325-134-123456-2345-125-123456-26
-word	putamen	1234-136-2345-1-134-26
-word	pyrénéen	1234-13456-1235-123456-1345-123456-26
-word	Recklinghausen	3-14-13-123-35-1245-125-13-234-26
-word	redhaven	3-145-125-1-1236-26
-word	réexamen	1235-123456-15-1346-1-134-26
-word	cameramen	14-1-134-15-1235-1-134-26
+nofor word	ostéichtyen	135-234-2345-123456-24-12356-2345-13456-26
+nofor word	ourartéen	1256-1235-4-2345-123456-26
+nofor word	païen	1234-1-12456-26
+nofor prfword	paludéen	1234-1-123-136-145-123456-26
+nofor word	panaméen	1234-1-1345-1-134-123456-26
+nofor word	paraguayen	1234-1-1235-1-1245-136-1-13456-26
+nofor word	pecten	1234-15-14-2345-26
+nofor word	peléen	1234-15-123-123456-26
+nofor word	péléen	1234-123456-123-123456-26
+nofor word peulven 1234-5-123-1236-26
+nofor word	phocéen	1234-125-135-14-123456-26
+nofor word	pollen	1234-135-456-26
+nofor word	prométhéen	325-134-123456-2345-125-123456-26
+nofor word	putamen	1234-136-2345-1-134-26
+nofor word	pyrénéen	1234-13456-1235-123456-1345-123456-26
+nofor word	Recklinghausen	3-14-13-123-35-1245-125-13-234-26
+nofor word	redhaven	3-145-125-1-1236-26
+nofor word	réexamen	1235-123456-15-1346-1-134-26
+nofor word	cameramen	14-1-134-15-1235-1-134-26
 noback word	rœntgen	1235-246-1345-2345-1245-26
-word	röntgen	1235-246-1345-2345-1245-26
-endword tgen 2345-1245-26
-word	rumen	1235-136-134-26
-word	saanen	234-1-1-1345-26
-word	sabéen	234-1-12-123456-26
-word	sadducéen	234-1-145-145-136-14-123456-26
-word	saducéen	234-1-145-136-14-123456-26
-word	schlieren	234-12356-123-24-15-1235-26
+nofor word	röntgen	1235-246-1345-2345-1245-26
+nofor endword tgen 2345-1245-26
+nofor word	rumen	1235-136-134-26
+nofor word	saanen	234-1-1-1345-26
+nofor word	sabéen	234-1-12-123456-26
+nofor word	sadducéen	234-1-145-145-136-14-123456-26
+nofor word	saducéen	234-1-145-136-14-123456-26
+nofor word	schlieren	234-12356-123-24-15-1235-26
 word sen 234-15-1345
-word	shamisen	234-125-1-134-24-234-26
-word	sidéen	234-24-145-123456-26
-word	solen	234-135-123-26
-word	solutréen	234-135-123-136-356-123456-26
-word	spécimen	234-1234-123456-14-24-134-26
-word	spleen	234-1246-15-26
-word	taximen	2345-1-1346-24-134-26
-word	tegmen	2345-15-1245-134-26
-word	téléostéen	2345-123456-123-123456-135-234-2345-123456-26
-word	tervueren	2345-236-1236-136-15-1235-26
-word	thamoudéen	2345-125-1-134-1256-145-123456-26
-word	thuléen	2345-125-136-123-123456-26
-word	trachéen	356-1-12356-123456-26
-word	transpyrénéen	356-1234-13456-1235-123456-1345-123456-26
-word	trochléen	356-135-12356-123-123456-26
-word	troyen	356-135-13456-26
-word	uruguayen	136-1235-136-1245-136-1-13456-26
-word	vendéen	1236-26-145-123456-26
-word	viséen	1236-24-234-123456-26
-word	volumen	1236-135-123-136-134-26
-word	wadden	2456-1-145-145-26
-word wattmen 2456-1-2345-2345-134-26
-word	wintergreen	2456-35-2345-236-12456-15-26
-word	yachtmen	13456-1-12356-2345-134-26
-word	yachtsmen	13456-1-12356-2345-234-134-26
-word	yémen	13456-123456-134-26
-word	yeomen	13456-15-135-134-26
-word yen 13456-26
+nofor word	shamisen	234-125-1-134-24-234-26
+nofor word	sidéen	234-24-145-123456-26
+nofor word	solen	234-135-123-26
+nofor word	solutréen	234-135-123-136-356-123456-26
+nofor word	spécimen	234-1234-123456-14-24-134-26
+nofor word	spleen	234-1246-15-26
+nofor word	taximen	2345-1-1346-24-134-26
+nofor word	tegmen	2345-15-1245-134-26
+nofor word	téléostéen	2345-123456-123-123456-135-234-2345-123456-26
+nofor word	tervueren	2345-236-1236-136-15-1235-26
+nofor word	thamoudéen	2345-125-1-134-1256-145-123456-26
+nofor word	thuléen	2345-125-136-123-123456-26
+nofor word	trachéen	356-1-12356-123456-26
+nofor word	transpyrénéen	356-1234-13456-1235-123456-1345-123456-26
+nofor word	trochléen	356-135-12356-123-123456-26
+nofor word	troyen	356-135-13456-26
+nofor word	uruguayen	136-1235-136-1245-136-1-13456-26
+nofor word	vendéen	1236-26-145-123456-26
+nofor word	viséen	1236-24-234-123456-26
+nofor word	volumen	1236-135-123-136-134-26
+nofor word	wadden	2456-1-145-145-26
+nofor word wattmen 2456-1-2345-2345-134-26
+nofor word	wintergreen	2456-35-2345-236-12456-15-26
+nofor word	yachtmen	13456-1-12356-2345-134-26
+nofor word	yachtsmen	13456-1-12356-2345-234-134-26
+nofor word	yémen	13456-123456-134-26
+nofor word	yeomen	13456-15-135-134-26
+nofor word yen 13456-26
 word yens 13456-26-234
-word	zazen	1356-1-1356-26
+nofor word	zazen	1356-1-1356-26
 word	zen	1356-15-1345
-word	zéen	1356-123456-26
-word	zimbabwéen	1356-24-134-12-1-12-2456-123456-26
+nofor word	zéen	1356-123456-26
+nofor word	zimbabwéen	1356-24-134-12-1-12-2456-123456-26
 
 #Différencier au mieux "k" et "au" en désabréviation
 word (au) 236-1-136-356
@@ -3422,7 +3452,7 @@ nofor before con begword jack 245-1-14-13
 nofor partword jik 245-24-13
 nofor partword jork 245-56-13
 word kekchi 13-15-13-12356-24
-word ken 13-26
+nofor word ken 13-26
 nofor word kf 56-13-124
 nofor word kg 13-1245
 nofor begword kirksit 13-24-1235-13-234-24-2345
@@ -3511,7 +3541,7 @@ nofor word tank 2345-2-13
 nofor begword tank 2345-2-13
 nofor partword tchouk 2345-12356-1256-13
 nofor begword thanks 2345-125-2-13-234
-word traken 356-1-13-26
+nofor word traken 356-1-13-26
 begword trick 356-24-14-13
 word trick 356-24-14-13
 begword turkm 2345-136-1235-13-134
@@ -3577,628 +3607,628 @@ word gê 56-1245-126
 word korê 13-135-1235-126
 
 #mots finissant par "ien"
-word estonien 156-2345-135-1345-256
-word indonésien 35-145-135-1345-123456-234-256
-word lituanien 123-24-2345-136-1-1345-256
-word logisticien 123-135-1245-24-234-2345-24-14-256
-word maintien 134-1-35-2345-256
-word soutien 234-1256-2345-256
-word sébastien 234-123456-12-1-234-2345-256
-word géorgien 1245-123456-56-1245-256
-word ougrien 1256-12456-256
-word statisticien 234-2345-1-2345-24-234-2345-24-14-256
-word éthiopien 123456-2345-125-24-135-1234-256
-word	acadien	1-14-1-145-256
-word	acanthodien	1-14-2-2345-125-135-145-256
-always	acarien	1-14-1-1235-256
-endword	achidien	1-12356-24-145-256
-always	acridien	1-25-24-145-256
-word	adonien	1-145-135-1345-256
-word	aéraulicien	1-123456-1235-13-123-24-14-256
-word	agrarien	1-12456-1-1235-256
-word	akkadien	1-13-13-1-145-256
-word	alaskien	1-123-1-234-13-256
-word	albien	1-123-12-256
-word	alcyonien	1-123-14-13456-135-1345-256
-word	algonkien	1-123-1245-346-13-256
-word	algonquien	1-123-1245-346-12345-256
-word	alpien	1-123-1234-256
-word	alsacien	1-123-234-1-14-256
-word	amarnien	1-134-4-1345-256
-word	amazonien	1-134-1-1356-135-1345-256
-word	ambrosien	1-134-23-135-234-256
-word	amérasien	1-134-123456-1235-1-234-256
-endword	amibien	1-134-24-12-256
-endword	amicien	1-134-24-14-256
-word	amphibien	1-134-1234-125-24-12-256
-word	amphiscien	1-134-1234-125-24-234-14-256
-word	amratien	1-134-1235-1-2345-256
-word	amygdalien	1-134-13456-1245-145-1-123-256
-word	anatolien	1-1345-1-2345-135-123-256
-word	ancien	2-14-256
-word	angkorien	2-1245-13-135-1235-256
-word	antiscien	2-2345-24-234-14-256
-always	stalinien	234-2345-1-123-24-1345-256
-word	apéxien	1-1234-123456-1346-256
-word	aphidien	1-1234-125-24-145-256
-word	apollinien	1-1234-135-456-24-1345-256
-word	appalachien	1-1234-1234-1-123-1-12356-256
-word	apulien	1-1234-136-123-256
-word	aquitanien	1-12345-24-2345-1-1345-256
-word	arcadien	4-14-1-145-256
-word	arénigien	1-1235-123456-1345-24-1245-256
-word	argien	4-1245-256
-word	aristotélicien	1-1235-24-234-2345-135-2345-123456-123-24-14-256
-word	arlésien	4-123-123456-234-256
-word	arminien	4-134-24-1345-256
-word	artésien	4-2345-123456-234-256
-word	artinien	4-2345-24-1345-256
-word	asinien	1-234-24-1345-256
-word	assyntien	1-2346-13456-1345-2345-256
-always	assyrien	1-2346-13456-1235-256
-word	astien	1-234-2345-256
-word	asturien	1-234-2345-136-1235-256
-endword	aticien	1-2345-24-14-256
-word	audonien	13-145-135-1345-256
-word	austronésien	13-234-356-135-1345-123456-234-256
-word	autrichien	13-356-24-12356-256
-word	autunien	13-2345-136-1345-256
-word	avipelvien	1-1236-24-1234-15-123-1236-256
-word	azilien	1-1356-24-123-256
-always	babylonien	12-1-12-13456-123-135-1345-256
-word	badarien	12-1-145-1-1235-256
-word	badegoulien	12-1-145-15-1245-1256-123-256
-word	bajocien	12-1-245-135-14-256
-word	balanchinien	12-1-123-2-12356-24-1345-256
-sufword	basedowien	12-1-234-15-145-135-2456-256
-word	basilien	12-1-234-24-123-256
-word	basochien	12-1-234-135-12356-256
-word	batésien	12-1-2345-123456-234-256
-word	bathonien	12-1-2345-125-135-1345-256
-word	batracien	12-1-356-1-14-256
-word	baudelairien	12-13-145-15-123-34-1235-256
-word	bayésien	12-1-13456-123456-234-256
-word	béjartien	12-123456-245-4-2345-256
-word	bellétrien	12-15-456-123456-356-256
-word	béotien	12-123456-135-2345-256
-word	bermudien	12-236-134-136-145-256
-word	berriasien	12-236-1235-24-1-234-256
-always	quotidien	12345-135-2345-24-145-256
-word	bisancien	12-24-234-2-14-256
-word	bolivien	12-135-123-24-1236-256
-word	bosnien	12-135-234-1345-256
-word	burdigalien	12-136-1235-145-24-1245-1-123-256
-word	bureauticien	12-136-1235-15-13-2345-24-14-256
-word	cadomien	14-1-145-135-134-256
-word	cadurcien	14-1-145-136-1235-14-256
-word	calabrien	14-1-123-1-23-256
-always	calédonien	14-1-123-123456-145-135-1345-256
-word	calicien	14-1-123-24-14-256
-word	californien	14-1-123-24-124-56-1345-256
-word	callovien	14-1-456-135-1236-256
-word	cambodgien	14-1-134-12-135-145-1245-256
-word	cambrésien	14-1-134-23-123456-234-256
-always	cambrien	14-1-134-23-256
-word	campanien	14-1-134-1234-1-1345-256
-word	campignien	14-1-134-1234-24-2356-256
-always	canadien	14-1-1345-1-145-256
-word	capésien	14-1-1234-123456-234-256
-word	cappadocien	14-1-1234-1234-1-145-135-14-256
-word	capverdien	14-1-1234-1236-236-145-256
-word	caradocien	14-1-1235-1-145-135-14-256
-word	carnien	14-4-1345-256
-always	carolingien	14-1-1235-135-123-35-1245-256
-word	carotidien	14-1-1235-135-2345-24-145-256
-always	carpien	14-4-1234-256
-word	cartésien	14-4-2345-123456-234-256
-word	cartusien	14-4-2345-136-234-256
-word	cassien	14-1-2346-256
-word	castelnovien	14-1-234-2345-15-123-1345-135-1236-256
-word	castelperronien	14-1-234-2345-15-123-1234-236-1235-135-1345-256
-word	catarhinien	14-1-2345-4-125-24-1345-256
-always	caucasien	14-13-14-1-234-256
-word	cégépien	14-123456-1245-123456-1234-256
-word	cénomanien	14-123456-1345-135-134-1-1345-256
-word	cératopsien	14-123456-1235-1-2345-135-1234-234-256
-word	céraunien	14-123456-1235-13-1345-256
-word	cézannien	14-123456-1356-2-1345-256
-word	chalcidien	12356-1-123-14-24-145-256
-word	charmouthien	12356-4-134-1256-2345-125-256
-word	châtelperronien	12356-16-2345-15-123-1234-236-1235-135-1345-256
-word	chattien	12356-1-2456-256
-word	chélonien	12356-123456-123-135-1345-256
-word	chien	12356-256
-word	chilien	12356-24-123-256
-word	chiridien	12356-24-1235-24-145-256
-word	chromatinien	12356-1235-135-134-1-2345-24-1345-256
-word	chthonien	12356-2345-125-135-1345-256
-word	chtonien	12356-2345-135-1345-256
-word	circadien	14-24-1235-14-1-145-256
-word	circassien	14-24-1235-14-1-2346-256
-word	cistercien	14-24-234-2345-236-14-256
-word	clactonien	146-1-14-2345-135-1345-256
-word	claudien	146-13-145-256
-word	clinicien	146-24-1345-24-14-256
-word	clitoridien	146-24-2345-135-1235-24-145-256
-word	clunisien	146-136-1345-24-234-256
-word	cœlosomien	14-246-123-135-234-135-134-256
-always	coccidien	14-135-14-14-24-145-256
-always	colombien	14-135-123-2456-12-256
-word	comblanchien	36-45-2-12356-256
-word	comorien	14-135-134-135-1235-256
-word	conchylien	25-12356-13456-123-256
-word	condylien	25-145-13456-123-256
-word	coniacien	14-135-1345-24-1-14-256
-word	corallien	14-135-1235-1-456-256
-word	corinthien	14-135-1235-35-2345-125-256
-word	coronarien	14-135-1235-135-1345-1-1235-256
-word	corticosurrénalien	14-56-2345-24-14-135-234-136-1235-1235-123456-1345-1-123-256
-always	crânien	25-16-1345-256
-word	creswellien	25-15-234-2456-15-456-256
-word	cristallinien	25-24-234-2345-1-456-24-1345-256
-word	crocodilien	25-135-14-135-145-24-123-256
-endword	cticien	14-2345-24-14-256
-word	cyclophyllidien	14-13456-146-135-1234-125-13456-456-24-145-256
-word	dalmatien	145-1-123-134-1-2345-256
-word	daltonien	145-1-123-2345-135-1345-256
-word	dangeardien	145-2-1245-15-4-145-256
-word	danubien	145-1-1345-136-12-256
-word	deutérostomien	145-5-2345-123456-1235-135-234-2345-135-134-256
-word	dévonien	145-123456-1236-135-1345-256
-always	diluvien	145-24-123-136-1236-256
-word	dinantien	145-24-1345-2-2345-256
-word	dionysien	145-24-135-1345-13456-234-256
-word	diploglossien	145-24-1246-135-345-135-2346-256
-word	djiboutien	145-245-24-12-1256-2345-256
-word	domien	145-135-134-256
-word	dorien	145-135-1235-256
-word	draconien	1456-1-14-135-1345-256
-word	dravidien	1456-1-1236-24-145-256
-word	dunkerquien	145-136-1345-13-236-12345-256
-word	échiurien	123456-12356-24-136-1235-256
-endword	édien	123456-145-256
-endword égien 123456-1245-256
-word	égyptien	123456-1245-13456-1234-2345-256
-word	électronicien	123456-123-15-14-356-135-1345-24-14-256
-endword	élien	123456-123-256
-word	elzévirien	15-123-1356-123456-1236-24-1235-256
-endword	émicien	123456-134-24-14-256
-endword	émien	123456-134-256
-word	émilien	123456-134-24-123-256
-word	emsien	345-234-256
-word	endocrinien	26-145-135-25-24-1345-256
-endword	énien	123456-1345-256
-word	entretien	26-356-15-2345-256
-word	éolien	123456-135-123-256
-word	éosuchien	123456-135-234-136-12356-256
-word	éphésien	123456-1234-125-123456-234-256
-word	épicondylien	123456-1234-24-25-145-13456-123-256
-word	épicurien	123456-1234-24-14-136-1235-256
-word	équatorien	123456-12345-1-2345-135-1235-256
-word	érasmien	123456-1235-1-234-134-256
-endword	éridien	123456-1235-24-145-256
-endword	érien	123456-1235-256
-word	erteböllien	15-1235-2345-15-12-246-123-123-256
-word	estonien	156-2345-135-1345-256
-word	estuarien	156-2345-136-1-1235-256
-word	états-unien	123456-2345-1-2345-234-36-136-1345-256
-word	étésien	123456-2345-123456-234-256
-word	éthiopien	123456-2345-125-24-135-1234-256
-endword	éticien	123456-2345-24-14-256
+nofor word estonien 156-2345-135-1345-256
+nofor word indonésien 35-145-135-1345-123456-234-256
+nofor word lituanien 123-24-2345-136-1-1345-256
+nofor word logisticien 123-135-1245-24-234-2345-24-14-256
+nofor word maintien 134-1-35-2345-256
+nofor word soutien 234-1256-2345-256
+nofor word sébastien 234-123456-12-1-234-2345-256
+nofor word géorgien 1245-123456-56-1245-256
+nofor word ougrien 1256-12456-256
+nofor word statisticien 234-2345-1-2345-24-234-2345-24-14-256
+nofor word éthiopien 123456-2345-125-24-135-1234-256
+nofor word	acadien	1-14-1-145-256
+nofor word	acanthodien	1-14-2-2345-125-135-145-256
+nofor always	acarien	1-14-1-1235-256
+nofor endword	achidien	1-12356-24-145-256
+nofor always	acridien	1-25-24-145-256
+nofor word	adonien	1-145-135-1345-256
+nofor word	aéraulicien	1-123456-1235-13-123-24-14-256
+nofor word	agrarien	1-12456-1-1235-256
+nofor word	akkadien	1-13-13-1-145-256
+nofor word	alaskien	1-123-1-234-13-256
+nofor word	albien	1-123-12-256
+nofor word	alcyonien	1-123-14-13456-135-1345-256
+nofor word	algonkien	1-123-1245-346-13-256
+nofor word	algonquien	1-123-1245-346-12345-256
+nofor word	alpien	1-123-1234-256
+nofor word	alsacien	1-123-234-1-14-256
+nofor word	amarnien	1-134-4-1345-256
+nofor word	amazonien	1-134-1-1356-135-1345-256
+nofor word	ambrosien	1-134-23-135-234-256
+nofor word	amérasien	1-134-123456-1235-1-234-256
+nofor endword	amibien	1-134-24-12-256
+nofor endword	amicien	1-134-24-14-256
+nofor word	amphibien	1-134-1234-125-24-12-256
+nofor word	amphiscien	1-134-1234-125-24-234-14-256
+nofor word	amratien	1-134-1235-1-2345-256
+nofor word	amygdalien	1-134-13456-1245-145-1-123-256
+nofor word	anatolien	1-1345-1-2345-135-123-256
+nofor word	ancien	2-14-256
+nofor word	angkorien	2-1245-13-135-1235-256
+nofor word	antiscien	2-2345-24-234-14-256
+nofor always	stalinien	234-2345-1-123-24-1345-256
+nofor word	apéxien	1-1234-123456-1346-256
+nofor word	aphidien	1-1234-125-24-145-256
+nofor word	apollinien	1-1234-135-456-24-1345-256
+nofor word	appalachien	1-1234-1234-1-123-1-12356-256
+nofor word	apulien	1-1234-136-123-256
+nofor word	aquitanien	1-12345-24-2345-1-1345-256
+nofor word	arcadien	4-14-1-145-256
+nofor word	arénigien	1-1235-123456-1345-24-1245-256
+nofor word	argien	4-1245-256
+nofor word	aristotélicien	1-1235-24-234-2345-135-2345-123456-123-24-14-256
+nofor word	arlésien	4-123-123456-234-256
+nofor word	arminien	4-134-24-1345-256
+nofor word	artésien	4-2345-123456-234-256
+nofor word	artinien	4-2345-24-1345-256
+nofor word	asinien	1-234-24-1345-256
+nofor word	assyntien	1-2346-13456-1345-2345-256
+nofor always	assyrien	1-2346-13456-1235-256
+nofor word	astien	1-234-2345-256
+nofor word	asturien	1-234-2345-136-1235-256
+nofor endword	aticien	1-2345-24-14-256
+nofor word	audonien	13-145-135-1345-256
+nofor word	austronésien	13-234-356-135-1345-123456-234-256
+nofor word	autrichien	13-356-24-12356-256
+nofor word	autunien	13-2345-136-1345-256
+nofor word	avipelvien	1-1236-24-1234-15-123-1236-256
+nofor word	azilien	1-1356-24-123-256
+nofor always	babylonien	12-1-12-13456-123-135-1345-256
+nofor word	badarien	12-1-145-1-1235-256
+nofor word	badegoulien	12-1-145-15-1245-1256-123-256
+nofor word	bajocien	12-1-245-135-14-256
+nofor word	balanchinien	12-1-123-2-12356-24-1345-256
+nofor sufword	basedowien	12-1-234-15-145-135-2456-256
+nofor word	basilien	12-1-234-24-123-256
+nofor word	basochien	12-1-234-135-12356-256
+nofor word	batésien	12-1-2345-123456-234-256
+nofor word	bathonien	12-1-2345-125-135-1345-256
+nofor word	batracien	12-1-356-1-14-256
+nofor word	baudelairien	12-13-145-15-123-34-1235-256
+nofor word	bayésien	12-1-13456-123456-234-256
+nofor word	béjartien	12-123456-245-4-2345-256
+nofor word	bellétrien	12-15-456-123456-356-256
+nofor word	béotien	12-123456-135-2345-256
+nofor word	bermudien	12-236-134-136-145-256
+nofor word	berriasien	12-236-1235-24-1-234-256
+nofor always	quotidien	12345-135-2345-24-145-256
+nofor word	bisancien	12-24-234-2-14-256
+nofor word	bolivien	12-135-123-24-1236-256
+nofor word	bosnien	12-135-234-1345-256
+nofor word	burdigalien	12-136-1235-145-24-1245-1-123-256
+nofor word	bureauticien	12-136-1235-15-13-2345-24-14-256
+nofor word	cadomien	14-1-145-135-134-256
+nofor word	cadurcien	14-1-145-136-1235-14-256
+nofor word	calabrien	14-1-123-1-23-256
+nofor always	calédonien	14-1-123-123456-145-135-1345-256
+nofor word	calicien	14-1-123-24-14-256
+nofor word	californien	14-1-123-24-124-56-1345-256
+nofor word	callovien	14-1-456-135-1236-256
+nofor word	cambodgien	14-1-134-12-135-145-1245-256
+nofor word	cambrésien	14-1-134-23-123456-234-256
+nofor always	cambrien	14-1-134-23-256
+nofor word	campanien	14-1-134-1234-1-1345-256
+nofor word	campignien	14-1-134-1234-24-2356-256
+nofor always	canadien	14-1-1345-1-145-256
+nofor word	capésien	14-1-1234-123456-234-256
+nofor word	cappadocien	14-1-1234-1234-1-145-135-14-256
+nofor word	capverdien	14-1-1234-1236-236-145-256
+nofor word	caradocien	14-1-1235-1-145-135-14-256
+nofor word	carnien	14-4-1345-256
+nofor always	carolingien	14-1-1235-135-123-35-1245-256
+nofor word	carotidien	14-1-1235-135-2345-24-145-256
+nofor always	carpien	14-4-1234-256
+nofor word	cartésien	14-4-2345-123456-234-256
+nofor word	cartusien	14-4-2345-136-234-256
+nofor word	cassien	14-1-2346-256
+nofor word	castelnovien	14-1-234-2345-15-123-1345-135-1236-256
+nofor word	castelperronien	14-1-234-2345-15-123-1234-236-1235-135-1345-256
+nofor word	catarhinien	14-1-2345-4-125-24-1345-256
+nofor always	caucasien	14-13-14-1-234-256
+nofor word	cégépien	14-123456-1245-123456-1234-256
+nofor word	cénomanien	14-123456-1345-135-134-1-1345-256
+nofor word	cératopsien	14-123456-1235-1-2345-135-1234-234-256
+nofor word	céraunien	14-123456-1235-13-1345-256
+nofor word	cézannien	14-123456-1356-2-1345-256
+nofor word	chalcidien	12356-1-123-14-24-145-256
+nofor word	charmouthien	12356-4-134-1256-2345-125-256
+nofor word	châtelperronien	12356-16-2345-15-123-1234-236-1235-135-1345-256
+nofor word	chattien	12356-1-2456-256
+nofor word	chélonien	12356-123456-123-135-1345-256
+nofor word	chien	12356-256
+nofor word	chilien	12356-24-123-256
+nofor word	chiridien	12356-24-1235-24-145-256
+nofor word	chromatinien	12356-1235-135-134-1-2345-24-1345-256
+nofor word	chthonien	12356-2345-125-135-1345-256
+nofor word	chtonien	12356-2345-135-1345-256
+nofor word	circadien	14-24-1235-14-1-145-256
+nofor word	circassien	14-24-1235-14-1-2346-256
+nofor word	cistercien	14-24-234-2345-236-14-256
+nofor word	clactonien	146-1-14-2345-135-1345-256
+nofor word	claudien	146-13-145-256
+nofor word	clinicien	146-24-1345-24-14-256
+nofor word	clitoridien	146-24-2345-135-1235-24-145-256
+nofor word	clunisien	146-136-1345-24-234-256
+nofor word	cœlosomien	14-246-123-135-234-135-134-256
+nofor always	coccidien	14-135-14-14-24-145-256
+nofor always	colombien	14-135-123-2456-12-256
+nofor word	comblanchien	36-45-2-12356-256
+nofor word	comorien	14-135-134-135-1235-256
+nofor word	conchylien	25-12356-13456-123-256
+nofor word	condylien	25-145-13456-123-256
+nofor word	coniacien	14-135-1345-24-1-14-256
+nofor word	corallien	14-135-1235-1-456-256
+nofor word	corinthien	14-135-1235-35-2345-125-256
+nofor word	coronarien	14-135-1235-135-1345-1-1235-256
+nofor word	corticosurrénalien	14-56-2345-24-14-135-234-136-1235-1235-123456-1345-1-123-256
+nofor always	crânien	25-16-1345-256
+nofor word	creswellien	25-15-234-2456-15-456-256
+nofor word	cristallinien	25-24-234-2345-1-456-24-1345-256
+nofor word	crocodilien	25-135-14-135-145-24-123-256
+nofor endword	cticien	14-2345-24-14-256
+nofor word	cyclophyllidien	14-13456-146-135-1234-125-13456-456-24-145-256
+nofor word	dalmatien	145-1-123-134-1-2345-256
+nofor word	daltonien	145-1-123-2345-135-1345-256
+nofor word	dangeardien	145-2-1245-15-4-145-256
+nofor word	danubien	145-1-1345-136-12-256
+nofor word	deutérostomien	145-5-2345-123456-1235-135-234-2345-135-134-256
+nofor word	dévonien	145-123456-1236-135-1345-256
+nofor always	diluvien	145-24-123-136-1236-256
+nofor word	dinantien	145-24-1345-2-2345-256
+nofor word	dionysien	145-24-135-1345-13456-234-256
+nofor word	diploglossien	145-24-1246-135-345-135-2346-256
+nofor word	djiboutien	145-245-24-12-1256-2345-256
+nofor word	domien	145-135-134-256
+nofor word	dorien	145-135-1235-256
+nofor word	draconien	1456-1-14-135-1345-256
+nofor word	dravidien	1456-1-1236-24-145-256
+nofor word	dunkerquien	145-136-1345-13-236-12345-256
+nofor word	échiurien	123456-12356-24-136-1235-256
+nofor endword	édien	123456-145-256
+nofor endword égien 123456-1245-256
+nofor word	égyptien	123456-1245-13456-1234-2345-256
+nofor word	électronicien	123456-123-15-14-356-135-1345-24-14-256
+nofor endword	élien	123456-123-256
+nofor word	elzévirien	15-123-1356-123456-1236-24-1235-256
+nofor endword	émicien	123456-134-24-14-256
+nofor endword	émien	123456-134-256
+nofor word	émilien	123456-134-24-123-256
+nofor word	emsien	345-234-256
+nofor word	endocrinien	26-145-135-25-24-1345-256
+nofor endword	énien	123456-1345-256
+nofor word	entretien	26-356-15-2345-256
+nofor word	éolien	123456-135-123-256
+nofor word	éosuchien	123456-135-234-136-12356-256
+nofor word	éphésien	123456-1234-125-123456-234-256
+nofor word	épicondylien	123456-1234-24-25-145-13456-123-256
+nofor word	épicurien	123456-1234-24-14-136-1235-256
+nofor word	équatorien	123456-12345-1-2345-135-1235-256
+nofor word	érasmien	123456-1235-1-234-134-256
+nofor endword	éridien	123456-1235-24-145-256
+nofor endword	érien	123456-1235-256
+nofor word	erteböllien	15-1235-2345-15-12-246-123-123-256
+nofor word	estonien	156-2345-135-1345-256
+nofor word	estuarien	156-2345-136-1-1235-256
+nofor word	états-unien	123456-2345-1-2345-234-36-136-1345-256
+nofor word	étésien	123456-2345-123456-234-256
+nofor word	éthiopien	123456-2345-125-24-135-1234-256
+nofor endword	éticien	123456-2345-24-14-256
 after con endword	étien	123456-2345-256
-word	étolien	123456-2345-135-123-256
-word	euclidien	5-146-24-145-256
-word	eurasien	5-1235-1-234-256
-word	euskarien	5-234-13-1-1235-256
-word	eusuchien	5-234-136-12356-256
-word	fabricien	124-1-23-24-14-256
-word	famennien	124-1-134-26-1345-256
-word	faustien	124-13-234-2345-256
-word	fébronien	124-123456-23-135-1345-256
-word	fellinien	124-15-456-24-1345-256
-word	féringien	124-123456-1235-35-1245-256
-word	ferromagnésien	124-236-1235-135-134-1-2356-123456-234-256
-word	fidjien	124-24-145-245-256
-word	filarien	124-24-123-1-1235-256
-word	filonien	124-24-123-135-1345-256
-word	flandrien	126-2-1456-256
-word	francilien	16-2-14-24-123-256
-word	franconien	16-2-14-135-1345-256
-word	frasnien	16-1-234-1345-256
-word	frœbelien	16-246-12-15-123-256
-word	fuchsien	124-136-12356-234-256
-word	fumerollien	124-136-134-15-1235-135-456-256
-word	galicien	1245-1-123-24-14-256
-word	galtonien	1245-1-123-2345-135-1345-256
-word	gardien	1245-4-145-256
-word	gargasien	1245-4-1245-1-234-256
-word	garibaldien	1245-1-1235-24-12-1-123-145-256
-always	oesophagien	135-15-234-135-1234-125-1-1245-256
-word	gaullien	1245-13-456-256
-word	gaussien	1245-13-2346-256
-word	gédinnien	1245-123456-145-35-1345-256
-word	géodésien	1245-123456-135-145-123456-234-256
-word	géorgien	1245-123456-56-1245-256
-word	georgien	1245-15-56-1245-256
-word	géphyrien	1245-123456-1234-125-13456-1235-256
-word	giscardien	1245-24-234-14-4-145-256
-word	glyconien	345-13456-14-135-1345-256
-always	grammairien	12456-1-134-134-34-1235-256
-word	graphicien	12456-1-1234-125-24-14-256
-word	gravettien	12456-1-1236-15-2456-256
-word	grégorien	12456-123456-1245-135-1235-256
-word	gymnamœbien	1245-13456-134-1345-1-134-246-12-256
-word	haïtien	125-1-12456-2345-256
-word	hallstattien	125-1-123-123-234-2345-1-2456-256
-word	hamiltonien	125-1-134-24-123-2345-135-1345-256
-word	hanovrien	125-1-1345-135-1236-1235-256
-word	haussmannien	125-13-234-234-134-2-1345-256
-word	hauterivien	125-13-2345-15-1235-24-1236-256
+nofor word	étolien	123456-2345-135-123-256
+nofor word	euclidien	5-146-24-145-256
+nofor word	eurasien	5-1235-1-234-256
+nofor word	euskarien	5-234-13-1-1235-256
+nofor word	eusuchien	5-234-136-12356-256
+nofor word	fabricien	124-1-23-24-14-256
+nofor word	famennien	124-1-134-26-1345-256
+nofor word	faustien	124-13-234-2345-256
+nofor word	fébronien	124-123456-23-135-1345-256
+nofor word	fellinien	124-15-456-24-1345-256
+nofor word	féringien	124-123456-1235-35-1245-256
+nofor word	ferromagnésien	124-236-1235-135-134-1-2356-123456-234-256
+nofor word	fidjien	124-24-145-245-256
+nofor word	filarien	124-24-123-1-1235-256
+nofor word	filonien	124-24-123-135-1345-256
+nofor word	flandrien	126-2-1456-256
+nofor word	francilien	16-2-14-24-123-256
+nofor word	franconien	16-2-14-135-1345-256
+nofor word	frasnien	16-1-234-1345-256
+nofor word	frœbelien	16-246-12-15-123-256
+nofor word	fuchsien	124-136-12356-234-256
+nofor word	fumerollien	124-136-134-15-1235-135-456-256
+nofor word	galicien	1245-1-123-24-14-256
+nofor word	galtonien	1245-1-123-2345-135-1345-256
+nofor word	gardien	1245-4-145-256
+nofor word	gargasien	1245-4-1245-1-234-256
+nofor word	garibaldien	1245-1-1235-24-12-1-123-145-256
+nofor always	oesophagien	135-15-234-135-1234-125-1-1245-256
+nofor word	gaullien	1245-13-456-256
+nofor word	gaussien	1245-13-2346-256
+nofor word	gédinnien	1245-123456-145-35-1345-256
+nofor word	géodésien	1245-123456-135-145-123456-234-256
+nofor word	géorgien	1245-123456-56-1245-256
+nofor word	georgien	1245-15-56-1245-256
+nofor word	géphyrien	1245-123456-1234-125-13456-1235-256
+nofor word	giscardien	1245-24-234-14-4-145-256
+nofor word	glyconien	345-13456-14-135-1345-256
+nofor always	grammairien	12456-1-134-134-34-1235-256
+nofor word	graphicien	12456-1-1234-125-24-14-256
+nofor word	gravettien	12456-1-1236-15-2456-256
+nofor word	grégorien	12456-123456-1245-135-1235-256
+nofor word	gymnamœbien	1245-13456-134-1345-1-134-246-12-256
+nofor word	haïtien	125-1-12456-2345-256
+nofor word	hallstattien	125-1-123-123-234-2345-1-2456-256
+nofor word	hamiltonien	125-1-134-24-123-2345-135-1345-256
+nofor word	hanovrien	125-1-1345-135-1236-1235-256
+nofor word	haussmannien	125-13-234-234-134-2-1345-256
+nofor word	hauterivien	125-13-2345-15-1235-24-1236-256
 word	hawaiien	125-1-2456-34-256
-word	hénophidien	125-123456-1345-135-1234-125-24-145-256
-word	hercynien	125-236-14-13456-1345-256
-always	hermitien	125-236-134-24-2345-256
-word	hettangien	125-15-2456-2-1245-256
-word	hiéronymien	125-24-123456-1235-135-1345-13456-134-256
-word	hilbertien	125-24-123-12-236-2345-256
-always	historien	125-24-234-2345-135-1235-256
-word	hollywoodien	125-135-456-13456-2456-135-135-145-256
-always	hominien	125-135-134-24-1345-256
-word	hondurien	125-346-145-136-1235-256
-word	huronien	125-136-1235-135-1345-256
-word	hydraulicien	125-13456-1456-13-123-24-14-256
-word	hyperlien	125-13456-1234-236-123-256
-word	ibéromaurusien	24-12-123456-1235-135-134-13-1235-136-234-256
-word	icarien	24-14-1-1235-256
-word	icartien	24-14-4-2345-256
-word	ichtyostégalien	24-12356-2345-13456-135-234-2345-123456-1245-1-123-256
-endword	ïcien	12456-14-256
-endword	ïdien	12456-145-256
-word	ignacien	24-2356-1-14-256
-word	ilerdien	24-123-236-145-256
-word	illyrien	24-456-13456-1235-256
-word	indien	35-145-256
+nofor word	hénophidien	125-123456-1345-135-1234-125-24-145-256
+nofor word	hercynien	125-236-14-13456-1345-256
+nofor always	hermitien	125-236-134-24-2345-256
+nofor word	hettangien	125-15-2456-2-1245-256
+nofor word	hiéronymien	125-24-123456-1235-135-1345-13456-134-256
+nofor word	hilbertien	125-24-123-12-236-2345-256
+nofor always	historien	125-24-234-2345-135-1235-256
+nofor word	hollywoodien	125-135-456-13456-2456-135-135-145-256
+nofor always	hominien	125-135-134-24-1345-256
+nofor word	hondurien	125-346-145-136-1235-256
+nofor word	huronien	125-136-1235-135-1345-256
+nofor word	hydraulicien	125-13456-1456-13-123-24-14-256
+nofor word	hyperlien	125-13456-1234-236-123-256
+nofor word	ibéromaurusien	24-12-123456-1235-135-134-13-1235-136-234-256
+nofor word	icarien	24-14-1-1235-256
+nofor word	icartien	24-14-4-2345-256
+nofor word	ichtyostégalien	24-12356-2345-13456-135-234-2345-123456-1245-1-123-256
+nofor endword	ïcien	12456-14-256
+nofor endword	ïdien	12456-145-256
+nofor word	ignacien	24-2356-1-14-256
+nofor word	ilerdien	24-123-236-145-256
+nofor word	illyrien	24-456-13456-1235-256
+nofor word	indien	35-145-256
 partword	indien	35-145-256
-word	indo-iranien	35-145-135-36-24-1235-1-1345-256
-word	indonésien	35-145-135-1345-123456-234-256
-word	infradien	35-16-1-145-256
-word	irien	24-1235-256
-word	iroquoien	24-1235-135-12345-23456-26
-word	irvingien	24-1235-1236-35-1245-256
-word	ismaïlien	24-234-134-1-12456-123-256
-word	italien	24-2345-1-123-256
-endword	iticien	24-2345-24-14-256
-word	ivoirien	24-1236-23456-1235-256
-word	jdanovien	245-145-1-1345-135-1236-256
-word	jordanien	245-56-145-1-1345-256
-word	jovien	245-135-1236-256
-word	julien	245-136-123-256
-word	jungien	245-136-1345-1245-256
-word	junonien	245-136-1345-135-1345-256
-word	jurassien	245-136-1235-1-2346-256
-word	kantien	13-2-2345-256
-word	keynésien	13-15-13456-1345-123456-234-256
-word	néokeynésien	1345-123456-135-13-15-13456-1345-123456-234-256
-word	kievien	13-24-15-1236-256
-word	kimméridgien	13-24-134-134-123456-1235-24-145-1245-256
-word	kolarien	13-135-123-1-1235-256
-word	koweïtien	13-135-2456-15-12456-2345-256
-word	lacanien	123-1-14-1-1345-256
-word	lacédémonien	123-1-14-123456-145-123456-134-135-1345-256
-word	lacertilien	123-1-14-236-2345-24-123-256
-word	laconien	123-1-14-135-1345-256
-word	ladinien	123-1-145-24-1345-256
-word	lagrangien	123-1-12456-2-1245-256
-word	lamarckien	123-1-134-4-14-13-256
-word	lancastrien	123-2-14-1-234-356-256
-word	laotien	123-1-135-2345-256
-word	laplacien	123-1-1246-1-14-256
-word	laramien	123-1-1235-1-134-256
-word	laurentien	123-13-1235-26-2345-256
-word	lédonien	123-123456-145-135-1345-256
-word	leibnizien	123-15-24-12-1345-24-1356-256
-word	lémurien	123-123456-134-136-1235-256
-word	leptorhinien	123-15-1234-2345-56-125-24-1345-256
-word	lesbien	123-15-234-12-256
-word	levalloisien	123-15-1236-1-456-23456-234-256
-word	lezguien	123-15-1356-1245-136-256
+nofor word	indo-iranien	35-145-135-36-24-1235-1-1345-256
+nofor word	indonésien	35-145-135-1345-123456-234-256
+nofor word	infradien	35-16-1-145-256
+nofor word	irien	24-1235-256
+nofor word	iroquoien	24-1235-135-12345-23456-26
+nofor word	irvingien	24-1235-1236-35-1245-256
+nofor word	ismaïlien	24-234-134-1-12456-123-256
+nofor word	italien	24-2345-1-123-256
+nofor endword	iticien	24-2345-24-14-256
+nofor word	ivoirien	24-1236-23456-1235-256
+nofor word	jdanovien	245-145-1-1345-135-1236-256
+nofor word	jordanien	245-56-145-1-1345-256
+nofor word	jovien	245-135-1236-256
+nofor word	julien	245-136-123-256
+nofor word	jungien	245-136-1345-1245-256
+nofor word	junonien	245-136-1345-135-1345-256
+nofor word	jurassien	245-136-1235-1-2346-256
+nofor word	kantien	13-2-2345-256
+nofor word	keynésien	13-15-13456-1345-123456-234-256
+nofor word	néokeynésien	1345-123456-135-13-15-13456-1345-123456-234-256
+nofor word	kievien	13-24-15-1236-256
+nofor word	kimméridgien	13-24-134-134-123456-1235-24-145-1245-256
+nofor word	kolarien	13-135-123-1-1235-256
+nofor word	koweïtien	13-135-2456-15-12456-2345-256
+nofor word	lacanien	123-1-14-1-1345-256
+nofor word	lacédémonien	123-1-14-123456-145-123456-134-135-1345-256
+nofor word	lacertilien	123-1-14-236-2345-24-123-256
+nofor word	laconien	123-1-14-135-1345-256
+nofor word	ladinien	123-1-145-24-1345-256
+nofor word	lagrangien	123-1-12456-2-1245-256
+nofor word	lamarckien	123-1-134-4-14-13-256
+nofor word	lancastrien	123-2-14-1-234-356-256
+nofor word	laotien	123-1-135-2345-256
+nofor word	laplacien	123-1-1246-1-14-256
+nofor word	laramien	123-1-1235-1-134-256
+nofor word	laurentien	123-13-1235-26-2345-256
+nofor word	lédonien	123-123456-145-135-1345-256
+nofor word	leibnizien	123-15-24-12-1345-24-1356-256
+nofor word	lémurien	123-123456-134-136-1235-256
+nofor word	leptorhinien	123-15-1234-2345-56-125-24-1345-256
+nofor word	lesbien	123-15-234-12-256
+nofor word	levalloisien	123-15-1236-1-456-23456-234-256
+nofor word	lezguien	123-15-1356-1245-136-256
 word lien 123-256
-word	ligurien	123-24-1245-136-1235-256
-word	lilliputien	123-24-456-24-1234-136-2345-256
-word	liquidien	123-24-12345-24-145-256
-word	lituanien	123-24-2345-136-1-1345-256
-word	llandeilien	123-123-2-145-15-24-123-256
-word	llanvirnien	123-123-2-1236-24-1235-1345-256
-word	logicien	123-135-1245-24-14-256
-word	logoudorien	123-135-1245-1256-145-135-1235-256
-word	londonien	123-346-145-135-1345-256
-word	longovicien	123-346-1245-135-1236-24-14-256
-word	lophophorien	123-135-1234-125-135-1234-125-135-1235-256
-word	louisquatorzien	123-1256-24-234-12345-1-2345-56-1356-256
-word	lucanien	123-136-14-1-1345-256
-word	ludien	123-136-145-256
-word	ludlowien	123-136-145-123-135-2456-256
-word	lusitanien	123-136-234-24-2345-1-1345-256
-word	lycien	123-13456-14-256
-word	lydien	123-13456-145-256
-word	macédonien	134-1-14-123456-145-135-1345-256
-word	macroscien	134-1-25-135-234-14-256
-word	maëstrichtien	134-1-1246-234-356-24-12356-2345-256
-word	magicien	134-1-1245-24-14-256
-word	maglemosien	134-1-345-15-134-135-234-256
-word	magnésien	134-1-2356-123456-234-256
-word	magnien	134-1-2356-256
-word	malarien	134-1-123-1-1235-256
-word	maldivien	134-1-123-145-24-1236-256
-word	malpighien	134-1-123-1234-24-1245-125-256
-word	malthusien	134-1-123-2345-125-136-234-256
-word	mammalien	134-1-134-134-1-123-256
-endword	mancien	134-2-14-256
-word	manganésien	134-2-1245-1-1345-123456-234-256
-word	marollien	134-1-1235-135-456-256
-word	martien	134-4-2345-256
-word	mauricien	134-13-1235-24-14-256
-word	mauritanien	134-13-1235-24-2345-1-1345-256
-always	mécanicien	134-123456-14-1-1345-24-14-256
-word	mélanésien	134-123456-123-1-1345-123456-234-256
-word	mérovingien	134-123456-1235-135-1236-35-1245-256
-word	mésaxonien	134-123456-234-1-1346-135-1345-256
-word	mésopotamien	134-123456-234-135-1234-135-2345-1-134-256
-word	mésosuchien	134-123456-234-135-234-136-12356-256
-word	messalien	134-15-2346-1-123-256
-word	messinien	134-15-2346-24-1345-256
-word	phalangien	1234-125-1-123-2-1245-256
-word	métatarsien	134-123456-2345-1-2345-4-234-256
-word	micoquien	134-24-14-135-12345-256
-always	microbien	134-24-25-135-12-256
-word	micronésien	134-24-25-135-1345-123456-234-256
-word	mien	134-256
-word	milicien	134-24-123-24-14-256
-word	monarchien	134-135-1345-4-12356-256
-word	monosomien	134-135-1345-135-234-135-134-256
-word	montessorien	134-346-2345-15-2346-135-1235-256
-word	muscarinien	134-136-234-14-1-1235-24-1345-256
-word	musicien	134-136-234-24-14-256
-word	mycorhizien	134-13456-14-56-125-24-1356-256
-word	namurien	1345-1-134-136-1235-256
-word	nancéien	1345-2-14-123456-256
-word	natoufien	1345-1-2345-1256-124-256
-word	némertien	1345-123456-134-236-2345-256
-word	néocomien	1345-123456-135-14-135-134-256
-word	néodarwinien	1345-123456-135-145-4-2456-24-1345-256
-word	néokantien	1345-123456-135-13-2-2345-256
-word	néphridien	1345-123456-1234-125-1235-24-145-256
-word	néronien	1345-123456-1235-135-1345-256
-word	nestorien	1345-15-234-2345-135-1235-256
-endword	neurien	1345-5-1235-256
-word	neuroendocrinien	1345-5-1235-135-26-145-135-25-24-1345-256
-word	neutronicien	1345-5-356-135-1345-24-14-256
-word	newtonien	1345-15-2456-2345-135-1345-256
-word	nidorien	1345-24-145-135-1235-256
-word	norien	1345-135-1235-256
-word	nousantarien	1345-1256-234-2-2345-1-1235-256
-word	novatien	1345-135-1236-1-2345-256
-word	nubien	1345-136-12-256
-word	oasien	135-1-234-256
-always	œdipien	246-145-24-1234-256
-word	œsophagien	246-234-135-1234-125-1-1245-256
-word	olécranien	135-123-123456-25-1-1345-256
-word	olympien	135-123-13456-134-1234-256
-word	ombrien	2456-23-256
-word	onusien	135-1345-136-234-256
-word	ophidien	135-1234-125-24-145-256
-word	opticien	135-1234-2345-24-14-256
-word	oratorien	135-1235-1-2345-135-1235-256
-word	ordovicien	135-1235-145-135-1236-24-14-256
-word	organicien	135-1235-1245-1-1345-24-14-256
-word	organolithien	135-1235-1245-1-1345-135-123-24-2345-125-256
-word	organomagnésien	135-1235-1245-1-1345-135-134-1-2356-123456-234-256
-word	ornithischien	135-1235-1345-24-2345-125-24-234-12356-256
-word	ottonien	135-2456-135-1345-256
+nofor word	ligurien	123-24-1245-136-1235-256
+nofor word	lilliputien	123-24-456-24-1234-136-2345-256
+nofor word	liquidien	123-24-12345-24-145-256
+nofor word	lituanien	123-24-2345-136-1-1345-256
+nofor word	llandeilien	123-123-2-145-15-24-123-256
+nofor word	llanvirnien	123-123-2-1236-24-1235-1345-256
+nofor word	logicien	123-135-1245-24-14-256
+nofor word	logoudorien	123-135-1245-1256-145-135-1235-256
+nofor word	londonien	123-346-145-135-1345-256
+nofor word	longovicien	123-346-1245-135-1236-24-14-256
+nofor word	lophophorien	123-135-1234-125-135-1234-125-135-1235-256
+nofor word	louisquatorzien	123-1256-24-234-12345-1-2345-56-1356-256
+nofor word	lucanien	123-136-14-1-1345-256
+nofor word	ludien	123-136-145-256
+nofor word	ludlowien	123-136-145-123-135-2456-256
+nofor word	lusitanien	123-136-234-24-2345-1-1345-256
+nofor word	lycien	123-13456-14-256
+nofor word	lydien	123-13456-145-256
+nofor word	macédonien	134-1-14-123456-145-135-1345-256
+nofor word	macroscien	134-1-25-135-234-14-256
+nofor word	maëstrichtien	134-1-1246-234-356-24-12356-2345-256
+nofor word	magicien	134-1-1245-24-14-256
+nofor word	maglemosien	134-1-345-15-134-135-234-256
+nofor word	magnésien	134-1-2356-123456-234-256
+nofor word	magnien	134-1-2356-256
+nofor word	malarien	134-1-123-1-1235-256
+nofor word	maldivien	134-1-123-145-24-1236-256
+nofor word	malpighien	134-1-123-1234-24-1245-125-256
+nofor word	malthusien	134-1-123-2345-125-136-234-256
+nofor word	mammalien	134-1-134-134-1-123-256
+nofor endword	mancien	134-2-14-256
+nofor word	manganésien	134-2-1245-1-1345-123456-234-256
+nofor word	marollien	134-1-1235-135-456-256
+nofor word	martien	134-4-2345-256
+nofor word	mauricien	134-13-1235-24-14-256
+nofor word	mauritanien	134-13-1235-24-2345-1-1345-256
+nofor always	mécanicien	134-123456-14-1-1345-24-14-256
+nofor word	mélanésien	134-123456-123-1-1345-123456-234-256
+nofor word	mérovingien	134-123456-1235-135-1236-35-1245-256
+nofor word	mésaxonien	134-123456-234-1-1346-135-1345-256
+nofor word	mésopotamien	134-123456-234-135-1234-135-2345-1-134-256
+nofor word	mésosuchien	134-123456-234-135-234-136-12356-256
+nofor word	messalien	134-15-2346-1-123-256
+nofor word	messinien	134-15-2346-24-1345-256
+nofor word	phalangien	1234-125-1-123-2-1245-256
+nofor word	métatarsien	134-123456-2345-1-2345-4-234-256
+nofor word	micoquien	134-24-14-135-12345-256
+nofor always	microbien	134-24-25-135-12-256
+nofor word	micronésien	134-24-25-135-1345-123456-234-256
+nofor word	mien	134-256
+nofor word	milicien	134-24-123-24-14-256
+nofor word	monarchien	134-135-1345-4-12356-256
+nofor word	monosomien	134-135-1345-135-234-135-134-256
+nofor word	montessorien	134-346-2345-15-2346-135-1235-256
+nofor word	muscarinien	134-136-234-14-1-1235-24-1345-256
+nofor word	musicien	134-136-234-24-14-256
+nofor word	mycorhizien	134-13456-14-56-125-24-1356-256
+nofor word	namurien	1345-1-134-136-1235-256
+nofor word	nancéien	1345-2-14-123456-256
+nofor word	natoufien	1345-1-2345-1256-124-256
+nofor word	némertien	1345-123456-134-236-2345-256
+nofor word	néocomien	1345-123456-135-14-135-134-256
+nofor word	néodarwinien	1345-123456-135-145-4-2456-24-1345-256
+nofor word	néokantien	1345-123456-135-13-2-2345-256
+nofor word	néphridien	1345-123456-1234-125-1235-24-145-256
+nofor word	néronien	1345-123456-1235-135-1345-256
+nofor word	nestorien	1345-15-234-2345-135-1235-256
+nofor endword	neurien	1345-5-1235-256
+nofor word	neuroendocrinien	1345-5-1235-135-26-145-135-25-24-1345-256
+nofor word	neutronicien	1345-5-356-135-1345-24-14-256
+nofor word	newtonien	1345-15-2456-2345-135-1345-256
+nofor word	nidorien	1345-24-145-135-1235-256
+nofor word	norien	1345-135-1235-256
+nofor word	nousantarien	1345-1256-234-2-2345-1-1235-256
+nofor word	novatien	1345-135-1236-1-2345-256
+nofor word	nubien	1345-136-12-256
+nofor word	oasien	135-1-234-256
+nofor always	œdipien	246-145-24-1234-256
+nofor word	œsophagien	246-234-135-1234-125-1-1245-256
+nofor word	olécranien	135-123-123456-25-1-1345-256
+nofor word	olympien	135-123-13456-134-1234-256
+nofor word	ombrien	2456-23-256
+nofor word	onusien	135-1345-136-234-256
+nofor word	ophidien	135-1234-125-24-145-256
+nofor word	opticien	135-1234-2345-24-14-256
+nofor word	oratorien	135-1235-1-2345-135-1235-256
+nofor word	ordovicien	135-1235-145-135-1236-24-14-256
+nofor word	organicien	135-1235-1245-1-1345-24-14-256
+nofor word	organolithien	135-1235-1245-1-1345-135-123-24-2345-125-256
+nofor word	organomagnésien	135-1235-1245-1-1345-135-134-1-2356-123456-234-256
+nofor word	ornithischien	135-1235-1345-24-2345-125-24-234-12356-256
+nofor word	ottonien	135-2456-135-1345-256
 nofor begmidword  ougrien 1256-12456-256
 nofor word  ougrien 1256-12456-24-26
-word	oulipien	1256-123-24-1234-256
-word	ourlien	12346-123-256
-word	ovarien	135-1236-1-1235-256
-word	paléotéthysien	1234-1-123-123456-135-2345-123456-2345-125-13456-234-256
-word	palestinien	1234-1-123-15-234-2345-24-1345-256
-word	palladien	1234-1-456-1-145-256
-word	pannonien	1234-2-1345-135-1345-256
-word	paraxonien	1234-1-1235-1-1346-135-1345-256
-word	parkinsonien	1234-4-13-35-234-135-1345-256
-word	parnassien	1234-4-1345-1-2346-256
-word	paroissien	1234-1-1235-23456-2346-256
-word	parotidien	1234-1-1235-135-2345-24-145-256
-word	pastorien	1234-1-234-2345-135-1235-256
-word	paulicien	1234-13-123-24-14-256
-word	paulinien	1234-13-123-24-1345-256
-word	pavlovien	1234-1-1236-123-135-1236-256
-word	peckhamien	1234-15-14-13-125-1-134-256
-word	pélagien	1234-123456-123-1-1245-256
-word	péloponnésien	1234-123456-123-135-1234-346-1345-123456-234-256
-word	pelvien	1234-15-123-1236-256
-word	pennsylvanien	1234-26-1345-234-13456-123-1236-1-1345-256
-word	pentévrien	1234-26-2345-123456-1236-1235-256
-word	péridinien	1234-123456-1235-24-145-24-1345-256
-word	périgordien	1234-123456-1235-24-1245-56-145-256
-word	permien	1234-236-134-256
-word	péruvien	1234-123456-1235-136-1236-256
-word	pharisien	1234-125-1-1235-24-234-256
-always	pharmacien	1234-125-4-134-1-14-256
-word	phénicien	1234-125-123456-1345-24-14-256
-word	philadelphien	1234-125-24-123-1-145-15-123-1234-125-256
-word	phocidien	1234-125-135-14-24-145-256
-always	physicien	1234-125-13456-234-24-14-256
-word	plaisancien	1246-34-234-2-14-256
-always	platonicien	1246-1-2345-135-1345-24-14-256
-word	platyrhinien	1246-1-2345-13456-1235-125-24-1345-256
-word	plébéien	1246-123456-12-123456-256
-word	pliensbachien	1246-256-234-12-1-12356-256
-word	polynésien	1234-135-123-13456-1345-123456-234-256
-word	poméranien	1234-135-134-123456-1235-1-1345-256
-word	pompéien	1234-2456-1234-123456-256
-word	potsdamien	1234-135-2345-234-145-1-134-256
-word	prénéandertalien	235-123456-1345-123456-2-145-236-2345-1-123-256
-word	prétorien	235-123456-2345-135-1235-256
-word	priabonien	235-24-1-12-135-1345-256
-word	priapulien	235-24-1-1234-136-123-256
-word	proboscidien	235-12-135-234-14-24-145-256
-word	proculien	235-14-136-123-256
-word	prolétarien	235-123-123456-2345-1-1235-256
-word	prosimien	235-234-24-134-256
-word	protostomien	235-2345-135-234-2345-135-134-256
-word	proudhonien	235-1256-145-125-135-1345-256
-word	proustien	235-1256-234-2345-256
-word	prussien	235-136-2346-256
-word	pyrrhonien	1234-13456-1235-1235-125-135-1345-256
-word	pythagoricien	1234-13456-2345-125-1-1245-135-1235-24-14-256
-word	pythien	1234-13456-2345-125-256
-word	rabelaisien	1235-1-12-15-123-34-234-256
-word	racinien	1235-1-14-24-1345-256
-word	reaganien	1235-15-1-1245-1-1345-256
-word	relien	3-123-256
-word	reptilien	3-1234-2345-24-123-256
-word	rétinien	1235-123456-2345-24-1345-256
-word	reuchlinien	1235-5-12356-123-24-1345-256
-word	rhétoricien	1235-125-123456-2345-135-1235-24-14-256
-word	rhipidistien	1235-125-24-1234-24-145-24-234-2345-256
-word	rhodanien	1235-125-135-145-1-1345-256
-word	rhodésien	1235-125-135-145-123456-234-256
-word	rhodien	1235-125-135-145-256
-word	riemannien	1235-24-15-134-2-1345-256
-word	rimbaldien	1235-24-134-12-1-123-145-256
-word	roboticien	1235-135-12-135-2345-24-14-256
-word	romanellien	1235-135-134-1-1345-15-456-256
-word	rosicrucien	1235-135-234-24-25-136-14-256
-word	rotarien	1235-135-2345-1-1235-256
-always	rotulien	1235-135-2345-136-123-256
-endword	rurgien	1235-136-1235-1245-256
-word	russien	1235-136-2346-256
-word	rythmicien	1235-13456-2345-125-134-24-14-256
-word	saalien	234-1-1-123-256
-word	sabellien	234-1-12-15-456-256
-word	sabinien	234-1-12-24-1345-256
-always	saharien	234-1-125-1-1235-256
-word	cyrien	14-13456-1235-256
-word	sulpicien	234-136-123-1234-24-14-256
-word	sakmarien	234-1-13-134-1-1235-256
-word	salésien	234-1-123-123456-234-256
-word	salpingien	234-1-123-1234-35-1245-256
-word	santonien	234-2-2345-135-1345-256
-word	saoudien	234-1-1256-145-256
-word	saturnien	234-1-2345-136-1235-1345-256
-endword	saurien	234-13-1235-256
-word	saurischien	234-13-1235-24-234-12356-256
-word	saurophidien	234-13-1235-135-1234-125-24-145-256
-word	sauroptégyrien	234-13-1235-135-1234-2345-123456-1245-13456-1235-256
-word	saussurien	234-13-2346-136-1235-256
-word	savoisien	234-1-1236-23456-234-256
-word	saxonien	234-1-1346-135-1345-256
-word	scaldien	234-14-1-123-145-256
-word	sélacien	234-123456-123-1-14-256
-word	sémanticien	234-123456-134-2-2345-24-14-256
-word	sémioticien	234-123456-134-24-135-2345-24-14-256
-word	sénégambien	234-123456-1345-123456-1245-1-134-12-256
-word	sénonien	234-123456-1345-135-1345-256
-word	shakespearien	234-125-1-13-15-234-1234-15-1-1235-256
-word	sicilien	234-24-14-24-123-256
-word	sien	234-256
-word	silésien	234-24-123-123456-234-256
-word	silurien	234-24-123-136-1235-256
-word	simien	234-24-134-256
-word	sinémurien	234-24-1345-123456-134-136-1235-256
-word	singapourien	234-35-1245-1-1234-1256-1235-256
-word	sinusien	234-24-1345-136-234-24-26
-word	sipunculien	234-24-1234-136-1345-14-136-123-256
-word	socinien	234-135-14-24-1345-256
-word	sogdien	234-135-1245-145-256
-word	somalien	234-135-134-1-123-256
-word	sonvien	234-346-1236-256
-word	soutien	234-1256-2345-256
-word	sparnacien	234-1234-4-1345-1-14-256
-word	stalinien	234-2345-1-123-24-1345-256
-word	stampien	234-2345-1-134-1234-256
-word	stendhalien	234-2345-26-145-125-1-123-256
-word	stéphanien	234-2345-123456-1234-125-1-1345-256
-word	strombolien	234-356-2456-12-135-123-256
-word	stylicien	234-2345-13456-123-24-14-256
-word	surrénalien	234-136-1235-1235-123456-1345-1-123-256
-word	sylvien	234-13456-123-1236-256
-word	syrien	234-13456-1235-256
-word	tahitien	2345-1-125-24-2345-256
-word	tanzanien	2345-2-1356-1-1345-256
-word	tardenoisien	2345-4-145-15-1345-23456-234-256
-word	tarsien	2345-4-234-256
-word	tasmanien	2345-1-234-134-1-1345-256
-word	tatarien	2345-1-2345-1-1235-256
-word	tayacien	2345-1-13456-1-14-256
-always	technicien	2345-15-12356-1345-24-14-256
-word	tellien	2345-15-456-256
-word	tellurien	2345-15-456-136-1235-256
-word	terre-neuvien	2345-1235-36-1345-5-1236-256
-word	terrien	2345-236-1235-256
-word	thécamœbien	2345-125-123456-14-1-134-246-12-256
-word	théodosien	2345-125-123456-135-145-135-234-256
-word	théologien	2345-125-123456-135-123-135-1245-256
-word	théoricien	2345-125-123456-135-1235-24-14-256
-word	thermicien	2345-125-236-134-24-14-256
-word	thermidorien	2345-125-236-134-24-145-135-1235-256
-word	thessalien	2345-125-15-2346-1-123-256
-endword	thropien	2345-125-1235-135-1234-256
-word	thuringien	2345-125-136-1235-35-1245-256
-word	tien	2345-256
-word	tironien	2345-24-1235-135-1345-256
-word	toarcien	2345-135-4-14-256
-word	tokharien	2345-135-13-125-1-1235-256
-word	tomien	2345-135-134-256
-word	tortonien	2345-56-2345-135-1345-256
-word	touranien	2345-1256-1235-1-1345-256
-word	tragien	356-1-1245-256
-word	Transilien	46-356-2-234-24-123-256
-word	transneptunien	356-1345-15-1234-2345-136-1345-256
-word	transuranien	356-2-234-136-1235-1-1345-256
-word	transylvanien	356-2-234-13456-123-1236-1-1345-256
-word	tribunitien	356-24-12-136-1345-24-2345-256
-endword atricien 1-356-24-14-256
-endword ctricien 14-356-24-14-256
-endword otricien 135-356-24-14-256
-word	trinidadien	356-24-1345-24-145-1-145-256
-always	trinitarien	356-24-1345-24-2345-1-1235-256
-word	tsaconien	2345-234-1-14-135-1345-256
-word	turonien	2345-136-1235-135-1345-256
-word	tyrien	2345-13456-1235-256
-word	ukrainien	136-13-1235-34-1345-256
-word	urgonien	136-1235-1245-135-1345-256
-word	urticarien	136-1235-2345-24-14-1-1235-256
-word	valanginien	1236-1-123-2-1245-24-1345-256
-word	valoisien	1236-1-123-23456-234-256
-word	varsovien	1236-4-234-135-1236-256
-word	vauclusien	1236-13-146-136-234-256
-word	vaurien	1236-13-1235-256
-word	végétarien	1236-123456-1245-123456-2345-1-1235-256
-word	vénitien	1236-123456-1345-24-2345-256
-word	vermidien	1236-236-134-24-145-256
-word	vidien	1236-24-145-256
-word	villafranchien	1236-24-456-1-16-2-12356-256
-word	villanovien	1236-24-456-1-1345-135-1236-256
-word	vindobonien	1236-35-145-135-12-135-1345-256
-word	virginien	1236-24-1235-1245-24-1345-256
-word	voltairien	1236-135-123-2345-34-1235-256
-word	vosgien	1236-135-234-1245-256
-word	vulcanien	1236-136-123-14-1-1345-256
-word	wallisien	2456-1-456-24-234-256
-word	wealdien	2456-15-1-123-145-256
-word	wenlockien	2456-26-123-135-14-13-256
-word	westphalien	2456-15-234-2345-1234-125-1-123-256
-word	wormien	2456-56-134-256
-word	würmien	2456-1256-1235-134-256
-endword ygien 13456-1245-256
-endword	yngien	13456-1345-1245-256
-word	yprésien	13456-235-123456-234-256
-word	zambien	1356-1-134-12-256
-word	zéphyrien	1356-123456-1234-125-13456-1235-256
-word	zoroastrien	1356-135-1235-135-1-234-356-256
-word	zwinglien	1356-2456-35-345-256
+nofor word	oulipien	1256-123-24-1234-256
+nofor word	ourlien	12346-123-256
+nofor word	ovarien	135-1236-1-1235-256
+nofor word	paléotéthysien	1234-1-123-123456-135-2345-123456-2345-125-13456-234-256
+nofor word	palestinien	1234-1-123-15-234-2345-24-1345-256
+nofor word	palladien	1234-1-456-1-145-256
+nofor word	pannonien	1234-2-1345-135-1345-256
+nofor word	paraxonien	1234-1-1235-1-1346-135-1345-256
+nofor word	parkinsonien	1234-4-13-35-234-135-1345-256
+nofor word	parnassien	1234-4-1345-1-2346-256
+nofor word	paroissien	1234-1-1235-23456-2346-256
+nofor word	parotidien	1234-1-1235-135-2345-24-145-256
+nofor word	pastorien	1234-1-234-2345-135-1235-256
+nofor word	paulicien	1234-13-123-24-14-256
+nofor word	paulinien	1234-13-123-24-1345-256
+nofor word	pavlovien	1234-1-1236-123-135-1236-256
+nofor word	peckhamien	1234-15-14-13-125-1-134-256
+nofor word	pélagien	1234-123456-123-1-1245-256
+nofor word	péloponnésien	1234-123456-123-135-1234-346-1345-123456-234-256
+nofor word	pelvien	1234-15-123-1236-256
+nofor word	pennsylvanien	1234-26-1345-234-13456-123-1236-1-1345-256
+nofor word	pentévrien	1234-26-2345-123456-1236-1235-256
+nofor word	péridinien	1234-123456-1235-24-145-24-1345-256
+nofor word	périgordien	1234-123456-1235-24-1245-56-145-256
+nofor word	permien	1234-236-134-256
+nofor word	péruvien	1234-123456-1235-136-1236-256
+nofor word	pharisien	1234-125-1-1235-24-234-256
+nofor always	pharmacien	1234-125-4-134-1-14-256
+nofor word	phénicien	1234-125-123456-1345-24-14-256
+nofor word	philadelphien	1234-125-24-123-1-145-15-123-1234-125-256
+nofor word	phocidien	1234-125-135-14-24-145-256
+nofor always	physicien	1234-125-13456-234-24-14-256
+nofor word	plaisancien	1246-34-234-2-14-256
+nofor always	platonicien	1246-1-2345-135-1345-24-14-256
+nofor word	platyrhinien	1246-1-2345-13456-1235-125-24-1345-256
+nofor word	plébéien	1246-123456-12-123456-256
+nofor word	pliensbachien	1246-256-234-12-1-12356-256
+nofor word	polynésien	1234-135-123-13456-1345-123456-234-256
+nofor word	poméranien	1234-135-134-123456-1235-1-1345-256
+nofor word	pompéien	1234-2456-1234-123456-256
+nofor word	potsdamien	1234-135-2345-234-145-1-134-256
+nofor word	prénéandertalien	235-123456-1345-123456-2-145-236-2345-1-123-256
+nofor word	prétorien	235-123456-2345-135-1235-256
+nofor word	priabonien	235-24-1-12-135-1345-256
+nofor word	priapulien	235-24-1-1234-136-123-256
+nofor word	proboscidien	235-12-135-234-14-24-145-256
+nofor word	proculien	235-14-136-123-256
+nofor word	prolétarien	235-123-123456-2345-1-1235-256
+nofor word	prosimien	235-234-24-134-256
+nofor word	protostomien	235-2345-135-234-2345-135-134-256
+nofor word	proudhonien	235-1256-145-125-135-1345-256
+nofor word	proustien	235-1256-234-2345-256
+nofor word	prussien	235-136-2346-256
+nofor word	pyrrhonien	1234-13456-1235-1235-125-135-1345-256
+nofor word	pythagoricien	1234-13456-2345-125-1-1245-135-1235-24-14-256
+nofor word	pythien	1234-13456-2345-125-256
+nofor word	rabelaisien	1235-1-12-15-123-34-234-256
+nofor word	racinien	1235-1-14-24-1345-256
+nofor word	reaganien	1235-15-1-1245-1-1345-256
+nofor word	relien	3-123-256
+nofor word	reptilien	3-1234-2345-24-123-256
+nofor word	rétinien	1235-123456-2345-24-1345-256
+nofor word	reuchlinien	1235-5-12356-123-24-1345-256
+nofor word	rhétoricien	1235-125-123456-2345-135-1235-24-14-256
+nofor word	rhipidistien	1235-125-24-1234-24-145-24-234-2345-256
+nofor word	rhodanien	1235-125-135-145-1-1345-256
+nofor word	rhodésien	1235-125-135-145-123456-234-256
+nofor word	rhodien	1235-125-135-145-256
+nofor word	riemannien	1235-24-15-134-2-1345-256
+nofor word	rimbaldien	1235-24-134-12-1-123-145-256
+nofor word	roboticien	1235-135-12-135-2345-24-14-256
+nofor word	romanellien	1235-135-134-1-1345-15-456-256
+nofor word	rosicrucien	1235-135-234-24-25-136-14-256
+nofor word	rotarien	1235-135-2345-1-1235-256
+nofor always	rotulien	1235-135-2345-136-123-256
+nofor endword	rurgien	1235-136-1235-1245-256
+nofor word	russien	1235-136-2346-256
+nofor word	rythmicien	1235-13456-2345-125-134-24-14-256
+nofor word	saalien	234-1-1-123-256
+nofor word	sabellien	234-1-12-15-456-256
+nofor word	sabinien	234-1-12-24-1345-256
+nofor always	saharien	234-1-125-1-1235-256
+nofor word	cyrien	14-13456-1235-256
+nofor word	sulpicien	234-136-123-1234-24-14-256
+nofor word	sakmarien	234-1-13-134-1-1235-256
+nofor word	salésien	234-1-123-123456-234-256
+nofor word	salpingien	234-1-123-1234-35-1245-256
+nofor word	santonien	234-2-2345-135-1345-256
+nofor word	saoudien	234-1-1256-145-256
+nofor word	saturnien	234-1-2345-136-1235-1345-256
+nofor endword	saurien	234-13-1235-256
+nofor word	saurischien	234-13-1235-24-234-12356-256
+nofor word	saurophidien	234-13-1235-135-1234-125-24-145-256
+nofor word	sauroptégyrien	234-13-1235-135-1234-2345-123456-1245-13456-1235-256
+nofor word	saussurien	234-13-2346-136-1235-256
+nofor word	savoisien	234-1-1236-23456-234-256
+nofor word	saxonien	234-1-1346-135-1345-256
+nofor word	scaldien	234-14-1-123-145-256
+nofor word	sélacien	234-123456-123-1-14-256
+nofor word	sémanticien	234-123456-134-2-2345-24-14-256
+nofor word	sémioticien	234-123456-134-24-135-2345-24-14-256
+nofor word	sénégambien	234-123456-1345-123456-1245-1-134-12-256
+nofor word	sénonien	234-123456-1345-135-1345-256
+nofor word	shakespearien	234-125-1-13-15-234-1234-15-1-1235-256
+nofor word	sicilien	234-24-14-24-123-256
+nofor word	sien	234-256
+nofor word	silésien	234-24-123-123456-234-256
+nofor word	silurien	234-24-123-136-1235-256
+nofor word	simien	234-24-134-256
+nofor word	sinémurien	234-24-1345-123456-134-136-1235-256
+nofor word	singapourien	234-35-1245-1-1234-1256-1235-256
+nofor word	sinusien	234-24-1345-136-234-24-26
+nofor word	sipunculien	234-24-1234-136-1345-14-136-123-256
+nofor word	socinien	234-135-14-24-1345-256
+nofor word	sogdien	234-135-1245-145-256
+nofor word	somalien	234-135-134-1-123-256
+nofor word	sonvien	234-346-1236-256
+nofor word	soutien	234-1256-2345-256
+nofor word	sparnacien	234-1234-4-1345-1-14-256
+nofor word	stalinien	234-2345-1-123-24-1345-256
+nofor word	stampien	234-2345-1-134-1234-256
+nofor word	stendhalien	234-2345-26-145-125-1-123-256
+nofor word	stéphanien	234-2345-123456-1234-125-1-1345-256
+nofor word	strombolien	234-356-2456-12-135-123-256
+nofor word	stylicien	234-2345-13456-123-24-14-256
+nofor word	surrénalien	234-136-1235-1235-123456-1345-1-123-256
+nofor word	sylvien	234-13456-123-1236-256
+nofor word	syrien	234-13456-1235-256
+nofor word	tahitien	2345-1-125-24-2345-256
+nofor word	tanzanien	2345-2-1356-1-1345-256
+nofor word	tardenoisien	2345-4-145-15-1345-23456-234-256
+nofor word	tarsien	2345-4-234-256
+nofor word	tasmanien	2345-1-234-134-1-1345-256
+nofor word	tatarien	2345-1-2345-1-1235-256
+nofor word	tayacien	2345-1-13456-1-14-256
+nofor always	technicien	2345-15-12356-1345-24-14-256
+nofor word	tellien	2345-15-456-256
+nofor word	tellurien	2345-15-456-136-1235-256
+nofor word	terre-neuvien	2345-1235-36-1345-5-1236-256
+nofor word	terrien	2345-236-1235-256
+nofor word	thécamœbien	2345-125-123456-14-1-134-246-12-256
+nofor word	théodosien	2345-125-123456-135-145-135-234-256
+nofor word	théologien	2345-125-123456-135-123-135-1245-256
+nofor word	théoricien	2345-125-123456-135-1235-24-14-256
+nofor word	thermicien	2345-125-236-134-24-14-256
+nofor word	thermidorien	2345-125-236-134-24-145-135-1235-256
+nofor word	thessalien	2345-125-15-2346-1-123-256
+nofor endword	thropien	2345-125-1235-135-1234-256
+nofor word	thuringien	2345-125-136-1235-35-1245-256
+nofor word	tien	2345-256
+nofor word	tironien	2345-24-1235-135-1345-256
+nofor word	toarcien	2345-135-4-14-256
+nofor word	tokharien	2345-135-13-125-1-1235-256
+nofor word	tomien	2345-135-134-256
+nofor word	tortonien	2345-56-2345-135-1345-256
+nofor word	touranien	2345-1256-1235-1-1345-256
+nofor word	tragien	356-1-1245-256
+nofor word	Transilien	46-356-2-234-24-123-256
+nofor word	transneptunien	356-1345-15-1234-2345-136-1345-256
+nofor word	transuranien	356-2-234-136-1235-1-1345-256
+nofor word	transylvanien	356-2-234-13456-123-1236-1-1345-256
+nofor word	tribunitien	356-24-12-136-1345-24-2345-256
+nofor endword atricien 1-356-24-14-256
+nofor endword ctricien 14-356-24-14-256
+nofor endword otricien 135-356-24-14-256
+nofor word	trinidadien	356-24-1345-24-145-1-145-256
+nofor always	trinitarien	356-24-1345-24-2345-1-1235-256
+nofor word	tsaconien	2345-234-1-14-135-1345-256
+nofor word	turonien	2345-136-1235-135-1345-256
+nofor word	tyrien	2345-13456-1235-256
+nofor word	ukrainien	136-13-1235-34-1345-256
+nofor word	urgonien	136-1235-1245-135-1345-256
+nofor word	urticarien	136-1235-2345-24-14-1-1235-256
+nofor word	valanginien	1236-1-123-2-1245-24-1345-256
+nofor word	valoisien	1236-1-123-23456-234-256
+nofor word	varsovien	1236-4-234-135-1236-256
+nofor word	vauclusien	1236-13-146-136-234-256
+nofor word	vaurien	1236-13-1235-256
+nofor word	végétarien	1236-123456-1245-123456-2345-1-1235-256
+nofor word	vénitien	1236-123456-1345-24-2345-256
+nofor word	vermidien	1236-236-134-24-145-256
+nofor word	vidien	1236-24-145-256
+nofor word	villafranchien	1236-24-456-1-16-2-12356-256
+nofor word	villanovien	1236-24-456-1-1345-135-1236-256
+nofor word	vindobonien	1236-35-145-135-12-135-1345-256
+nofor word	virginien	1236-24-1235-1245-24-1345-256
+nofor word	voltairien	1236-135-123-2345-34-1235-256
+nofor word	vosgien	1236-135-234-1245-256
+nofor word	vulcanien	1236-136-123-14-1-1345-256
+nofor word	wallisien	2456-1-456-24-234-256
+nofor word	wealdien	2456-15-1-123-145-256
+nofor word	wenlockien	2456-26-123-135-14-13-256
+nofor word	westphalien	2456-15-234-2345-1234-125-1-123-256
+nofor word	wormien	2456-56-134-256
+nofor word	würmien	2456-1256-1235-134-256
+nofor endword ygien 13456-1245-256
+nofor endword	yngien	13456-1345-1245-256
+nofor word	yprésien	13456-235-123456-234-256
+nofor word	zambien	1356-1-134-12-256
+nofor word	zéphyrien	1356-123456-1234-125-13456-1235-256
+nofor word	zoroastrien	1356-135-1235-135-1-234-356-256
+nofor word	zwinglien	1356-2456-35-345-256
 
 #Mots comportant un "q" non suivi de "u"
 nofor midword qch 12345-12356
@@ -4344,7 +4374,8 @@ nofor postpunc "! 2356-235
 nofor postpunc ] 356-12
 midword / 6-34
 
-word " 56-2356
+noback lowword " 56-2356
+nofor word " 56-2356
 word \x00ab 56-2356
 word \x00bb 56-2356
 
@@ -4560,6 +4591,50 @@ noback pass2 $l[@6]@45 ?
 noback pass2 $l[@6]@6$d ?
 noback correct $l["-"]$s "\xfffc"
 noback pass2 @12345678a @36
+# Rule 14: the capital sign has an upper dot, so "En," can be contracted
+noback pass2 `@46[@15-1345]%lowEnd$s @26
+noback pass2 `@46[@15-1345]%lowEnd~ @26
+noback pass2 `@46-46[@15-1345]%lowEnd$s @26
+noback pass2 `@46-46[@15-1345]%lowEnd~ @26
+noback pass2 $s@46[@15-1345]%lowEnd$s @26
+noback pass2 $s@46[@15-1345]%lowEnd~ @26
+noback pass2 $s@46-46[@15-1345]%lowEnd$s @26
+noback pass2 $s@46-46[@15-1345]%lowEnd~ @26
+noback pass2 %lowStart@46[@15-1345]%lowEnd$s @26
+noback pass2 %lowStart@46[@15-1345]%lowEnd~ @26
+noback pass2 %lowStart@46-46[@15-1345]%lowEnd$s @26
+noback pass2 %lowStart@46-46[@15-1345]%lowEnd~ @26
+noback pass2 `@46[@234-24]%lowEnd$s @35
+noback pass2 `@46[@234-24]%lowEnd~ @35
+noback pass2 `@46-46[@234-24]%lowEnd$s @35
+noback pass2 `@46-46[@234-24]%lowEnd~ @35
+noback pass2 $s@46[@234-24]%lowEnd$s @35
+noback pass2 $s@46[@234-24]%lowEnd~ @35
+noback pass2 $s@46-46[@234-24]%lowEnd$s @35
+noback pass2 $s@46-46[@234-24]%lowEnd~ @35
+noback pass2 %lowStart@46[@234-24]%lowEnd$s @35
+noback pass2 %lowStart@46[@234-24]%lowEnd~ @35
+noback pass2 %lowStart@46-46[@234-24]%lowEnd$s @35
+noback pass2 %lowStart@46-46[@234-24]%lowEnd~ @35
+noback pass2 `@46[@123456-2345-123456]%lowEnd$s @2356
+noback pass2 `@46[@123456-2345-123456]%lowEnd~ @2356
+noback pass2 `@46-46[@123456-2345-123456]%lowEnd$s @2356
+noback pass2 `@46-46[@123456-2345-123456]%lowEnd~ @2356
+noback pass2 $s@46[@123456-2345-123456]%lowEnd$s @2356
+noback pass2 $s@46[@123456-2345-123456]%lowEnd~ @2356
+noback pass2 $s@46-46[@123456-2345-123456]%lowEnd$s @2356
+noback pass2 $s@46-46[@123456-2345-123456]%lowEnd~ @2356
+noback pass2 %lowStart@46[@123456-2345-123456]%lowEnd$s @2356
+noback pass2 %lowStart@46[@123456-2345-123456]%lowEnd~ @2356
+noback pass2 %lowStart@46-46[@123456-2345-123456]%lowEnd$s @2356
+noback pass2 %lowStart@46-46[@123456-2345-123456]%lowEnd~ @2356
+# and "Été" is not a quotation mark
+nofor pass3 `@46[@2356] @123456-2345-123456
+nofor pass3 `@46-46[@2356] @123456-2345-123456
+nofor pass3 $s@46[@2356] @123456-2345-123456
+nofor pass3 $s@46-46[@2356] @123456-2345-123456
+nofor pass3 %lowStart@46[@2356] @123456-2345-123456
+nofor pass3 %lowStart@46-46[@2356] @123456-2345-123456
 
 nofor word alvaralhão 1-123-1236-1-1235-1-123-125-1-135 
 word bmw 12-134-2456
