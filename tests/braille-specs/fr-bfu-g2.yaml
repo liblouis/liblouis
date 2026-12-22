@@ -1347,6 +1347,12 @@ tests:
     - ["l'été.", "⠇⠄⠶⠲"]
     - ["l'été)", "⠇⠄⠶⠴"]
     - ["d'été!", "⠙⠄⠶⠖"]
+  # closing quotation mark followed by another mark
+    - ["«mot».", "⠶⠍⠕⠞⠶⠲"]
+    - ["«mot»!", "⠶⠍⠕⠞⠶⠖"]
+    - ["«mot»,", "⠶⠍⠕⠞⠶⠂"]
+    - ["«mot»;", "⠶⠍⠕⠞⠶⠆"]
+    - ["«mot»?", "⠶⠍⠕⠞⠶⠢"]
 
 table:
   language: fr
@@ -2744,3 +2750,9 @@ tests:
     - ["⠇⠄⠶⠲", "l'été."]
     - ["⠇⠄⠶⠴", "l'été)"]
     - ["⠙⠄⠶⠖", "d'été!"]
+  # closing quotation mark followed by another mark
+    - ["⠶⠍⠕⠞⠶⠲", "«mot»."]
+    - ["⠶⠍⠕⠞⠶⠖", "«mot»!"]
+    - ["⠶⠍⠕⠞⠶⠂", "«mot»,"]
+    - ["⠶⠍⠕⠞⠶⠆", "«mot»;"]
+    - ["⠶⠍⠕⠞⠶⠢", "«mot»?"]
