@@ -956,8 +956,29 @@ word absolue		1-12-15
 word absolues		1-12-156
 word absolument		1-12-134
 contraction abm
-prfword action		1-3456
-prfword actions		1-3456-234
+# Rule 24: symbols are only used in compounds that keep the meaning of the word,
+# hence not in fraction, rédaction, etc.
+nofor prfword action		1-3456
+word action		1-3456
+nofor prfword actions		1-3456-234
+word actions		1-3456-234
+word surréaction 234-136-1235-1235-123456-1-3456
+word surréactions 234-136-1235-1235-123456-1-3456-234
+word abréaction 1-23-123456-1-3456
+word abréactions 1-23-123456-1-3456-234
+word autoaction 13-2345-135-1-3456
+word réaction 1235-123456-1-3456
+word réactions 1235-123456-1-3456-234
+word inaction 35-1-3456
+word inactions 35-1-3456-234
+word interaction 35-2345-236-1-3456
+word interactions 35-2345-236-1-3456-234
+word rétroaction 1235-123456-356-135-1-3456
+word rétroactions 1235-123456-356-135-1-3456-234
+word transaction 356-2-234-1-3456
+word transactions 356-2-234-1-3456-234
+word coaction 14-135-1-3456
+word coactions 14-135-1-3456-234
 prfword actionnaire	1-3456-1235
 prfword actionnaires	1-3456-1235-234
 word affaire		1-124-124
@@ -1209,12 +1230,12 @@ word civilités		14-1236-2345-234
 word client	146-256-2345
 noback word coeur		14-1235
 noback word coeurs		14-1235-234
-noback word rancoeur		1235-2-14-1235
-noback word rancoeurs		1235-2-14-1235-234
+noback word rancoeur		1235-2-14-246-136-1235
+noback word rancoeurs		1235-2-14-246-136-1235-234
 word cœur		14-1235
 word cœurs		14-1235-234
-word rancœur		1235-2-14-1235
-word rancœurs		1235-2-14-1235-234
+word rancœur		1235-2-14-246-136-1235
+word rancœurs		1235-2-14-246-136-1235-234
 contraction cr
 contraction crs
 word combien		14-12
@@ -2552,8 +2573,11 @@ word rêveurs		1235-126-46-234
 word rêveuse		1235-126-234-15
 word rêveuses		1235-126-234-156
 word rêveusement	1235-126-234-134
-word riz 56-1235-24-1356
-word riez 1235-24-1356
+# "riz" and "riez" have the same braille. The base value indicator is accepted in
+# back-translation, so that both words can be typed. Same for "coq" and "coque".
+noback word riz 1235-24-1356
+nofor word riz 56-1235-24-1356
+noback word riez 1235-24-1356
 word rôle		1235-1456
 word rôles		1235-1456-234
 noback prfword route		1235-1256
@@ -2863,6 +2887,42 @@ word vraiment		1236-134
 word xml 1346-134-123
 nofor word hymen 125-13456-134-26
 
+# Words that only look like a compound of a contracted word (rule 24)
+word pénombre 1234-123456-1345-2456-23-15
+word pénombres 1234-123456-1345-2456-23-156
+word archange 4-12356-2-1245-15
+word archanges 4-12356-2-1245-156
+word hagarde 125-1-1245-4-145-15
+word hagardes 125-1-1245-4-145-156
+word maligne 134-1-123-24-2356-15
+word malignes 134-1-123-24-2356-156
+word délibération 145-123456-123-24-12-123456-1235-16
+word délibérations 145-123456-123-24-12-123456-1235-16-234
+word futilité 124-136-2345-24-123-24-2345-123456
+word futilités 124-136-2345-24-123-24-2345-123456-234
+
+# Verb forms made of a symbol followed by e or es (rule 28)
+word chagrine 12356-12456-15
+word chagrines 12356-12456-156
+word chemine 12356-134-15
+word chemines 12356-134-156
+word ennuie 26-1345-15
+word ennuies 26-1345-156
+word commente 14-26-15
+word commentes 14-26-156
+word complémente 36-1246-134-15
+word complémentes 36-1246-134-156
+word destine 145-35-15
+word destines 145-35-156
+word hasarde 125-145-15
+word hasardes 125-145-156
+word profite 235-124-15
+word profites 235-124-156
+word rapporte 1235-1234-15
+word rapportes 1235-1234-156
+word regarde 1235-1245-15
+word regardes 1235-1245-156
+
 ###
 ### 4. Locutions
 ###
@@ -3016,6 +3076,18 @@ begword héraï 125-123456-1235-1-12456
 begword ïamb 12456-1-134-12
 word oudrir 1256-1456-24-1235
 
+word aïe 56-1-12456-15
+word haïe 56-125-1-12456-15
+word haïes 56-125-1-12456-15-234
+word aïeul 56-1-12456-15-136-123
+word aïeule 56-1-12456-15-136-123-15
+word aïeuls 56-1-12456-15-136-123-234
+word aïeules 56-1-12456-15-136-123-15-234
+word aïeux 56-1-12456-15-136-1346
+word inouï 56-24-1345-135-136-12456
+word inouïe 56-24-1345-135-136-12456-15
+word inouïs 56-24-1345-135-136-12456-234
+word inouïes 56-24-1345-135-136-12456-15-234
 begword ouï 1256-12456
 begmidword ouï- 1256-12456-36
 begword ouïm 1256-12456-134
@@ -4239,8 +4311,10 @@ word	bicoqs	56-12-24-14-135-12345-234
 word bq 12-12345
 word burqa 12-136-1235-12345-1
 word cinq 14-35-12345
-word	coq	56-14-135-12345
-word	coqs	56-14-135-12345-234
+noback word	coq	14-135-12345
+nofor word	coq	56-14-135-12345
+noback word	coqs	14-135-12345-234
+nofor word	coqs	56-14-135-12345-234
 nofor word eurêka 5-1235-126-13-1
 word faq 124-1-12345
 word fiqh 124-24-12345-125
@@ -4603,6 +4677,15 @@ noback pass2 $l[@6]@45 ?
 noback pass2 $l[@6]@6$d ?
 noback correct $l["-"]$s "\xfffc"
 noback pass2 @12345678a @36
+# The base value indicator comes before the capital sign
+noback pass4 `[@46-56] @56-46
+noback pass4 $s[@46-56] @56-46
+noback pass4 %apost[@46-56] @56-46
+noback pass4 %lowStart[@46-56] @56-46
+noback pass4 `[@46-46-56] @56-46-46
+noback pass4 $s[@46-46-56] @56-46-46
+noback pass4 %apost[@46-46-56] @56-46-46
+noback pass4 %lowStart[@46-46-56] @56-46-46
 # Rule 14: the capital sign has an upper dot, so "En," can be contracted
 noback pass2 `@46[@15-1345]%lowEnd$s @26
 noback pass2 `@46[@15-1345]%lowEnd~ @26
