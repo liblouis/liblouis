@@ -3545,6 +3545,7 @@ nofor begword klip 13-123-24-1234
 nofor begword klystr  13-123-13456-324-356
 nofor begword kylstr 13-123-24-234-356
 nofor word km 13-134
+nofor word km/h 13-134-6-34-56-125
 nofor before conabr partword kom 13-2456
 nofor before conabr partword kour 13-12346
 nofor begword knei 13-1345-15-24
@@ -4412,6 +4413,20 @@ nofor word zyklon 1356-13456-13-123-346
 nofor word € 45-15
 always (o) 236-135-356
 
+# Endings between parentheses inside a word: ami(e)s, étudiant(es)
+nofor always (e)s 56-236-15-356-56-234
+nofor always (e) 56-236-15-356
+nofor always (es) 56-236-156-356
+nofor always (ne)s 56-236-1345-356-56-234
+nofor endword /ou 6-34-1256
+# "été" after an apostrophe is not a quotation mark: l'été, d'été)
+nofor after apost always été, 2356-2
+nofor after apost always été. 2356-256
+nofor after apost always été; 2356-23
+nofor after apost always été? 2356-26
+nofor after apost always été! 2356-235
+nofor after apost always été) 2356-356
+
 #Ponctuations suivies d'un signe
 nofor postpunc ." 256-2356
 nofor postpunc .) 256-356
@@ -4633,6 +4648,9 @@ nofor pass4 $s #2=0*
 
 nofor pass4 @25-34-34 @25a-34a-34a
 nofor pass4 #2=1[@256] @256b
+# 345 is "@" and not "em" in a word that starts with the base value indicator
+nofor pass4 #2=1@5-345 *
+nofor pass4 #2=1[@345] @3458
 nofor pass4 #2=1$lmp[@36] @36a-36a
 nofor pass3 @56-46-46 @46-46-56
 nofor pass3 @56-46 @46-56
@@ -4641,6 +4659,7 @@ nofor pass2 $l@256b[@46] @0-256b-256b-0-46-56
 nofor correct "\xfffb" "."
 nofor context @25a-34a-34a "://"
 nofor context @36a-36a "-"
+nofor context @3458 "@"
 nofor correct "\s\xfffb\xfffb\s" ?
 #Fin sigles
 

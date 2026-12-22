@@ -1330,6 +1330,23 @@ tests:
     - ["bleue", "⠘⠐⠑"]
     - ["bleues", "⠘⠐⠱"]
     - ["bleus", "⠘⠐⠎"]
+  # endings between parentheses or after a slash
+    - ["ami(e)", "⠁⠍⠊⠰⠦⠑⠴"]
+    - ["km/h", "⠅⠍⠠⠌⠰⠓"]
+    - ["ami(e)s", "⠁⠍⠊⠰⠦⠑⠴⠰⠎"]
+    - ["client(es)", "⠩⠲⠞⠰⠦⠑⠎⠴"]
+    - ["citoyen(ne)s", "⠉⠊⠞⠕⠽⠑⠝⠰⠦⠝⠴⠰⠎"]
+    - ["et/ou", "⠑⠞⠠⠌⠳"]
+    - ["et/ou,", "⠑⠞⠠⠌⠳⠂"]
+  # "@" in an e-mail address
+    - ["a@b.fr", "⠰⠁⠜⠃⠲⠋⠗"]
+    - ["<tag>", "⠐⠣⠞⠁⠛⠐⠜"]
+    - ["contact@exemple.fr", "⠰⠉⠕⠝⠞⠁⠉⠞⠜⠑⠭⠑⠍⠏⠇⠑⠲⠋⠗"]
+  # "été" after an apostrophe
+    - ["l'été,", "⠇⠄⠶⠂"]
+    - ["l'été.", "⠇⠄⠶⠲"]
+    - ["l'été)", "⠇⠄⠶⠴"]
+    - ["d'été!", "⠙⠄⠶⠖"]
 
 table:
   language: fr
@@ -2709,3 +2726,21 @@ tests:
     - ["⠘⠐⠑", "bleue"]
     - ["⠘⠐⠱", "bleues"]
     - ["⠘⠐⠎", "bleus"]
+  # endings between parentheses or after a slash
+    - ["⠁⠍⠊⠰⠦⠑⠴", "ami(e)"]
+    - ["⠅⠍⠠⠌⠰⠓", "km/h"]
+    - ["⠁⠍⠊⠰⠦⠑⠴⠰⠎", "ami(e)s"]
+    - ["⠩⠲⠞⠰⠦⠑⠎⠴", "client(es)"]
+    - ["⠉⠊⠞⠕⠽⠑⠝⠰⠦⠝⠴⠰⠎", "citoyen(ne)s"]
+    - ["⠑⠞⠠⠌⠳", "et/ou"]
+    - ["⠑⠞⠠⠌⠳⠂", "et/ou,"]
+  # "@" in an e-mail address
+    - ["⠰⠁⠜⠃⠲⠋⠗", "a@b.fr"]
+    - ["⠰⠝⠧⠙⠁⠤⠁⠉⠞⠊⠕⠝⠒⠌⠌⠐⠣⠁⠉⠞⠊⠕⠝⠐⠜", "nvda-action://<action>"]
+    - ["⠐⠣⠞⠁⠛⠐⠜", "<tag>"]
+    - ["⠰⠉⠕⠝⠞⠁⠉⠞⠜⠑⠭⠑⠍⠏⠇⠑⠲⠋⠗", "contact@exemple.fr"]
+  # "été" after an apostrophe
+    - ["⠇⠄⠶⠂", "l'été,"]
+    - ["⠇⠄⠶⠲", "l'été."]
+    - ["⠇⠄⠶⠴", "l'été)"]
+    - ["⠙⠄⠶⠖", "d'été!"]
