@@ -147,6 +147,7 @@ noback punctuation \xfff9 256a
 nofor space \xfffa 6a	letter followed by a digit, in back-translation
 sign \xfffb 256b	full stop inside an acronym
 noback letter \xfffc 12345678a	hyphen at the end of a word
+noback letter \xfff7 24-15-1345	uncontracted "ien" after a slash
 noback math \xfffd 12356	mathematical opening bracket
 noback math \xfffe 23456	mathematical closing bracket
 
@@ -2566,10 +2567,9 @@ word rêveurs		1235-126-46-234
 word rêveuse		1235-126-234-15
 word rêveuses		1235-126-234-156
 word rêveusement	1235-126-234-134
-# "riz" and "riez" have the same braille. The base value indicator is accepted in
-# back-translation, so that both words can be typed. Same for "coq" and "coque".
-noback word riz 1235-24-1356
-nofor word riz 56-1235-24-1356
+# Deviation from the CBFU, which writes "riz" like "riez" and "coq" like "coque".
+# The base value indicator distinguishes them in back-translation.
+word riz 56-1235-24-1356
 word rôle		1235-1456
 word rôles		1235-1456-234
 noback prfword route		1235-1256
@@ -4144,10 +4144,8 @@ word	bicoqs	56-12-24-14-135-12345-234
 word bq 12-12345
 word burqa 12-136-1235-12345-1
 word cinq 14-35-12345
-noback word	coq	14-135-12345
-nofor word	coq	56-14-135-12345
-noback word	coqs	14-135-12345-234
-nofor word	coqs	56-14-135-12345-234
+word	coq	56-14-135-12345
+word	coqs	56-14-135-12345-234
 nofor word eurêka 5-1235-126-13-1
 word faq 124-1-12345
 word iraq 24-1235-1-12345
@@ -4575,6 +4573,120 @@ word pl 56-1234-123
 word pts 56-1234-2345-234
 word vg 56-1236-1245
 
+# Deviation from the CBFU: "ien" is not contracted in the words that would be
+# read as another word followed by a full stop (parisien, paris.)
+noback word abyssinien 1-12-13456-2346-24-1345-24-15-1345
+noback word addisonien 1-145-145-24-234-135-1345-24-15-1345
+noback word alien 1-123-24-15-1345
+noback word amien 1-134-24-15-1345
+noback word aoûtien 1-135-156-2345-24-15-1345
+noback word aptien 1-1234-2345-24-15-1345
+noback word arien 1-1235-24-15-1345
+noback word arthurien 4-2345-125-136-1235-24-15-1345
+noback word augustinien 13-1245-136-234-2345-24-1345-24-15-1345
+noback word aurelien 13-1235-15-123-24-15-1345
+noback word australien 13-234-356-1-123-24-15-1345
+noback word avien 1-1236-24-15-1345
+noback word baconien 12-1-14-135-1345-24-15-1345
+noback word balzacien 12-1-123-1356-1-14-24-15-1345
+noback word beauvaisien 12-15-13-1236-34-234-24-15-1345
+noback word bergsonien 12-236-1245-234-135-1345-24-15-1345
+noback word bismarckien 12-24-234-134-4-14-13-24-15-1345
+noback word bolivarien 12-135-123-24-1236-1-1235-24-15-1345
+noback word bollywoodien 12-135-456-13456-2456-135-135-145-24-15-1345
+noback word bourbonien 12-12346-12-135-1345-24-15-1345
+noback word brownien 23-135-2456-1345-24-15-1345
+noback word brésilien 23-123456-234-24-123-24-15-1345
+noback word calvadosien 14-1-123-1236-1-145-135-234-24-15-1345
+noback word caméléonien 14-1-134-123456-123-123456-135-1345-24-15-1345
+noback word centralien 14-26-356-1-123-24-15-1345
+noback word christien 12356-1235-24-234-2345-24-15-1345
+noback word chérifien 12356-123456-1235-24-124-24-15-1345
+noback word cicéronien 14-24-14-123456-1235-135-1345-24-15-1345
+noback word colmarien 14-135-123-134-1-1235-24-15-1345
+noback word copernicien 14-135-1234-236-1345-24-14-24-15-1345
+noback word coulombien 14-1256-123-2456-12-24-15-1345
+noback word césarien 14-123456-234-1-1235-24-15-1345
+noback word damien 145-1-134-24-15-1345
+noback word danien 145-1-1345-24-15-1345
+noback word darwinien 145-4-2456-24-1345-24-15-1345
+noback word diagnosticien 145-24-1-2356-135-234-2345-24-14-24-15-1345
+noback word décathlonien 145-123456-14-1-2345-125-123-135-1345-24-15-1345
+noback word emilien 15-134-24-123-24-15-1345
+noback word francien 16-2-14-24-15-1345
+noback word freudien 16-5-145-24-15-1345
+noback word fréjusien 16-123456-245-136-234-24-15-1345
+noback word félicien 124-123456-123-24-14-24-15-1345
+noback word galoisien 1245-1-123-23456-234-24-15-1345
+noback word gordien 1245-56-145-24-15-1345
+noback word grassmannien 12456-1-234-234-134-2-1345-24-15-1345
+noback word gratien 12456-1-2345-24-15-1345
+noback word heideggerien 125-15-24-145-15-1245-1245-15-1235-24-15-1345
+noback word heptathlonien 125-15-1234-2345-1-2345-125-123-135-1345-24-15-1345
+noback word hertzien 125-236-2345-1356-24-15-1345
+noback word husserlien 125-136-2346-236-123-24-15-1345
+noback word ionien 24-135-1345-24-15-1345
+noback word irakien 24-1235-1-13-24-15-1345
+noback word iranien 24-1235-1-1345-24-15-1345
+noback word jacobien 245-1-14-135-12-24-15-1345
+noback word justinien 245-136-234-2345-24-1345-24-15-1345
+noback word kleinien 13-123-15-24-1345-24-15-1345
+noback word kolkhozien 13-135-123-13-125-135-1356-24-15-1345
+noback word languedocien 123-2-1245-136-15-145-135-14-24-15-1345
+noback word lipschitzien 123-24-1234-234-12356-24-2345-1356-24-15-1345
+noback word lorentzien 123-135-1235-26-2345-1356-24-15-1345
+noback word lucien 123-136-14-24-15-1345
+noback word malaisien 134-1-123-34-234-24-15-1345
+noback word malien 134-1-123-24-15-1345
+noback word marathonien 134-1-1235-1-2345-125-135-1345-24-15-1345
+noback word markovien 134-4-13-135-1236-24-15-1345
+noback word marxien 134-4-1346-24-15-1345
+noback word maxwellien 134-1-1346-2456-15-456-24-15-1345
+noback word meusien 134-5-234-24-15-1345
+noback word mongolien 134-346-1245-135-123-24-15-1345
+noback word napoléonien 1345-1-1234-135-123-123456-135-1345-24-15-1345
+noback word normalien 1345-56-134-1-123-24-15-1345
+noback word occitanien 135-14-14-24-2345-1-1345-24-15-1345
+noback word octavien 135-14-2345-1-1236-24-15-1345
+noback word océanien 135-14-123456-1-1345-24-15-1345
+noback word orwellien 135-1235-2456-15-456-24-15-1345
+noback word ouralien 1256-1235-1-123-24-15-1345
+noback word parisien 1234-1-1235-24-234-24-15-1345
+noback word pascalien 1234-1-234-14-1-123-24-15-1345
+noback word pasteurien 1234-1-234-2345-5-1235-24-15-1345
+noback word paulien 1234-13-123-24-15-1345
+noback word pentathlonien 1234-26-2345-1-2345-125-123-135-1345-24-15-1345
+noback word pharaonien 1234-125-1-1235-1-135-1345-24-15-1345
+noback word plasticien 1246-1-234-2345-24-14-24-15-1345
+noback word plutonien 1246-136-2345-135-1345-24-15-1345
+noback word portlandien 1234-56-2345-123-2-145-24-15-1345
+noback word pubien 1234-136-12-24-15-1345
+noback word pétrinien 1234-123456-356-24-1345-24-15-1345
+noback word qatarien 12345-1-2345-1-1235-24-15-1345
+noback word régalien 1235-123456-1245-1-123-24-15-1345
+noback word salvadorien 234-1-123-1236-1-145-135-1235-24-15-1345
+noback word saurien 234-13-1235-24-15-1345
+noback word schwarzien 234-12356-2456-4-1356-24-15-1345
+noback word sebastien 234-15-12-1-234-2345-24-15-1345
+noback word semi-marathonien 234-15-134-24-36-134-1-1235-1-2345-125-135-1345-24-15-1345
+noback word simonien 234-24-134-135-1345-24-15-1345
+noback word soudanien 234-1256-145-1-1345-24-15-1345
+noback word spinalien 234-1234-24-1345-1-123-24-15-1345
+noback word tatien 2345-1-2345-24-15-1345
+noback word tchadien 2345-12356-1-145-24-15-1345
+noback word trajien 356-1-245-24-15-1345
+noback word triathlonien 356-24-1-2345-125-123-135-1345-24-15-1345
+noback word tunisien 2345-136-1345-24-234-24-15-1345
+noback word tyrolien 2345-13456-1235-135-123-24-15-1345
+noback word urbien 136-1235-12-24-15-1345
+noback word vespasien 1236-15-234-1234-1-234-24-15-1345
+noback word victorien 1236-24-14-2345-135-1235-24-15-1345
+noback word vietnamien 1236-24-15-2345-1345-1-134-24-15-1345
+noback word végétalien 1236-123456-1245-123456-2345-1-123-24-15-1345
+noback word vénusien 1236-123456-1345-136-234-24-15-1345
+noback word énarquien 123456-1345-4-12345-24-15-1345
+noback word épiscopalien 123456-1234-24-234-14-135-1234-1-123-24-15-1345
+
 # Endings between parentheses inside a word: ami(e)s, étudiant(es)
 nofor always (e)s 56-236-15-356-56-234
 nofor always (e) 56-236-15-356
@@ -4960,6 +5072,12 @@ noback pass2 @6-6-236[@6] ?
 noback pass2 [@56]@56$l ?
 noback pass2 $l[@6]@45 ?
 noback pass2 $l[@6]@6$d ?
+# Deviation from the CBFU: a final "ien" is not contracted after a slash
+# (italien/italien), as its sign would be read as a full stop
+noback correct "/" #6=1*
+noback correct #6=1$s #6=0*
+noback correct #6=1["ien"]!$l "\xfff7"
+noback correct #6=1["ien"]~ "\xfff7"
 noback correct $l["-"]$s "\xfffc"
 noback pass2 @12345678a @36
 # The base value indicator comes before the capital sign
