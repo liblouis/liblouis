@@ -1371,6 +1371,19 @@ tests:
   # underscore in a file name or in an address
     - ["www.lexilogos.com/francais_langue_dictionnaires.htm", "⠰⠺⠺⠺⠲⠇⠑⠭⠊⠇⠕⠛⠕⠎⠲⠉⠕⠍⠌⠋⠗⠁⠝⠉⠁⠊⠎⠐⠤⠇⠁⠝⠛⠥⠑⠐⠤⠙⠊⠉⠞⠊⠕⠝⠝⠁⠊⠗⠑⠎⠲⠓⠞⠍"]
     - ["mon_fichier.txt", "⠰⠍⠕⠝⠐⠤⠋⠊⠉⠓⠊⠑⠗⠲⠞⠭⠞"]
+  # rare words and abbreviations
+    - ["adrien", "⠁⠹⠲"]
+    - ["fabien", "⠋⠁⠃⠲"]
+    - ["autrichien", "⠅⠴⠊⠷⠲"]
+    - ["semtex", "⠎⠜⠞⠑⠭"]
+    - ["tchernozioms", "⠞⠷⠦⠝⠕⠵⠊⠺⠎"]
+    - ["drag-queen", "⠹⠁⠛⠤⠟⠑⠢"]
+    - ["teneurmètre", "⠞⠑⠝⠨⠍⠮⠴⠑"]
+    - ["av.", "⠰⠁⠧⠲"]
+    - ["env.", "⠰⠑⠝⠧⠲"]
+    - ["10 ms", "⠠⠡⠼ ⠰⠍⠎"]
+    - ["5 kl", "⠠⠱ ⠰⠅⠇"]
+    - ["pl.", "⠰⠏⠇⠲"]
 
 table:
   language: fr
@@ -2864,3 +2877,16 @@ tests:
     - ["⠰⠨⠊⠝⠕⠥⠻⠑", "Inouïe"]
     - ["⠇⠄⠰⠊⠝⠕⠥⠻⠑", "l'inouïe"]
     - ["⠶⠰⠊⠝⠕⠥⠻⠑⠶", "«inouïe»"]
+  # rare words and abbreviations
+    - ["⠁⠹⠲", "adrien"]
+    - ["⠋⠁⠃⠲", "fabien"]
+    - ["⠅⠴⠊⠷⠲", "autrichien"]
+    - ["⠎⠜⠞⠑⠭", "semtex"]
+    - ["⠞⠷⠦⠝⠕⠵⠊⠺⠎", "tchernozioms"]
+    - ["⠹⠁⠛⠤⠟⠑⠢", "drag-queen"]
+    - ["⠞⠑⠝⠨⠍⠮⠴⠑", "teneurmètre"]
+    - ["⠰⠁⠧⠲", "av."]
+    - ["⠰⠑⠝⠧⠲", "env."]
+    - ["⠠⠡⠼ ⠰⠍⠎", "10 ms"]
+    - ["⠠⠱ ⠰⠅⠇", "5 kl"]
+    - ["⠰⠏⠇⠲", "pl."]
