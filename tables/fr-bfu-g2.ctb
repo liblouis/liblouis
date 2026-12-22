@@ -62,7 +62,7 @@ include fr-bfu-comp6.utb
 attribute con bcçdfghjklmnpqrstvwxzBCÇDFGHJKLMNPQRSTVWXZ
 attribute voy aeiouyéàèùâêîôûëïüœAEIOUYÉÀÈÙÂÊÄËÏÜŒ
 attribute bmp bmpBMP
-attribute apost '\x2018\x2019\xfff8
+attribute apost '\x2018\x2019
 
 # For back-translation: consonants and contractions starting with a consonant
 attribute conabr bcçdfghjklmnpqrstvwxzBCÇDFGHJKLMNPQRSTVWXZ⠘⠆⠷⠩⠒⠹⠶⠻⠸⠫⠖⠴
@@ -87,12 +87,12 @@ attribute urlPuncs :./
 
 letsign 56
 #multind 56-46 letsign begcaps
-noletsignafter '\x2018\x2019\xfff8
+noletsignafter '\x2018\x2019
 
 # Characters that join a word to another one
 attribute lowEnd ⠂⠆⠒⠲⠖⠴
 attribute lowStart ⠦⠶
-attribute joiner '\x2018\x2019\xfff8-
+attribute joiner '\x2018\x2019-
 hyphen - 36
 noback begcomp 56
 
@@ -142,8 +142,8 @@ comp6 Ï 46-12456
 comp6 Ü 46-1256
 
 # Substitution characters for some forward processing
-noback punctuation \xfff8 3	apostrophe between an elided capital and a capitalized word
 noback punctuation \xfff9 256a
+noback punctuation \xfff6 256c	before a proper noun
 nofor space \xfffa 6a	letter followed by a digit, in back-translation
 sign \xfffb 256b	full stop inside an acronym
 noback letter \xfffc 12345678a	hyphen at the end of a word
@@ -507,6 +507,7 @@ midword inkl 35-13-123
 noback midword ien 256
 nofor after conabr midword ien 256
 nofor midword ienn 256-1345
+nofor always qu 12345-136
 # "ien" is always contracted (rule 10). The general rule is forward only:
 # in the other direction a final 256 is most often a full stop, so the words
 # ending in "ien" have to be listed (see below).
@@ -4687,6 +4688,80 @@ noback word vénusien 1236-123456-1345-136-234-24-15-1345
 noback word énarquien 123456-1345-4-12345-24-15-1345
 noback word épiscopalien 123456-1234-24-234-14-135-1234-1-123-24-15-1345
 
+# Proper nouns with a letter that could be read as a contraction
+nofor word abdelkrim 1-12-145-15-123-13-1235-24-134
+nofor word aleksander 1-123-15-13-234-1-1345-145-15-1235
+nofor word aleksandra 1-123-15-13-234-1-1345-145-1235-1
+nofor word auckland 1-136-14-13-123-1-1345-145
+nofor word austerlitz 1-136-234-2345-15-1235-123-24-2345-1356
+nofor word aziz 1-1356-24-1356
+nofor word berlioz 12-15-1235-123-24-135-1356
+nofor word biarritz 12-24-1-1235-1235-24-2345-1356
+nofor word bruckner 12-1235-136-14-13-1345-15-1235
+nofor word chemnitz 14-125-15-134-1345-24-2345-1356
+nofor word delaware 145-15-123-1-2456-1-1235-15
+nofor word derek 145-15-1235-15-13
+nofor word eisenhower 15-24-234-15-1345-125-135-2456-15-1235
+nofor word falkland 124-1-123-13-123-1-1345-145
+nofor word faulkner 124-1-136-123-13-1345-15-1235
+nofor word franklin 124-1235-1-1345-13-123-24-1345
+nofor word frantz 124-1235-1-1345-2345-1356
+nofor word fritz 124-1235-24-2345-1356
+nofor word gaïa 1245-1-12456-1
+nofor word günther 1245-1256-1345-2345-125-15-1235
+nofor word halloween 125-1-123-123-135-2456-15-15-1345
+nofor word haüy 125-1-1256-13456
+nofor word hawaï 125-1-2456-1-12456
+nofor word hertz 125-15-1235-2345-1356
+nofor word hopkinson 125-135-1234-13-24-1345-234-135-1345
+nofor word howard 125-135-2456-1-1235-145
+nofor word isaïe 24-234-1-12456-15
+nofor word jürgen 245-1256-1235-1245-15-1345
+nofor word katowice 13-1-2345-135-2456-24-14-15
+nofor word klaus 13-123-1-136-234
+nofor word klee 13-123-15-15
+nofor word klimt 13-123-24-134-2345
+nofor word klondike 13-123-135-1345-145-24-13-15
+nofor word krebs 13-1235-15-12-234
+nofor word kremlin 13-1235-15-134-123-24-1345
+nofor word kristen 13-1235-24-234-2345-15-1345
+nofor word kristin 13-1235-24-234-2345-24-1345
+nofor word kristine 13-1235-24-234-2345-24-1345-15
+nofor word kristof 13-1235-24-234-2345-135-124
+nofor word leibnitz 123-15-24-12-1345-24-2345-1356
+nofor word lenz 123-15-1345-1356
+nofor word lorenz 123-135-1235-15-1345-1356
+nofor word louksor 123-135-136-13-234-135-1235
+nofor word loïc 123-135-12456-14
+nofor word lübeck 123-1256-12-15-14-13
+nofor word maïwen 134-1-12456-2456-15-1345
+nofor word maïwenn 134-1-12456-2456-15-1345-1345
+nofor word meknès 134-15-13-1345-2346-234
+nofor word mendeleïev 134-15-1345-145-15-123-15-12456-15-1236
+nofor word metz 134-15-2345-1356
+nofor word miklos 134-24-13-123-135-234
+nofor word müller 134-1256-123-123-15-1235
+nofor word münster 134-1256-1345-234-2345-15-1235
+nofor word ottawa 135-2345-2345-1-2456-1
+nofor word owen 135-2456-15-1345
+nofor word pouchkine 1234-135-136-14-125-13-24-1345-15
+nofor word ramuz 1235-1-134-136-1356
+nofor word retz 1235-15-2345-1356
+nofor word rodez 1235-135-145-15-1356
+nofor word saint-tropez 234-1-24-1345-2345-36-2345-1235-135-1234-15-1356
+nofor word saskatchewan 234-1-234-13-1-2345-14-125-15-2456-1-1345
+nofor word schwartz 234-14-125-2456-1-1235-2345-1356
+nofor word strejc 234-2345-1235-15-245-14
+nofor word suez 234-136-15-1356
+nofor word tachkent 2345-1-14-125-13-15-1345-2345
+nofor word tarek 2345-1-1235-15-13
+nofor word teichmüller 2345-15-24-14-125-134-1256-123-123-15-1235
+nofor word ushuaïa 136-234-125-136-1-12456-1
+nofor word vaduz 1236-1-145-136-1356
+nofor word viktor 1236-24-13-2345-135-1235
+nofor word viktoria 1236-24-13-2345-135-1235-24-1
+nofor word volkswagen 1236-135-123-13-234-2456-1-1245-15-1345
+
 # Endings between parentheses inside a word: ami(e)s, étudiant(es)
 nofor always (e)s 56-236-15-356-56-234
 nofor always (e) 56-236-15-356
@@ -4754,6 +4829,119 @@ word ( 56-236
 word ) 56-356
 
 
+# Rule 29: proper nouns are not contracted. A capitalized word that does not
+# start a sentence is considered as one, except the names of peoples.
+noback match - \xfff6 (Afghan|Africain|Albanais|Allemand|Américain|Anglais|Angolais|Antillais|Auvergnat)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Azerbaïdjanais|Bangladais|Berlinois|Birman|Bordelais|Bruxellois|Burundais|Béninois)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Camerounais|Catalan|Centrafricain|Chinois|Congolais|Costaricain|Cubain|Danois|Dominicain)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Espagnol|Finlandais|Finnois|Flamand|Français|Gabonais|Gallois|Gaulois|Genevois|Grenoblois)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Guyanais|Hollandais|Hongrois|Inuit|Irlandais|Iroquois|Islandais|Jamaïcain|Japonais|Kényan)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Latin|Libanais|Libyen|Lillois|Luxembourgeois|Lyonnais|Marocain|Marseillais|Martiniquais)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Mexicain|Milanais|Mongol|Montréalais|Monténégrin|Mozambicain|Nantais|Napolitain)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Nicaraguayen|Nigérian|Niçois|Normand|Néerlandais|Népalais|Occidental|Omanais|Oriental)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Ougandais|Pakistanais|Paraguayen|Polonais|Portoricain|Portugais|Provençal|Québécois)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Rennais|Roumain|Rwandais|Réunionnais|Savoyard|Soudanais|Strasbourgeois|Suédois|Sénégalais)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Taïwanais|Thaïlandais|Tibétain|Togolais|Toulousain|Uruguayen|Écossais)(s|e|es)?%[^_.$m] 256c
+noback match - \xfff6 (Acadien|Algérien|Alsacien|Arménien|Athénien|Australien|Autrichien|Bolivien|Bosnien)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Bourguignon|Brésilien|Calédonien|Cambodgien|Canadien|Chilien|Colombien|Coréen|Estonien)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Européen|Gambien|Gascon|Ghanéen|Guadeloupéen|Guinéen|Géorgien|Haïtien|Hondurien|Indien)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Indonésien|Irakien|Iranien|Israélien|Italien|Ivoirien|Jordanien|Koweïtien|Laotien|Letton)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Lituanien|Londonien|Macédonien|Malaisien|Malien|Mauricien|Mauritanien|Namibien|Nigérien)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Norvégien|Océanien|Palestinien|Panaméen|Parisien|Polynésien|Péruvien|Salvadorien|Saoudien)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Sicilien|Singapourien|Somalien|Syrien|Tahitien|Tanzanien|Tchadien|Tunisien|Ukrainien)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Vietnamien|Vénitien|Vénézuélien|Wallon|Zambien|Zimbabwéen|Égyptien|Équatorien|Érythréen)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Étasunien|Éthiopien)(s|ne|nes)?%[^_.$m] 256c
+noback match - \xfff6 (Arabe|Argentins|Asiatique|Aztèque|Basque|Belge|Berbère|Biélorusse|Bosniaque|Bretonne)s?%[^_.$m] 256c
+noback match - \xfff6 (Bretons|Britannique|Bulgare|Burkinabé|Celte|Croate|Florentins|Germains|Grec|Grecque)s?%[^_.$m] 256c
+noback match - \xfff6 (Guatémaltèque|Hurons|Hébreux|Inca|Juif|Juive|Kabyle|Khmer|Kurde|Lorrains|Malgache|Moldave)s?%[^_.$m] 256c
+noback match - \xfff6 (Philippins|Picards|Qatari|Romains|Russe|Sarde|Serbe|Slave|Slovaque|Slovène|Tchèque)s?%[^_.$m] 256c
+noback match - \xfff6 (Tchétchène|Touareg|Turc|Turque|Viking|Yéménite|Émirati)s?%[^_.$m] 256c
+noback nocont \xfff6
+noback correct $l$s[]$U$u "\xfff6"
+noback correct $d$s[]$U$u "\xfff6"
+noback correct ","$s[]$U$u "\xfff6"
+noback correct $l"'"[]$U$u "\xfff6"
+noback correct $l"-"[]$U$u "\xfff6"
+noback correct $l$s"("[]$U$u "\xfff6"
+noback correct ";"$s[]$U$u "\xfff6"
+noback correct $U"."$s[]$U$u "\xfff6"
+# Usual proper nouns that can't be mistaken, at the start of a sentence too
+noback correct "A"[]"frique"!$l "\xfff6"
+noback correct "A"[]"lgérie"!$l "\xfff6"
+noback correct "A"[]"llemagne"!$l "\xfff6"
+noback correct "A"[]"lpes"!$l "\xfff6"
+noback correct "A"[]"mérique"!$l "\xfff6"
+noback correct "A"[]"msterdam"!$l "\xfff6"
+noback correct "A"[]"ndorre"!$l "\xfff6"
+noback correct "A"[]"ngleterre"!$l "\xfff6"
+noback correct "A"[]"ntoine"!$l "\xfff6"
+noback correct "A"[]"sie"!$l "\xfff6"
+noback correct "A"[]"thènes"!$l "\xfff6"
+noback correct "A"[]"tlantique"!$l "\xfff6"
+noback correct "A"[]"ustralie"!$l "\xfff6"
+noback correct "A"[]"utriche"!$l "\xfff6"
+noback correct "B"[]"elgique"!$l "\xfff6"
+noback correct "B"[]"erlin"!$l "\xfff6"
+noback correct "B"[]"ordeaux"!$l "\xfff6"
+noback correct "B"[]"retagne"!$l "\xfff6"
+noback correct "B"[]"ruxelles"!$l "\xfff6"
+noback correct "C"[]"aroline"!$l "\xfff6"
+noback correct "C"[]"atherine"!$l "\xfff6"
+noback correct "C"[]"harles"!$l "\xfff6"
+noback correct "C"[]"hine"!$l "\xfff6"
+noback correct "C"[]"hristine"!$l "\xfff6"
+noback correct "C"[]"hristophe"!$l "\xfff6"
+noback correct "C"[]"orse"!$l "\xfff6"
+noback correct "E"[]"spagne"!$l "\xfff6"
+noback correct "E"[]"urope"!$l "\xfff6"
+noback correct "F"[]"rance"!$l "\xfff6"
+noback correct "F"[]"rançois"!$l "\xfff6"
+noback correct "F"[]"rançoise"!$l "\xfff6"
+noback correct "G"[]"enève"!$l "\xfff6"
+noback correct "G"[]"rèce"!$l "\xfff6"
+noback correct "G"[]"renoble"!$l "\xfff6"
+noback correct "I"[]"nde"!$l "\xfff6"
+noback correct "I"[]"rlande"!$l "\xfff6"
+noback correct "I"[]"sabelle"!$l "\xfff6"
+noback correct "I"[]"talie"!$l "\xfff6"
+noback correct "J"[]"acques"!$l "\xfff6"
+noback correct "J"[]"apon"!$l "\xfff6"
+noback correct "J"[]"ean"!$l "\xfff6"
+noback correct "J"[]"eanne"!$l "\xfff6"
+noback correct "L"[]"ille"!$l "\xfff6"
+noback correct "L"[]"ondres"!$l "\xfff6"
+noback correct "L"[]"ouis"!$l "\xfff6"
+noback correct "L"[]"yon"!$l "\xfff6"
+noback correct "M"[]"adrid"!$l "\xfff6"
+noback correct "M"[]"aroc"!$l "\xfff6"
+noback correct "M"[]"arseille"!$l "\xfff6"
+noback correct "M"[]"exique"!$l "\xfff6"
+noback correct "M"[]"onique"!$l "\xfff6"
+noback correct "M"[]"ontpellier"!$l "\xfff6"
+noback correct "M"[]"ontréal"!$l "\xfff6"
+noback correct "M"[]"oscou"!$l "\xfff6"
+noback correct "N"[]"antes"!$l "\xfff6"
+noback correct "N"[]"apoléon"!$l "\xfff6"
+noback correct "N"[]"icolas"!$l "\xfff6"
+noback correct "N"[]"ormandie"!$l "\xfff6"
+noback correct "O"[]"livier"!$l "\xfff6"
+noback correct "P"[]"aris"!$l "\xfff6"
+noback correct "P"[]"hilippe"!$l "\xfff6"
+noback correct "P"[]"ortugal"!$l "\xfff6"
+noback correct "P"[]"rovence"!$l "\xfff6"
+noback correct "Q"[]"uébec"!$l "\xfff6"
+noback correct "R"[]"ome"!$l "\xfff6"
+noback correct "R"[]"ussie"!$l "\xfff6"
+noback correct "S"[]"trasbourg"!$l "\xfff6"
+noback correct "S"[]"téphane"!$l "\xfff6"
+noback correct "S"[]"uisse"!$l "\xfff6"
+noback correct "T"[]"oulouse"!$l "\xfff6"
+noback correct "T"[]"unisie"!$l "\xfff6"
+noback correct "T"[]"urquie"!$l "\xfff6"
+noback correct "V"[]"incent"!$l "\xfff6"
+noback correct "W"[]"ashington"!$l "\xfff6"
+noback correct $l["\x2019"]$U$u "'\xfff6"
+
 # Some corrections after processing
 nofor pass3 [@36-134-356] @14-135-134-134-15-2345-2345-1235-15
 nofor correct "q"["u"]"."$l ?
@@ -4765,9 +4953,6 @@ nofor correct "QU"["U"] ?
 # The right single quotation mark is the preferred character for the
 # apostrophe, handle it as such between a letter and a letter, a digit or an
 # opening mark (aujourd’hui, l’«œuvre»)
-# In "L'Europe", the capitals are not a sequence
-noback correct $U["\x2019"]$U$u "\xfff8"
-noback correct $U["'"]$U$u "\xfff8"
 noback correct $l["\x2019"]$l "'"
 noback correct $l["\x2019"]$d "'"
 noback correct $l["\x2019"]"\x00ab" "'"
@@ -4784,6 +4969,13 @@ nofor correct $l["„"]"(" ?
 # Lowercase letter followed by an uppercase one
 noback correct $l$u[]$U$l "\xfffb"
 noback pass2 @256b ?
+# no base value indicator with a proper noun
+noback pass2 [@56]$l@3-256c ?
+noback pass2 [@56]@46$l@3-256c ?
+noback pass2 [@46-56]$l@3-256c @46
+noback pass2 [@56]@46$l@256c ?
+noback pass2 [@46-56]$l@256c @46
+noback pass2 @256c ?
 
 # Mathematical expressions
 
