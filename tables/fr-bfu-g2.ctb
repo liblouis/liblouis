@@ -78,6 +78,8 @@ attribute bvoyy ⠼⠡⠣⠩⠹⠱⠫⠻⠳⠪⠲⠌⠂⠔
 # Both previous classes together, to make some rules simpler
 attribute bvoyyy aeiouyéàèùAEIOUYÉÀÈÙœŒ⠈⠅⠜⠢⠦⠐⠨⠵⠠⠾⠺⠬⠰⠸⠼⠡⠣⠩⠹⠱⠫⠻⠳⠪⠲⠌⠂⠔
 
+# For back-translation: letters with the same dots as a contraction
+attribute litabr ⠍⠟⠅⠭⠵⠺⠡⠣⠩⠹⠱⠫⠻⠳⠪⠯⠷⠮⠾
 # For back-translation: used to know whether we are in a mathematical expression
 attribute frmath ⠬⠼⠡⠣⠩⠹⠱⠫⠻⠳⠪⠂⠆⠒⠲⠖⠶⠦⠔⠴⠤⠄⠐⠠⠌⠘⠷⠾⠜⠃⠨⠈
 attribute puncEnd ⠂,;:.?!")]}
@@ -4622,15 +4624,81 @@ noback pass3 %apost!@56 #3=0*
 noback pass3 #3=1@36[@56] ?
 noback pass3 #3=1@6-256 @256-6
 
-nofor pass4 `@56!$s #2=1*
-nofor pass4 $s@56!$s #2=1*
+# The indicator before a question mark that follows a space
+nofor pass4 `[@56-26] @26b#2=0#5=0
+nofor pass4 $s[@56-26] @26b#2=0#5=0
+# In a word that starts with the base value indicator, the signs are letters
+# (rule 18), except the digits. Not in a word such as "n-uplet", where the
+# indicator only applies to the first letter.
+nofor pass4 `@56$l@36 #2=1#5=0*
+nofor pass4 `@56-46$l@36 #2=1#5=0*
+nofor pass4 `@56-46-46$l@36 #2=1#5=0*
+nofor pass4 $s@56$l@36 #2=1#5=0*
+nofor pass4 $s@56-46$l@36 #2=1#5=0*
+nofor pass4 $s@56-46-46$l@36 #2=1#5=0*
+nofor pass4 @3@56$l@36 #2=1#5=0*
+nofor pass4 @3@56-46$l@36 #2=1#5=0*
+nofor pass4 @3@56-46-46$l@36 #2=1#5=0*
+nofor pass4 %lowStart@56$l@36 #2=1#5=0*
+nofor pass4 %lowStart@56-46$l@36 #2=1#5=0*
+nofor pass4 %lowStart@56-46-46$l@36 #2=1#5=0*
+nofor pass4 `[@56]%litabr ?#2=1#5=1#3=0
+nofor pass4 `[@56]@46%litabr ?#2=1#5=1#3=0
+nofor pass4 `[@56]@46-46%litabr ?#2=1#5=1#3=0
+nofor pass4 $s[@56]%litabr ?#2=1#5=1#3=0
+nofor pass4 $s[@56]@46%litabr ?#2=1#5=1#3=0
+nofor pass4 $s[@56]@46-46%litabr ?#2=1#5=1#3=0
+nofor pass4 @3[@56]%litabr ?#2=1#5=1#3=0
+nofor pass4 @3[@56]@46%litabr ?#2=1#5=1#3=0
+nofor pass4 @3[@56]@46-46%litabr ?#2=1#5=1#3=0
+nofor pass4 `@56!$s #2=1#5=1#3=0*
+nofor pass4 $s@56!$s #2=1#5=1#3=0*
+nofor pass4 @3@56!$s #2=1#5=1#3=0*
+nofor pass4 %lowStart@56%litabr #2=1*
+nofor pass4 %lowStart@56-46%litabr #2=1*
+nofor pass4 %lowStart@56!$s #2=1#5=1#3=0*
 nofor pass4 %apost@56!$s #2=1*
 nofor pass4 [@256-56]!$s @256b#2=1
-nofor pass4 $s #2=0*
+nofor pass4 $s #2=0#5=0*
 
 nofor pass4 @25-34-34 @25a-34a-34a
 nofor pass4 #2=1[@256] @256b
 # 345 is "@" and not "em" in a word that starts with the base value indicator
+nofor pass4 #5=1@6 #3=1*
+nofor pass4 #5=1@5-126 *
+nofor pass4 #5=1#3=1@16 *
+nofor pass4 #5=1#3=1@126 *
+nofor pass4 #5=1#3=1@146 *
+nofor pass4 #5=1#3=1@1456 *
+nofor pass4 #5=1#3=1@156 *
+nofor pass4 #5=1#3=1@1246 *
+nofor pass4 #5=1#3=1@12456 *
+nofor pass4 #5=1#3=1@1256 *
+nofor pass4 #5=1#3=1@246 *
+nofor pass4 #5=1#3=1@3456 *
+nofor pass4 #5=1[@134] @134b#3=0
+nofor pass4 #5=1[@12345] @12345b#3=0
+nofor pass4 #5=1[@13] @13b#3=0
+nofor pass4 #5=1[@1346] @1346b#3=0
+nofor pass4 #5=1[@1356] @1356b#3=0
+nofor pass4 #5=1[@2456] @2456b#3=0
+nofor pass4 #5=1[@16] @16b#3=0
+nofor pass4 #5=1[@126] @126b#3=0
+nofor pass4 #5=1[@146] @146b#3=0
+nofor pass4 #5=1[@1456] @1456b#3=0
+nofor pass4 #5=1[@156] @156b#3=0
+nofor pass4 #5=1[@1246] @1246b#3=0
+nofor pass4 #5=1[@12456] @12456b#3=0
+nofor pass4 #5=1[@1256] @1256b#3=0
+nofor pass4 #5=1[@246] @246b#3=0
+nofor pass4 #5=1[@12346] @12346b#3=0
+nofor pass4 #5=1[@12356] @12356b#3=0
+nofor pass4 #5=1[@2346] @2346b#3=0
+nofor pass4 #5=1[@23456] @23456b#3=0
+nofor pass4 #5=1$l #3=0*
+nofor pass4 #5=1[@26] @26b
+nofor pass4 #5=1[@34] @34b
+nofor pass4 #5=1[@5-36] @36b
 nofor pass4 #2=1@5-345 *
 nofor pass4 #2=1[@345] @3458
 nofor pass4 #2=1$lmp[@36] @36a-36a
@@ -4642,6 +4710,28 @@ nofor correct "\xfffb" "."
 nofor context @25a-34a-34a "://"
 nofor context @36a-36a "-"
 nofor context @3458 "@"
+nofor always ? 26b
+nofor always / 34b
+nofor always _ 36b
+nofor always m 134b
+nofor always q 12345b
+nofor always k 13b
+nofor always x 1346b
+nofor always z 1356b
+nofor always w 2456b
+nofor always â 16b
+nofor always ê 126b
+nofor always î 146b
+nofor always ô 1456b
+nofor always û 156b
+nofor always ë 1246b
+nofor always ï 12456b
+nofor always ü 1256b
+nofor always œ 246b
+nofor always ç 12346b
+nofor always à 12356b
+nofor always è 2346b
+nofor always ù 23456b
 nofor correct "\s\xfffb\xfffb\s" ?
 # End of acronyms
 
