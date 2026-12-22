@@ -15,7 +15,7 @@
 #-author: Michel Such <michel.such@free.fr>
 #
 #-license: LGPLv2.1
-#-updated: 2018-05-16
+#-updated: 2026-12-22
 
 # liblouis: French Grade 2 Table
 
@@ -44,6 +44,12 @@
 # -----------------------------------------------------------------
 
 sign „ 56
+
+# CBFU signs that the included tables define differently
+noback math \x00D7 6-35	multiplication sign
+noback sign ¼ 6-16-34-1456
+noback sign ½ 6-16-34-126
+noback sign ¾ 6-146-34-1456
 
 include fr-bfu-comp6.utb
 
@@ -4472,6 +4478,7 @@ word \x00bb 56-2356
 
 word / 6-34
 word * 6-35
+nofor always * 6-35
 noback always -\s 56-36-0
 word - 56-36
 word ? 56-26
@@ -4608,6 +4615,9 @@ nofor context @3568 "}"
 nofor context @6-2368-6-6-2368 "({"
 nofor context @6-6-2368-6-2368 "{("
 
+# After a digit, the multiplication sign is written like the asterisk
+noback correct $d["\x00D7"] "*"
+
 # Mathematical brackets, forward
 noback correct `["["]$dmp "`\xfffd"
 noback correct $s["["]$dmp "`\xfffd"
@@ -4682,6 +4692,18 @@ nofor correct "\s\\8/\s" ?
 nofor pass3 @6$d[]@1 @56
 nofor pass3 @6$d[]@15 @56
 nofor pass3 $d@0[]$d @0-8-0
+
+# After an operator, a letter that looks like a digit needs the base value indicator
+attribute mathop +=
+noback after mathop always â 56-16
+noback after mathop always ê 56-126
+noback after mathop always î 56-146
+noback after mathop always ô 56-1456
+noback after mathop always û 56-156
+noback after mathop always ë 56-1246
+noback after mathop always ï 56-12456
+noback after mathop always ü 56-1256
+noback after mathop always œ 56-246
 
 # Remove some dots 56 or 6, forward
 noback pass2 @6$d[@56]$l ?
