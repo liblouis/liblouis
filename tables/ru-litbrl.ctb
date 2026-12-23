@@ -753,7 +753,7 @@ nofor context #4=2@246 "Э"
 nofor context #4=2@1256 "Ю"
 nofor context #4=2@1246 "Я"
 
-nofor context !#4=0[!%uppercyrillic] *#4=0
+nofor context !#4=0[]!%uppercyrillic #4=0
 
 # Latin letters
 # #5: 0 = off / 1 = lowercase Latin / 2 = one uppercase Latin letter /
@@ -853,11 +853,11 @@ nofor context #5=3@345 "\x00c4"
 nofor context #5=3@246 "\x00d6"
 nofor context #5=3@1256 "\x00dc"
 
-nofor context #5=3[!%upperlatin] *#5=0
+nofor context #5=3[]!%upperlatin #5=0
 
 attribute allowLatinMode ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\x00c4\x00d6\x00dc\x00e4\x00f6\x00fc'&`
 nofor context !#5=0@0 "\s"#5=0
-nofor context !#5=0[!%allowLatinMode] *#5=0
+nofor context !#5=0[]!%allowLatinMode #5=0
 
 # Greek letters (lowercase only)
 nofor context [@56] #6=1			# Input a lowercase Greek letter
@@ -886,7 +886,7 @@ nofor context #6=1@124 "\x03C6"
 nofor context #6=1@14 "\x03C7"
 nofor context #6=1@13456 "\x03C8"
 nofor context #6=1@2456 "\x03C9"
-nofor context #6=1[!%lowergreek] *#6=0
+nofor context #6=1[]!%lowergreek #6=0
 
 include braille-patterns.cti
 include IPA-unicode-range.uti
