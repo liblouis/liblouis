@@ -1,0 +1,261 @@
+# liblouis: German Grade 2 Braille, back-translation
+#
+# GENERATED FILE, do not edit. It is made by extra/generate-de-g2-back, see
+# the README there for the method and the sources.
+#
+#  Copyright (C) 2026 basilp
+#
+#  This file is part of liblouis.
+#
+#  liblouis is free software: you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as
+#  published by the Free Software Foundation, either version 2.1 of the
+#  License, or (at your option) any later version.
+#
+#  liblouis is distributed in the hope that it will be useful, but
+#  WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+#  Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public
+#  License along with liblouis. If not, see
+#  <http://www.gnu.org/licenses/>.
+#
+#-------------------------------------------------------------------------------
+#
+# Every rule here is "nofor", so forward translation is not affected. This
+# file has to be included before the others: among rules of the same length the
+# first one wins.
+
+# Closing punctuation has the same cells as some contractions. It is a postpunc
+# here so that liblouis still sees the end of the word before it.
+nofor postpunc , 2
+nofor postpunc . 3
+nofor postpunc : 25
+nofor postpunc ; 23
+nofor postpunc ? 26
+nofor postpunc ! 235
+nofor postpunc \x0022 356
+nofor postpunc \x0022 236
+nofor postpunc ) 2356
+nofor postpunc )) 2356-2356
+
+# After a number, dot 6 comes before the punctuation
+nofor endnum ) 6d-2356
+nofor endnum ! 6-235
+nofor endnum ? 6-26
+nofor endnum : 6-25
+nofor endnum \x0022 6d-356
+nofor midword ( 6d-2356
+nofor endnum ] 6-6d-2356
+
+# A word also ends before a dash, a slash, a star, brackets and inner quotation
+# marks, but dot 6 is an apostrophe and so a letter, and a slash has letters
+# after it. Virtual dot "d", which only exists between pass2 and the main
+# pass, marks them. A hyphen rule always ends a word.
+nofor pass2 @6-36 @36d
+nofor hyphen \x2013 36d
+nofor before space midendword \s\x2013 36d
+nofor endword \s\x2013, 36d-2
+nofor endword \s\x2013. 36d-3
+nofor endword \s\x2013: 36d-25
+nofor endword \s\x2013; 36d-23
+nofor endword \s\x2013? 36d-26
+nofor endword \s\x2013! 36d-235
+nofor pass2 @5-2 @2d
+nofor midnum / 2d
+nofor endnum / 2d
+nofor hyphen / 2d
+nofor pass2 @6-35 @35d
+nofor pass2 @6-35-35-0 @35d-35-0
+nofor pass2 @6-35-35~ @35d-35
+nofor pass2 @6-35-35 @35d-35d
+nofor pass2 @6-35-35-35 @35d-35d-35d
+nofor pass2 @6-35-35-1345-14 @35d-35-1345-14
+nofor hyphen * 35d
+nofor pass2 @6-25-35 @25d-35
+nofor hyphen : 25d
+nofor pass2 @6-2356 @6d-2356
+nofor pass2 @6-356 @6d-356
+nofor pass2 @6-236 @6d-236
+nofor postpunc ] 6d-2356
+nofor always [ 6d-2356
+nofor always \x2019 6d-356
+nofor always \x2018 6d-236
+nofor pass2 @6-0 @6d-0
+nofor pass2 @6~ @6d
+nofor always ' 6d
+# an opening mark before one of these, not "mehr" or "ihm"
+nofor pass2 `@2356-6-35 @2356d-35d
+nofor pass2 @0-2356-6-35 @0-2356d-35d
+nofor pass2 `@2356-6-35-35 @2356d-35d-35d
+nofor pass2 @0-2356-6-35-35 @0-2356d-35d-35d
+nofor pass2 `@2356-6-35-35-35 @2356d-35d-35d-35d
+nofor pass2 @0-2356-6-35-35-35 @0-2356d-35d-35d-35d
+nofor pass2 `@2356-6-35-35-35-35 @2356d-35d-35d-35d-35d
+nofor pass2 @0-2356-6-35-35-35-35 @0-2356d-35d-35d-35d-35d
+nofor pass2 `@2356-6-236 @2356d-6d-236
+nofor pass2 @0-2356-6-236 @0-2356d-6d-236
+nofor pass2 `@2356-3-3-3-2356 @2356d-3-3-3-2356
+nofor pass2 @0-2356-3-3-3-2356 @0-2356d-3-3-3-2356
+nofor pass2 `@236-6-35 @236d-35d
+nofor pass2 @0-236-6-35 @0-236d-35d
+nofor pass2 `@236-6-236 @236d-6d-236
+nofor pass2 @0-236-6-236 @0-236d-6d-236
+nofor always ( 2356d
+nofor always \x0022 236d
+
+# A single capital can have dot 6 before the sign (Plan B), then it is not a
+# contraction ("bei"). \x2505 is taken out again, see below.
+nofor pass2 @6-45 @6c-45
+nofor sign \x2505 6c
+nofor word A 6c-45-1
+nofor word B 6c-45-12
+nofor word D 6c-45-145
+nofor word E 6c-45-15
+nofor word F 6c-45-124
+nofor word G 6c-45-1245
+nofor word H 6c-45-125
+nofor word I 6c-45-24
+nofor word J 6c-45-245
+nofor word K 6c-45-13
+nofor word L 6c-45-123
+nofor word M 6c-45-134
+nofor word N 6c-45-1345
+nofor word O 6c-45-135
+nofor word P 6c-45-1234
+nofor word R 6c-45-1235
+nofor word S 6c-45-234
+nofor word T 6c-45-2345
+nofor word U 6c-45-136
+nofor word V 6c-45-1236
+nofor word W 6c-45-2456
+nofor word Z 6c-45-1356
+nofor word Ä 6c-45-345
+nofor word Ö 6c-45-246
+nofor word Ü 6c-45-1256
+
+# These letters always have dot 6, as their cells are contractions
+nofor always c 6-14
+nofor always q 6-12345
+nofor always x 6-1346
+nofor always y 6-13456
+nofor midendword é 4-15
+nofor endword 's 6-234
+nofor word ich's 3456-6-234
+
+# Numbers. The number sign has the same cells as "ich". It is taken for "ich"
+# after a letter, so mark the cell before it where it can only be a number.
+# Virtual dots "b" and "c" only exist between pass2 and the main pass.
+
+# § and "dies" (§ 2)
+nofor pass2 @346-3456 @346b-3456
+nofor pass2 @346-346-3456 @346b-346b-3456
+nofor joinnum § 346b
+nofor joinnum §§ 346b-346b
+nofor always § 346b
+# colon in times (12:30)
+nofor pass2 @4-25 @4-25b
+nofor midnum : 4-25b
+nofor always \x00F7 4-25b
+# hyphen and "ver" (Seite 3-5), but not minus or dash
+nofor pass2 @36-3456 @36c-3456
+nofor hyphen - 36c
+nofor pass2 @4-36-3456 @4-36-3456
+nofor pass2 @6-36-3456 @6-36-3456
+nofor begnum - 4-36
+nofor begnum (- 2356-4-36
+# letter and number (A4): \x2505 separates them and is then taken out
+nofor sign \x2505 6b
+nofor correct "\x2505" ?
+nofor pass2 @6-3456 @6b-3456
+nofor pass2 @6-1-3456 @6-1-6b-3456
+nofor pass2 @6-12-3456 @6-12-6b-3456
+nofor pass2 @6-14-3456 @6-14-6b-3456
+nofor pass2 @6-145-3456 @6-145-6b-3456
+nofor pass2 @6-15-3456 @6-15-6b-3456
+nofor pass2 @6-124-3456 @6-124-6b-3456
+nofor pass2 @6-1245-3456 @6-1245-6b-3456
+nofor pass2 @6-125-3456 @6-125-6b-3456
+nofor pass2 @6-24-3456 @6-24-6b-3456
+nofor pass2 @6-245-3456 @6-245-6b-3456
+nofor pass2 @6-13-3456 @6-13-6b-3456
+nofor pass2 @6-123-3456 @6-123-6b-3456
+nofor pass2 @6-134-3456 @6-134-6b-3456
+nofor pass2 @6-1345-3456 @6-1345-6b-3456
+nofor pass2 @6-135-3456 @6-135-6b-3456
+nofor pass2 @6-1234-3456 @6-1234-6b-3456
+nofor pass2 @6-12345-3456 @6-12345-6b-3456
+nofor pass2 @6-1235-3456 @6-1235-6b-3456
+nofor pass2 @6-234-3456 @6-234-6b-3456
+nofor pass2 @6-2345-3456 @6-2345-6b-3456
+nofor pass2 @6-136-3456 @6-136-6b-3456
+nofor pass2 @6-1236-3456 @6-1236-6b-3456
+nofor pass2 @6-2456-3456 @6-2456-6b-3456
+nofor pass2 @6-1346-3456 @6-1346-6b-3456
+nofor pass2 @6-13456-3456 @6-13456-6b-3456
+nofor pass2 @6-1356-3456 @6-1356-6b-3456
+
+# Some words and abbreviations that are read as something else
+nofor word man- 134-235-36
+nofor word in) 35-2356
+nofor midendword in) 35-2356
+nofor word oder) 135-2356
+nofor word sein) 246-2356
+nofor midendword o) 135-2356
+nofor midendword ö) 246-2356
+nofor endword an- 235-36
+nofor after space word an- 235-36
+nofor word auch: 34-25
+nofor word auch; 34-23
+nofor midendword achm 56-134
+nofor begword (ver 2356-36
+nofor begword \x0022ver 236-36
+nofor begword (\x0022ver 2356-236-36
+nofor begword \x0022(ver 236-2356-36
+nofor always ([ 2356-6d-2356
+nofor word mehr] 2356-6d-2356
+nofor always [.\s.\s. 6d-2356-3-3-3
+nofor always [ver 6d-2356-36
+nofor always ([ver 2356-6d-2356-36
+# after a slash these are words, not punctuation (und/im)
+nofor endword /an 2d-235
+nofor endword /des 2d-3
+nofor endword /ihm 2d-236
+nofor endword /im 2d-36
+nofor endword /mehr 2d-2356
+nofor endword /vor 2d-26
+nofor endword /war 2d-356
+nofor endword /was 2d-2
+nofor after space word vor? 26-26
+nofor pass2 @1345-1235-3-0-3456 @1345-1235-3b-0-3456
+nofor pass2 @1345-1235-3-3456 @1345-1235-3b-3456
+nofor pass2 @1345-1235-3456-3 @1345-1235-3b-3456
+nofor always nr. 1345-1235-3b
+# "2x", not "2mm"
+nofor always x 1346b
+nofor pass2 @3456-1-1346 @3456-1-1346b
+nofor pass2 @3456-12-1346 @3456-12-1346b
+nofor pass2 @3456-14-1346 @3456-14-1346b
+nofor pass2 @3456-145-1346 @3456-145-1346b
+nofor pass2 @3456-15-1346 @3456-15-1346b
+nofor pass2 @3456-124-1346 @3456-124-1346b
+nofor pass2 @3456-1245-1346 @3456-1245-1346b
+nofor pass2 @3456-125-1346 @3456-125-1346b
+nofor pass2 @3456-24-1346 @3456-24-1346b
+nofor pass2 @3456-245-1346 @3456-245-1346b
+nofor word z.\sb. 1356-3-0-12-3
+nofor word d.\sh. 145-3-0-125-3
+nofor word u.\sa. 136-3-0-1-3
+nofor word z.\st. 1356-3-0-2345-3
+nofor word u.\su. 136-3-0-136-3
+nofor word v.\schr. 1236-3-0-1456-1235-3
+nofor word n.\schr. 1345-3-0-1456-1235-3
+# the same with capitals, for de-g2-detailed.ctb
+nofor word z.\sB. 1356-3-0-45-12-3
+nofor word z.\sT. 1356-3-0-45-2345-3
+nofor word u.\sU. 136-3-0-45-136-3
+nofor word v.\sChr. 1236-3-0-46-1456-1235-3
+nofor word n.\sChr. 1345-3-0-46-1456-1235-3
+# "Dr." is far more common than "dir." at the end of a sentence
+nofor word Dr. 46-145-1235-3

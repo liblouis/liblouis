@@ -1,0 +1,133 @@
+# Backward tests for German contracted braille with indication of capitals
+#
+# Copying and distribution of this file, with or without modification,
+# are permitted in any medium without royalty provided the copyright
+# notice and this notice are preserved. This file is offered as-is,
+# without any warranty.
+#
+# The braille is what the forward table gives, except in the sentence from
+# issue 2192.
+
+display: unicode.dis
+table:
+  language: de
+  grade: 2
+  variant: detailed
+  __assert-match: de-g2-detailed.ctb
+flags: {testmode: backward}
+tests:
+# sentence with capitals
+- - "⠨⠼⠀⠯⠾⠶⠑⠀⠙⠗⠀⠛⠻⠝⠂⠀⠙⠝⠀⠼⠀⠺⠩⠠⠮⠂⠀⠺⠀⠙⠥⠀⠍⠗⠀⠓⠗⠂⠡⠀⠎⠛⠉⠀⠹⠑⠾⠂⠀⠙⠁⠠⠮⠀⠙⠬⠚⠉⠘⠉⠀⠬⠀⠨⠛⠨⠸⠾⠉⠀⠎⠙⠂⠀⠬⠀⠛⠹⠀⠑⠀⠨⠅⠔⠙⠻⠝⠀⠔⠀⠑⠀⠨⠞⠁⠛⠀⠓⠔⠫⠀⠇⠃⠉⠂"
+  - "Ich gestehe dir gern, denn ich weiß, was du mir hierauf sagen möchtest, daß diejenigen die Glücklichsten sind, die gleich den Kindern in den Tag hinein leben,"
+# capitals
+- ["⠨⠗⠀⠨⠍⠖⠝", "Der Mann"]
+- ["⠨⠗⠉⠞⠉⠵⠇⠥", "Rentenzahlung"]
+- ["⠨⠋⠥⠞⠞⠻⠍⠞", "Futtermittel"]
+- ["⠨⠤⠀⠨⠓⠡⠎", "Im Haus"]
+- ["⠨⠦⠂⠀⠶⠄⠀⠨⠢", "Ihm, mehr. Vor"]
+- ["⠨⠳⠤⠨⠼", "Über-Ich"]
+- ["⠘⠥⠎⠁", "USA"]
+# a single capital with dot 6 before the sign
+- ["⠠⠘⠁⠀⠥⠀⠠⠘⠕", "A und O"]
+- ["⠨⠏⠇⠁⠝⠀⠠⠘⠃", "Plan B"]
+# closing punctuation has the same cells as some contractions
+- ["⠶⠙⠗⠶⠀⠊⠹⠖", "(dir) ich!"]
+- ["⠦⠨⠺⠻⠀⠴⠀⠙⠢⠴⠀⠎⠛⠦⠀⠻⠄", "\"Wer war das?\" sagte er."]
+- ["⠨⠊⠹⠂⠀⠊⠹⠆⠀⠊⠹⠒⠀⠊⠹⠢⠀⠊⠹⠖", "Ich, ich; ich: ich? ich!"]
+- ["⠶⠄⠀⠦⠄⠀⠢⠢⠀⠌⠒⠀⠌⠆", "mehr. ihm. vor? auch: auch;"]
+- ["⠎⠕⠝⠾⠖⠀⠍⠕⠞⠕⠗⠢⠀⠙⠕⠅⠞⠕⠗⠢", "sonst! motor? doktor?"]
+- ["⠶⠤⠍⠥⠞⠸⠶⠀⠶⠨⠥⠇⠍⠶", "(vermutlich) (Ulm)"]
+- ["⠨⠦⠂⠀⠷⠀⠨⠍⠖⠝⠀⠶⠥⠀⠶⠶⠄", "Ihm, dem Mann (und mehr)."]
+# hyphen and apostrophe
+- ["⠂⠡⠤⠀⠥⠀⠁⠃⠇⠁⠙⠉", "auf- und abladen"]
+- ["⠊⠍⠤⠀⠥⠀⠭⠏⠢⠦", "im- und exporte"]
+- ["⠳⠤⠼", "über-ich"]
+- ["⠛⠃⠠⠎", "gibt's"]
+- ["⠼⠠⠎", "ich's"]
+# short words next to a dash, a slash and brackets
+- ["⠼⠠⠤⠀⠏", "ich – so"]
+- ["⠝⠠⠤", "nicht –"]
+- ["⠬⠠⠤⠂⠀⠣", "die –, wie"]
+- ["⠾⠠⠤⠀⠏", "ist – so"]
+- ["⠥⠑⠠⠤⠀⠏", "wurde – so"]
+- ["⠨⠵⠞⠠⠤", "Zeit –"]
+- ["⠥⠠⠤⠄", "und –."]
+- ["⠗⠠⠤⠙", "der–das"]
+- ["⠛⠳⠠⠤⠀⠏", "gegenüber – so"]
+- ["⠗⠐⠂⠬", "der/die"]
+- ["⠥⠐⠂⠕", "und/oder"]
+- ["⠖⠐⠂⠤", "an/im"]
+- ["⠠⠶⠗⠠⠶⠀⠠⠶⠏⠠⠶", "[der] [so]"]
+- ["⠗⠀⠠⠦⠬⠠⠦⠀⠏", "der ‘die‘ so"]
+- ["⠶⠔⠶⠀⠶⠕⠶⠀⠶⠪⠶⠀⠶⠨⠃⠻⠇⠔⠶", "(in) (oder) (sein) (Berlin)"]
+- ["⠶⠠⠔⠶⠀⠶⠠⠔⠔⠶⠀⠶", "(*) (**) mehr"]
+- ["⠶⠠⠦⠏⠠⠦⠶", "(‘so‘)"]
+- ["⠓⠣⠦⠠⠔⠀⠶⠏⠶⠠⠔", "heute* (so)*"]
+- ["⠗⠠⠔", "der*"]
+# words with a star or a colon inside
+- ["⠨⠃⠳⠗⠛⠻⠠⠔⠔⠝⠉", "Bürger*innen"]
+- ["⠨⠇⠶⠗⠻⠠⠔⠔", "Lehrer*in"]
+- ["⠨⠃⠳⠗⠛⠻⠠⠒⠔⠝⠉", "Bürger:innen"]
+# closing “ has the cells of "te" in the forward table
+- ["⠦⠗⠦⠀⠏", "\"der\" so"]
+- ["⠦⠾⠦⠂⠀⠏", "\"ist\", so"]
+- ["⠦⠂⠓⠉⠦⠄", "\"haben\"."]
+- ["⠦⠪⠢⠦", "\"sein?\""]
+- ["⠦⠥⠖⠦", "\"und!\""]
+- ["⠓⠑⠂⠀⠂⠎⠦⠄⠀⠍⠰⠦", "hatte, sollte. machte"]
+# section sign, not "dies"
+- ["⠬⠼⠃", "§ 2"]
+- ["⠬⠼⠉⠚", "§ 30"]
+- ["⠬⠬⠼⠉⠤⠼⠑", "§§ 3-5"]
+- ["⠬⠼⠉⠀⠨⠁⠃⠎⠄⠀⠼⠉", "§ 3 Abs. 3"]
+- ["⠙⠬⠎⠀⠾⠀⠬⠼⠑⠄", "dies ist § 5."]
+# numbers: the cells of 3 are also "en"
+- ["⠼⠉", "3"]
+- ["⠼⠉⠚", "30"]
+- ["⠼⠉⠉", "33"]
+- ["⠼⠁⠃⠄⠉⠚", "12.30"]
+- ["⠼⠁⠃⠈⠒⠉⠚⠀⠨⠥⠓⠗", "12:30 Uhr"]
+- ["⠼⠉⠂⠑", "3,5"]
+- ["⠼⠁⠄⠃⠉⠙⠂⠑⠋", "1.234,56"]
+- ["⠁⠍⠀⠼⠉⠄⠀⠼⠉⠄⠀⠼⠃⠚⠚⠉", "am 3. 3. 2003"]
+- ["⠶⠼⠉⠠⠶", "(3)"]
+- ["⠼⠉⠠⠖", "3!"]
+- ["⠼⠉⠤⠍⠁⠇", "3-mal"]
+- ["⠼⠉⠚⠻", "30er"]
+- ["⠨⠎⠩⠦⠀⠼⠉⠤⠼⠑", "Seite 3-5"]
+- ["⠤⠼⠉", "-3"]
+- ["⠼⠉⠐⠂⠼⠙", "3/4"]
+- ["⠼⠁⠐⠂⠼⠉", "1/3"]
+- ["⠼⠉⠀⠈⠖⠼⠉⠀⠈⠶⠼⠋", "3 + 3 = 6"]
+- ["⠼⠃⠚⠚⠉⠐⠂⠼⠚⠙", "2003/04"]
+- ["⠼⠓⠀⠃⠎⠀⠼⠁⠓", "8 bis 18"]
+- ["⠼⠃⠭", "2x"]
+# abbreviations
+- ["⠵⠄⠀⠘⠃⠄⠀⠏", "z. B. so"]
+- ["⠙⠄⠀⠓⠄⠀⠏", "d. h. so"]
+- ["⠥⠄⠀⠁⠄⠀⠏", "u. a. so"]
+- ["⠵⠄⠘⠃⠄⠀⠏", "z.B. so"]
+- ["⠙⠄⠓⠄⠀⠏", "d.h. so"]
+- ["⠥⠄⠁⠄⠀⠏", "u.a. so"]
+- ["⠨⠝⠗⠄⠀⠼⠑", "Nr. 5"]
+- ["⠨⠝⠗⠼⠄⠑", "Nr.5"]
+- ["⠝⠗⠄⠀⠏", "nur. so"]
+- ["⠨⠙⠗⠄⠀⠨⠓⠡⠎", "Dr. Haus"]
+- ["⠙⠗⠄", "dir."]
+- ["⠼⠙⠙⠀⠧⠄⠀⠨⠹⠗⠄⠀⠴", "44 v. Chr. war"]
+- ["⠃⠵⠺⠄⠀⠏", "bzw. so"]
+# acronyms are spelled out
+- ["⠘⠑⠥", "EU"]
+- ["⠘⠉⠙⠥", "CDU"]
+- ["⠘⠉⠙⠥⠂⠀⠘⠉⠎⠥", "CDU, CSU"]
+- ["⠬⠀⠘⠋⠙⠏⠄", "die FDP."]
+- ["⠘⠉⠙", "CD"]
+- ["⠘⠏⠉", "PC"]
+- ["⠨⠛⠍⠃⠘⠓", "GmbH"]
+- ["⠘⠁⠙⠁⠉", "ADAC"]
+- ["⠘⠉⠕⠠⠼⠃", "CO2"]
+- ["⠦⠘⠑⠥⠦", "\"EU\""]
+- ["⠘⠙⠋⠃⠤⠨⠏⠕⠅⠁⠇", "DFB-Pokal"]
+# not enough information
+- ["⠘⠅⠄⠀⠛⠔⠛", "K. ging", {xfail: "a letter with a full stop is read as a contraction (KANN.)"}]
+- ["⠘⠅⠋⠵", "KFZ", {xfail: "an acronym that is not in the list is read with contractions"}]
