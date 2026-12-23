@@ -124,6 +124,7 @@ EXTRA_DIST =					\
 	nl-g0_harness.yaml			\
 	no.yaml					\
 	ny-mw.yaml				\
+	or.yaml					\
 	ovd.yaml				\
 	pa.yaml					\
 	pl-g1.yaml				\

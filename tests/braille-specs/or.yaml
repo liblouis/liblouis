@@ -1,0 +1,36 @@
+# Odia digit tests
+#
+# Copyright © 2026 by Sayli Lad
+#
+# Copying and distribution of this file, with or without modification,
+# are permitted in any medium without royalty provided the copyright
+# notice and this notice are preserved. This file is offered as-is,
+# without any warranty.
+#
+# Digits follow Bharati Braille 2.1 (NIEPVD):
+# https://cdnbbsr.s3waas.gov.in/s36ee69d3769e832ec77c9584e0b7ba112/uploads/2025/12/202512301311976402.pdf
+
+display: unicode.dis
+table:
+  language: or
+  type: literary
+  grade: 1
+  __assert-match: or.tbl # or-in-g1.utb
+
+flags: {testmode: forward}
+tests:
+  - ["45", ⠼⠙⠑]
+  # dots are right, but the number sign is still missing before Odia digits
+  - [୪, ⠼⠙, xfail: no number sign before Odia digits]
+  - [୫, ⠼⠑, xfail: no number sign before Odia digits]
+  - [୪୫, ⠼⠙⠑, xfail: no number sign before Odia digits]
+
+flags: {testmode: backward}
+tests:
+  # 4 was mapped to dots 15, same as 5, so 5 used to come back as 4
+  - [⠼⠙, ୪]
+  - [⠼⠑, ୫]
+  - [⠼⠙⠑, ୪୫]
+  - [⠼⠑⠙, ୫୪]
+  - [⠼⠑⠚⠚, ୫୦୦]
+  - [⠼⠚⠁⠃⠉⠙⠑⠋⠛⠓⠊, ୦୧୨୩୪୫୬୭୮୯]
