@@ -185,6 +185,7 @@ dist_braille_specs_TESTS =				  \
 	braille-specs/nl-g0_harness.yaml		  \
 	braille-specs/no.yaml				  \
 	braille-specs/ny-mw.yaml			  \
+	braille-specs/or.yaml				  \
 	braille-specs/ovd.yaml				  \
 	braille-specs/pa.yaml				  \
 	braille-specs/pl-g1.yaml			  \

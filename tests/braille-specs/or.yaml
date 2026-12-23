@@ -1,0 +1,33 @@
+# Odia digit tests
+#
+# Copyright © 2026 by Sayli Lad
+#
+# Copying and distribution of this file, with or without modification,
+# are permitted in any medium without royalty provided the copyright
+# notice and this notice are preserved. This file is offered as-is,
+# without any warranty.
+
+display: unicode.dis
+table:
+  language: or
+  type: literary
+  grade: 1
+  __assert-match: or.tbl # or-in-g1.utb
+
+flags: {testmode: forward}
+tests:
+  # 4 was mapped to dots 15, same as 5. should be 145
+  - [୪, ⠙]
+  - [୫, ⠑]
+  - [୪୫, ⠙⠑]
+  - ["45", ⠼⠙⠑]
+
+flags: {testmode: backward}
+tests:
+  # 5 used to come back as 4 here
+  - [⠼⠙, ୪]
+  - [⠼⠑, ୫]
+  - [⠼⠙⠑, ୪୫]
+  - [⠼⠑⠙, ୫୪]
+  - [⠼⠑⠚⠚, ୫୦୦]
+  - [⠼⠚⠁⠃⠉⠙⠑⠋⠛⠓⠊, ୦୧୨୩୪୫୬୭୮୯]
