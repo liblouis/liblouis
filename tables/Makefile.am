@@ -102,6 +102,7 @@ table_files = \
 	de-g1-core-patterns.dic \
 	de-g1.ctb \
 	de-g1-detailed.ctb \
+	de-g2-back.cti \
 	de-g2-core.cti \
 	de-g2-core-patterns.dic \
 	de-g2.ctb \

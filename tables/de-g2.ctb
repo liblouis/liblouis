@@ -1,11 +1,12 @@
 # liblouis: German Grade 2 Braille
 #
-# This table is primarily meant to be used for forward translation.
+# This table is primarily meant to be used for forward translation. It
+# does not mark capitals, so they are lost in back-translation.
 #
-# It can be used for back-translation but due to the lack of
-# consideration for back-translation of the German standard for
-# Kurzschrift (grade 2) it is nearly impossible to do accurate
-# back-translation of German grade 2 braille.
+# The German standard for Kurzschrift (grade 2) was not made with
+# back-translation in mind, and some contractions are ambiguous. The
+# rules in de-g2-back.cti choose the most likely reading. Rare words can
+# come out wrong.
 
 # The detailed table helps somewhat in that provides more detailed
 # braille representation but the fundamental problems of the standard
@@ -19,7 +20,7 @@
 #+type:literary
 #+contraction:full
 #+grade:2
-#+direction:forward
+#+direction:both
 #
 #-has-nocross: yes
 
@@ -52,6 +53,14 @@
 #   Kommentar in de-g0.utb)
 
 
+include de-g2-back.cti
 include de-g0.utb
 include de-g2-core.cti
 include braille-patterns.cti
+
+# Apostrophe. Not in de-g2-back.cti, because in the detailed table dot 6 also
+# ends a word in capitals.
+nofor midendword ' 6
+
+# "Dr." and "dir." have the same cells here. In the detailed table they do not.
+nofor word dr. 145-1235-3
