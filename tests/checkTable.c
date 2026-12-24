@@ -42,6 +42,22 @@ main(int argc, char **argv)
     result = 1;
   }
 
+  /* compbrl, nocont and literal only match text between spaces, so a
+   * string containing a space is rejected (issue #2281). */
+  const char *badSpaceTables[] = {
+    "tests/tables/bad-compbrl-space.ctb",
+    "tests/tables/bad-nocont-space.ctb",
+    "tests/tables/bad-literal-space.ctb",
+  };
+  for (int i = 0; i < 3; i++)
+  {
+    if (lou_checkTable(badSpaceTables[i]) != 0)
+    {
+      printf("Getting %s succeeded, expected failure\n", badSpaceTables[i]);
+      result = 1;
+    }
+  }
+
   if (lou_checkTable(goodTable) == 0)
   {
     printf("Getting %s failed, expected success\n", goodTable);

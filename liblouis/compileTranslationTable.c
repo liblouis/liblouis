@@ -4134,6 +4134,14 @@ doOpcode:
 							_lou_showString(&ruleChars.chars[k], 1, 0));
 					return 0;
 				}
+				// compbrl, nocont and literal only match text between
+				// spaces, so a string containing a space can never
+				// match (and a leading space hangs translation).
+				if (opcode != CTO_Contraction && (c->attributes & CTC_Space)) {
+					compileError(file, "%s rule must not contain a space",
+							_lou_findOpcodeName(opcode));
+					return 0;
+				}
 			}
 			if (opcode == CTO_Literal) {
 				compileWarning(file, "literal is deprecated, use compbrl instead");
