@@ -2,6 +2,9 @@ SUBDIRS = moreTables resolve_table emphclass attribute
 
 EXTRA_DIST =					\
 	bad-pass-variable.ctb			\
+	bad-compbrl-space.ctb			\
+	bad-literal-space.ctb			\
+	bad-nocont-space.ctb			\
 	bad-replace-source.ctb			\
 	bad-replace.ctb				\
 	bad.ctb					\
