@@ -218,3 +218,34 @@ tests:
     - typeform:
         super: '++    '
       inputPos: [0, 0, 0, 1, 1, 2, 2, 3, 4, 5]
+
+# ----------------------
+# Regression test for issue #2280: Translating with a search (/) followed by `, ~ or another /
+# causes infinite loop (https://github.com/liblouis/liblouis/issues/2280)
+# Such a search never matches.
+display: tables/unicode.dis
+table: |
+  include tables/latinLetterDef6Dots.uti
+  noback context "a"/"b"~ @14
+tests:
+  - - abcab
+    - ⠁⠃⠉⠁⠃
+table: |
+  include tables/latinLetterDef6Dots.uti
+  noback context "a"/`"b" @14
+tests:
+  - - abcab
+    - ⠁⠃⠉⠁⠃
+table: |
+  include tables/latinLetterDef6Dots.uti
+  noback context "a"/"b"/"c" @14
+tests:
+  - - abcab
+    - ⠁⠃⠉⠁⠃
+# A search without them still matches
+table: |
+  include tables/latinLetterDef6Dots.uti
+  noback context "a"/"b" @14
+tests:
+  - - acbc
+    - ⠉⠉

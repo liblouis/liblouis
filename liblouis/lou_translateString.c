@@ -736,7 +736,8 @@ doPassSearch(const TranslationTableHeader *table, const InString *input,
 			default:
 				if (_lou_handlePassVariableTest(passInstructions, searchIC, &itsTrue))
 					break;
-				break;
+				// operand not supported in a search
+				return 0;
 			}
 			if ((!notOperator && !itsTrue) || (notOperator && itsTrue)) break;
 			notOperator = 0;
