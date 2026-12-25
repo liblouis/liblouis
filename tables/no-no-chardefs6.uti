@@ -293,6 +293,12 @@ undefined 0                   # sign used for undefined characters
 # no space within mixed numbers like 1 1/2
 # the swapcd rule is for compensating that the litdigit rule is not matched anymore
 swapcd aslitdigit 1234567890 1,12,14,145,15,124,1245,125,24,245 # as defined in litdigits6Dots.uti
+# ...but not when the number before the space is the denominator of a
+# fraction, as in 1/2 2/3. The space is then kept, and the number after
+# it gets a number sign. Denominators of up to three digits are handled.
+noback context _1"/"[%aslitdigit$s]$d."/"$d %aslitdigit@0-3456
+noback context _2"/"$d[%aslitdigit$s]$d."/"$d %aslitdigit@0-3456
+noback context _3"/"$d$d[%aslitdigit$s]$d."/"$d %aslitdigit@0-3456
 noback context [%aslitdigit$s.]$d."/"$d %aslitdigit@3456
 
 # arrows
