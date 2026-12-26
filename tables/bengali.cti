@@ -235,4 +235,18 @@ before BengaliVowel always	\x09E1 	6-123-1	# BENGALI LETTER VOCALIC LL
 before BengaliVowel always	\x09E3 	6-123-1	# BENGALIC LETTER VOCALIC LL
 before BengaliVowel always	\x09F0 	1235-1	# BENGALI LETTER RA WITH MIDDLE DIAGONAL (ASSAMESE)
 before BengaliVowel always	\x09F1 	1236-1	# BENGALI LETTER RA WITH LOWER DIAGONAL =  BENGALI LETTER VA WITH LOWER DIAGONAL (1.0) ASSAMESE
+# RRA, RHA and YYA can also be written as a base letter followed by the nukta
+# (09BC). Unicode normalization always produces that form, so it needs the same
+# braille as the single characters 09DC, 09DD and 09DF. The rules before a vowel
+# have to come first, because the first of two rules of the same length wins.
+# See https://github.com/liblouis/liblouis/issues/932
+
+noback before BengaliVowel always \x09A1\x09BC 12456-1 # Bengali rra
+noback before BengaliVowel always \x09AF\x09BC 26-1 # Bengali yya
+noback always \x09A1\x09BC 12456 # Bengali rra
+noback always \x09A2\x09BC 5-12456 # Bengali rha
+noback always \x09AF\x09BC 26 # Bengali yya
+noback always \x09A1\x09BC\x09CD 4-12456 # Bengali rra
+noback always \x09AF\x09BC\x09CD 4-26 # Bengali yya
+
 always \x0964 256	dari character
