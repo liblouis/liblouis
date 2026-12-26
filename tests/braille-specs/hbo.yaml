@@ -67,6 +67,9 @@ tests:
   - ['צִוָּ֥ה', '⠮⠊⠐⠺⠣⠓']
   - ['צִוִּיתִ֔ים', '⠮⠊⠐⠺⠔⠹⠔⠍⠂']
   - ['מִֽי־יָשׂ֣וּם אִלֵּ֔ם א֣וֹ חֵרֵ֔שׁ א֥וֹ פִקֵּ֖חַ א֣וֹ עִוֵּ֑ר', '⠍⠔⠤⠚⠣⠱⠬⠍ ⠁⠊⠐⠇⠌⠍⠂ ⠁⠪ ⠭⠌⠗⠌⠩⠂ ⠁⠪ ⠋⠊⠐⠟⠌⠭⠉ ⠁⠪ ⠫⠊⠐⠺⠌⠗⠆']
+### A mark between the dagesh and the vowel
+  - ['קִוִּ֫יתִי', '⠟⠊⠐⠺⠔⠹⠔']
+  - ['אִוָּ֫לֶד', '⠁⠊⠐⠺⠣⠇⠑⠙']
 ### A doubled consonantal waw before a holam-waw or a shuruq
   - ['הַוּ֑וֹת', '⠓⠉⠐⠺⠪⠹⠆']
   - ['וְיִשְׁתַּחֲוּ֥וּ', '⠺⠄⠚⠊⠩⠄⠳⠉⠭⠒⠐⠺⠬']
@@ -93,6 +96,9 @@ tests:
   - ['יְהוָֹ֖ה', '⠚⠄⠓⠕⠺⠣⠓']
 ### holam written before the waw's own vowel
   - ['קוָֹֽי', '⠟⠕⠺⠣⠚']
+### mater waw at the end of the input (ETCBC BHSA text-fabric)
+  - ['אֹו', '⠁⠪']
+  - ['לֹ֖ו', '⠇⠪']
 
 ## Test of consonantal waw followed by holam
   - ['עֲוֹנִ֖י', '⠫⠒⠺⠕⠝⠔']
@@ -115,6 +121,29 @@ tests:
 ### a yod with dagesh is unaffected
   - ['וְאֵלִיָּה', '⠺⠄⠁⠌⠇⠊⠐⠚⠣⠓']
   - ['בְלִיָּעַל', '⠧⠄⠇⠊⠐⠚⠣⠫⠉⠇']
+### hireq before a yod and a shuruq
+  - ['הֶעְדִּ֥יוּ', '⠓⠑⠫⠄⠐⠙⠊⠚⠬']
+  - ['עִיוּן', '⠫⠊⠚⠬⠝']
+### hireq and a mater yod before a doubled consonantal waw
+  - ['חִיוָּרָא', '⠭⠔⠐⠺⠣⠗⠣⠁']
+  - ['נִיוּוּל', '⠝⠔⠐⠺⠬⠇']
+### dagesh after a shin or sin without a vowel
+  - ['הַשּׁמָּשׁ', '⠓⠉⠐⠩⠐⠍⠣⠩']
+  - ['אֵ֥שׁדָּ֖ת', '⠁⠌⠩⠐⠙⠣⠹']
+  - ['וּלְשׂיּמ֥וֹ', '⠬⠇⠄⠱⠐⠚⠍⠪']
+### shin with dagesh after a holam-waw with etnahta
+  - ['קֹ֑ושּׁוּ', '⠟⠪⠐⠩⠬⠆']
+### holam-waw before another waw
+  - ['דְּבָרֽוֹו', '⠐⠙⠄⠧⠣⠗⠪⠺']
+### hireq before a yod and a holam-waw
+  - ['צִיוֹן', '⠮⠊⠚⠪⠝']
+  - ['הַמְּנַקִי֔וֹת', '⠓⠉⠐⠍⠄⠝⠉⠟⠊⠚⠪⠹⠂']
+### hireq and a mater yod before a consonantal waw with U+05B9 (ETCBC BHSA text-fabric)
+  - ['זִיוֹ֣הִי', '⠵⠔⠺⠕⠓⠔', {xfail: Same characters as a consonantal yod before a holam-waw}]
+### tsere before a yod and a holam-waw (openscriptures/morphhb)
+  - ['פֵי֖וֹת', '⠋⠌⠚⠪⠹']
+  - ['שֵׂיוֹ֙', '⠱⠌⠚⠪']
+  - ['לִגְאֵ֥יוֹנִֽים', '⠇⠊⠛⠄⠁⠌⠚⠪⠝⠔⠍']
 
 ## Tests of sin and shin with dagesh and vowels
   - ['אַשּׁ֑וּר', '⠁⠉⠐⠩⠬⠗⠆']
@@ -474,6 +503,9 @@ tests:
   - ['צִוָּ֥ה', '⠮⠊⠐⠺⠣⠨⠍⠓']
   - ['צִוִּיתִ֔ים', '⠮⠊⠐⠺⠔⠹⠂⠔⠍']
   - ['מִֽי־יָשׂ֣וּם אִלֵּ֔ם א֣וֹ חֵרֵ֔שׁ א֥וֹ פִקֵּ֖חַ א֣וֹ עִוֵּ֑ר', '⠍⠈⠔⠤⠚⠣⠱⠨⠥⠬⠍ ⠁⠊⠐⠇⠌⠂⠍ ⠁⠨⠥⠪ ⠭⠌⠗⠌⠂⠩ ⠁⠨⠍⠪ ⠋⠊⠐⠟⠌⠨⠞⠭⠉ ⠁⠨⠥⠪ ⠫⠊⠐⠺⠌⠆⠗']
+### A mark between the dagesh and the vowel
+  - ['קִוִּ֫יתִי', '⠟⠊⠐⠺⠨⠕⠔⠹⠔']
+  - ['אִוָּ֫לֶד', '⠁⠊⠐⠺⠨⠕⠣⠇⠑⠙']
 ### A doubled consonantal waw before a holam-waw or a shuruq
   - ['הַוּ֑וֹת', '⠓⠉⠐⠺⠆⠪⠹']
   - ['וְיִשְׁתַּחֲוּ֥וּ', '⠺⠄⠚⠊⠩⠄⠳⠉⠭⠒⠐⠺⠨⠍⠬']
@@ -488,6 +520,31 @@ tests:
   - ['מַעֲשֵׂיָ֛ה', '⠍⠉⠫⠒⠱⠌⠚⠣⠨⠧⠓']
 ### accent between the hireq and the yod
   - ['שְׁלִ֖יַחַ', '⠩⠄⠇⠊⠨⠞⠚⠉⠭⠉']
+### hireq before a yod and a shuruq
+  - ['הֶעְדִּ֥יוּ', '⠓⠑⠫⠄⠐⠙⠊⠨⠍⠚⠬']
+  - ['עִיוּן', '⠫⠊⠚⠬⠝']
+### hireq and a mater yod before a doubled consonantal waw
+  - ['חִיוָּרָא', '⠭⠔⠐⠺⠣⠗⠣⠁']
+  - ['נִיוּוּל', '⠝⠔⠐⠺⠬⠇']
+### dagesh after a shin or sin without a vowel
+  - ['הַשּׁמָּשׁ', '⠓⠉⠐⠩⠐⠍⠣⠩']
+  - ['אֵ֥שׁדָּ֖ת', '⠁⠌⠨⠍⠩⠐⠙⠣⠨⠞⠹']
+  - ['וּלְשׂיּמ֥וֹ', '⠬⠇⠄⠱⠐⠚⠍⠨⠍⠪']
+### meteg before a consonantal waw and a mater waw
+  - ['עַֽוֹונֹותָ֗יו', '⠫⠉⠈⠺⠪⠝⠪⠹⠣⠨⠗⠚⠺']
+### accent between shin dot and dagesh
+  - ['שַּׁ֭חַת', '⠐⠩⠨⠊⠉⠭⠉⠹']
+### holam-waw before another waw
+  - ['דְּבָרֽוֹו', '⠐⠙⠄⠧⠣⠗⠈⠪⠺']
+### hireq before a yod and a holam-waw
+  - ['צִיוֹן', '⠮⠊⠚⠪⠝']
+  - ['הַמְּנַקִי֔וֹת', '⠓⠉⠐⠍⠄⠝⠉⠟⠊⠚⠂⠪⠹']
+### hireq and a mater yod before a consonantal waw with U+05B9 (ETCBC BHSA text-fabric)
+  - ['זִיוֹ֣הִי', '⠵⠔⠺⠕⠨⠥⠓⠔', {xfail: Same characters as a consonantal yod before a holam-waw}]
+### tsere before a yod and a holam-waw (openscriptures/morphhb)
+  - ['פֵי֖וֹת', '⠋⠌⠚⠨⠞⠪⠹']
+  - ['שֵׂיוֹ֙', '⠱⠌⠚⠪⠨⠏']
+  - ['לִגְאֵ֥יוֹנִֽים', '⠇⠊⠛⠄⠁⠌⠨⠍⠚⠪⠝⠈⠔⠍']
 
 ## Tests of sin and shin with dagesh and vowels
   - ['אַשּׁ֑וּר', '⠁⠉⠐⠩⠆⠬⠗']
@@ -522,6 +579,26 @@ tests:
   - ['יְהוָֹ֖ה', '⠚⠄⠓⠕⠺⠣⠨⠞⠓']
 ### holam written before the waw's own vowel
   - ['קוָֹֽי', '⠟⠕⠺⠣⠈⠚']
+### mater waw at the end of the input (ETCBC BHSA text-fabric)
+  - ['אֹו', '⠁⠪']
+  - ['לֹ֖ו', '⠇⠨⠞⠪']
+### holam-waw after a tav with dagesh or a sin with a mark
+  - ['תּ֣וֹךְ', '⠳⠨⠥⠪⠡⠄']
+  - ['תּֽוֹחַ', '⠳⠈⠪⠭⠉']
+  - ['לַעֲשׂ֣וֹת', '⠇⠉⠫⠒⠱⠨⠥⠪⠹']
+  - ['עֲשֽׂוֹת', '⠫⠒⠱⠈⠪⠹']
+### holam-waw after two accents
+  - ['שָׁמ֣֛וֹר', '⠩⠣⠍⠨⠥⠨⠧⠪⠗']
+  - ['ל֝֗וֹ', '⠇⠨⠡⠨⠗⠪']
+### consonantal waw after a vowel with a mark
+  - ['עָ֭וֺן', '⠫⠣⠨⠊⠺⠕⠝']
+  - ['הַגֵּיאָ֑וֹת', '⠓⠉⠐⠛⠼⠁⠣⠆⠺⠕⠹']
+### two marks between hireq or tsere and a mater yod
+  - ['כִּ֝֗י', '⠅⠨⠡⠨⠗⠔']
+  - ['אֵ֝֗ין', '⠁⠨⠡⠨⠗⠼⠝']
+  - ['לִֽֿי', '⠇⠈⠘⠔']
+### shalshelet before a dagesh
+  - ['לֵ֓הּ', '⠇⠌⠨⠩⠘⠓']
 
   ## Tests of longer text
   - ['וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃', '⠺⠄⠓⠣⠁⠣⠨⠗⠗⠑⠮ ⠓⠣⠚⠄⠹⠣⠨⠍⠓ ⠹⠕⠨⠏⠓⠬⠨⠏ ⠺⠣⠧⠕⠂⠓⠬ ⠺⠄⠭⠕⠨⠞⠩⠑⠡⠄ ⠫⠉⠇⠤⠏⠄⠝⠨⠥⠼ ⠹⠄⠓⠆⠪⠍ ⠺⠄⠗⠨⠥⠬⠭⠉ ⠁⠢⠇⠕⠓⠂⠔⠍ ⠍⠄⠗⠉⠭⠑⠨⠞⠋⠑⠹ ⠫⠉⠇⠤⠏⠄⠝⠨⠍⠼ ⠓⠉⠐⠍⠣⠈⠚⠊⠍⠲']
@@ -581,6 +658,9 @@ tests:
   - ['צִוָּ֥ה', '⠮⠊⠺⠣⠓']
   - ['צִוִּיתִ֔ים', '⠮⠊⠺⠔⠹⠔⠍']
   - ['מִֽי־יָשׂ֣וּם אִלֵּ֔ם א֣וֹ חֵרֵ֔שׁ א֥וֹ פִקֵּ֖חַ א֣וֹ עִוֵּ֑ר', '⠍⠔⠤⠚⠣⠱⠬⠍ ⠁⠊⠇⠌⠍ ⠁⠪ ⠭⠌⠗⠌⠩ ⠁⠪ ⠋⠊⠟⠌⠭⠉ ⠁⠪ ⠫⠊⠺⠌⠗⠆']
+### A mark between the dagesh and the vowel
+  - ['קִוִּ֫יתִי', '⠟⠊⠺⠔⠹⠔']
+  - ['אִוָּ֫לֶד', '⠁⠊⠺⠣⠇⠑⠙']
 ### A doubled consonantal waw before a holam-waw or a shuruq
   - ['הַוּ֑וֹת', '⠓⠉⠺⠪⠹⠆']
   - ['וְיִשְׁתַּחֲוּ֥וּ', '⠺⠚⠊⠩⠳⠉⠭⠒⠺⠬']
@@ -607,13 +687,39 @@ tests:
   - ['יְהוָֹ֖ה', '⠚⠓⠕⠺⠣⠓']
 ### holam written before the waw's own vowel
   - ['קוָֹֽי', '⠟⠕⠺⠣⠚']
+### mater waw at the end of the input (ETCBC BHSA text-fabric)
+  - ['אֹו', '⠁⠪']
+  - ['לֹ֖ו', '⠇⠪']
 
 ## Test of consonantal waw followed by holam
   - ['עֲוֹנִ֖י', '⠫⠒⠺⠕⠝⠔']
+### after a sheva
+  - ['מִצְוֺת', '⠍⠊⠮⠺⠕⠹']
+  - ['מִצְוֹת', '⠍⠊⠮⠺⠕⠹']
+  - ['מִצְוֹ֖ת', '⠍⠊⠮⠺⠕⠹']
 
 ## A yod carrying a vowel of its own after hireq or tsere is a consonant
   - ['מַעֲשֵׂיָה', '⠍⠉⠫⠒⠱⠌⠚⠣⠓']
   - ['אֲדֹנִיָהוּ', '⠁⠒⠙⠕⠝⠊⠚⠣⠓⠬']
+### hireq before a yod and a shuruq
+  - ['הֶעְדִּ֥יוּ', '⠓⠑⠫⠙⠊⠚⠬']
+  - ['עִיוּן', '⠫⠊⠚⠬⠝']
+### hireq and a mater yod before a doubled consonantal waw
+  - ['חִיוָּרָא', '⠭⠔⠺⠣⠗⠣⠁']
+  - ['נִיוּוּל', '⠝⠔⠺⠬⠇']
+### shin with dagesh after a holam-waw with etnahta
+  - ['קֹ֑ושּׁוּ', '⠟⠪⠩⠬⠆']
+### holam-waw before another waw
+  - ['דְּבָרֽוֹו', '⠙⠧⠣⠗⠪⠺']
+### hireq before a yod and a holam-waw
+  - ['צִיוֹן', '⠮⠊⠚⠪⠝']
+  - ['הַמְּנַקִי֔וֹת', '⠓⠉⠍⠝⠉⠟⠊⠚⠪⠹']
+### hireq and a mater yod before a consonantal waw with U+05B9 (ETCBC BHSA text-fabric)
+  - ['זִיוֹ֣הִי', '⠵⠔⠺⠕⠓⠔', {xfail: Same characters as a consonantal yod before a holam-waw}]
+### tsere before a yod and a holam-waw (openscriptures/morphhb)
+  - ['פֵי֖וֹת', '⠋⠌⠚⠪⠹']
+  - ['שֵׂיוֹ֙', '⠱⠌⠚⠪']
+  - ['לִגְאֵ֥יוֹנִֽים', '⠇⠊⠛⠁⠌⠚⠪⠝⠔⠍']
 
 ## Tests of sin and shin with dagesh and vowels
   - ['אַשּׁ֑וּר', '⠁⠉⠩⠬⠗⠆']

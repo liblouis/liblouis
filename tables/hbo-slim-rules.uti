@@ -18,8 +18,10 @@
 # liblouis  comes with ABSOLUTELY NO WARRANTY.
 
 # Copyright (C) 2025 Eric J. Harvey
+# Copyright (C) 2025-2026 Leonard de Ruijter
 
 #-copyright: 2025, Eric J. Harvey
+#-copyright: 2025-2026, Leonard de Ruijter
 
 #-maintainer: Eric J. Harvey <eric@blindscholar.com>
 
@@ -56,7 +58,8 @@ noback context [%extcant] ?
 noback correct "֔" ?
 
 # Eliminate shevas
-noback context "ְ" ?
+noback pass3 [@3a-5a] ?
+noback pass3 [@3a] ?
 
 # Remove dot-5 dageshes and mappiq
 noback pass3 [@5a]%hebLetter ?
