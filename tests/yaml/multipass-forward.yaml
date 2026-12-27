@@ -67,6 +67,9 @@ tests:
 - # grouping
   - \x0001\x0002
   - ⣹⣏
+- # grouping, no input left for the closing character
+  - \x0001
+  - ⣏
 
 display: tables/unicode.dis
 table: |
