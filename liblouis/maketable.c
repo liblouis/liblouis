@@ -117,9 +117,12 @@ printRule(TranslationTableRule *rule, widechar *rule_string) {
 					rule->charsdots[rule->charslen + k], displayTable);
 			if (rule_string[l] == '\0') {
 				// if a dot pattern can not be displayed, print an error message
-				char *message = (char *)malloc(50 * sizeof(char));
-				sprintf(message, "ERROR: provide a display rule for dots %s",
-						_lou_showDots(&rule->charsdots[rule->charslen + k], 1));
+				const char *prefix = "ERROR: provide a display rule for dots ";
+				const char *dots =
+						_lou_showDots(&rule->charsdots[rule->charslen + k], 1);
+				size_t message_size = strlen(prefix) + strlen(dots) + 1;
+				char *message = (char *)malloc(message_size);
+				snprintf(message, message_size, "%s%s", prefix, dots);
 				l = 0;
 				while (message[l]) {
 					rule_string[l] = message[l];
