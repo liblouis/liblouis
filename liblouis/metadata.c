@@ -757,7 +757,7 @@ widestrToStr(const widechar *str, size_t n) {
  */
 static List *
 analyzeTable(const char *table, int activeOnly) {
-	static char fileName[MAXSTRING];
+	char *fileName = NULL;
 	List *features = NULL;
 	FileInfo info;
 
@@ -769,7 +769,7 @@ analyzeTable(const char *table, int activeOnly) {
 			return NULL;
 		}
 
-		sprintf(fileName, "%s", *resolved);
+		fileName = strdup(*resolved);
 		int k = 0;
 
 		for (k = 0; resolved[k]; k += 1) free(resolved[k]);
@@ -778,6 +778,7 @@ analyzeTable(const char *table, int activeOnly) {
 		if (k > 1) {
 			_lou_logMessage(
 					LOU_LOG_ERROR, "Table '%s' resolves to more than one file", table);
+			free(fileName);
 			return NULL;
 		}
 	}
@@ -978,7 +979,11 @@ analyzeTable(const char *table, int activeOnly) {
 		}
 	} else
 		_lou_logMessage(LOU_LOG_ERROR, "Cannot open table '%s'", info.fileName);
-	return list_sort(features, cmpFeatures_);
+	{
+		List *sorted = list_sort(features, cmpFeatures_);
+		free(fileName);
+		return sorted;
+	}
 compile_error:
 	if (info.linepos < info.linelen)
 		_lou_logMessage(LOU_LOG_ERROR, "Unexpected character '%c' on line %d, column %d",
@@ -988,6 +993,7 @@ compile_error:
 error:
 	fclose(info.in);
 	list_free(features);
+	free(fileName);
 	return NULL;
 }
 
