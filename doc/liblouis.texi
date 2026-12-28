@@ -4308,9 +4308,7 @@ For every table a match quotient with the query is computed. The table
 with the highest (positive) match quotient wins. If no table has a
 positive quotient, there is no match.
 @item
-A query is a list of features. Features defined first have a higher
-importance (have a higher impact on the final quotient) than features
-defined later.
+A query is a list of features.
 @item
 A feature that matches a metadata field in the table (keys equal and
 values equal, or both values absent) adds to the quotient.
