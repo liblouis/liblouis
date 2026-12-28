@@ -871,7 +871,9 @@ passDoTest(const TranslationTableHeader *table, int pos, const InString *input,
 				*groupingRule = rule;
 				*groupingOp = (*passInstructions)[*passIC];
 			}
-			if ((*passInstructions)[*passIC] == pass_groupstart)
+			if (pos >= input->length)
+				itsTrue = 0;
+			else if ((*passInstructions)[*passIC] == pass_groupstart)
 				itsTrue =
 						(input->chars[pos] == rule->charsdots[2 * *passCharDots]) ? 1 : 0;
 			else
