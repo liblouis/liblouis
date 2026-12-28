@@ -1586,7 +1586,7 @@ matchCurrentInput(
 	int k;
 	int kk = pos;
 	for (k = passIC + 2; k < passIC + 2 + passInstructions[passIC + 1]; k++)
-		if (passInstructions[k] != input->chars[kk++]) return 0;
+		if (kk >= input->length || passInstructions[k] != input->chars[kk++]) return 0;
 	return 1;
 }
 
@@ -1601,6 +1601,7 @@ back_swapTest(const TranslationTableHeader *table, const InString *input, int *p
 	swapRuleOffset = (passInstructions[passIC + 1] << 16) | passInstructions[passIC + 2];
 	swapRule = (TranslationTableRule *)&table->ruleArea[swapRuleOffset];
 	for (curLen = 0; curLen < passInstructions[passIC] + 3; curLen++) {
+		if (curSrc >= input->length) return 0;
 		for (curTest = 0; curTest < swapRule->charslen; curTest++) {
 			if (input->chars[curSrc] == swapRule->charsdots[curTest]) break;
 		}
@@ -1612,6 +1613,7 @@ back_swapTest(const TranslationTableHeader *table, const InString *input, int *p
 		return 1;
 	}
 	while (curLen < passInstructions[passIC + 4]) {
+		if (curSrc >= input->length) break;
 		for (curTest = 0; curTest < swapRule->charslen; curTest++) {
 			if (input->chars[curSrc] != swapRule->charsdots[curTest]) break;
 		}
