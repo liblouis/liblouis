@@ -212,11 +212,6 @@ typedef struct {
 
 typedef struct {
 	Feature feature;
-	int importance;
-} FeatureWithImportance;
-
-typedef struct {
-	Feature feature;
 	int lineNumber;	 // no line number (-1) means it is a default value
 } FeatureWithLineNumber;
 
@@ -477,13 +472,12 @@ matchLanguageTags(const List *tag, const List *range) {
  * metadata.
  *
  * The features are assumed to be sorted. The query's features must be
- * of type FeatureWithImportance and are assumed to have no duplicate
- * keys. How a feature contributes to the match quotient depends on
- * its importance, on whether the feature is undefined, defined with
- * the same value (positive match), or defined with a different value
- * (negative match), and on the `fuzzy' argument. If the `fuzzy'
- * argument evaluates to true, negative matches and undefined features
- * get a lower penalty.
+ * of type Feature and are assumed to have no duplicate keys. How a
+ * feature contributes to the match quotient depends on whether the
+ * feature is undefined, defined with the same value (positive match),
+ * or defined with a different value (negative match), and on the
+ * `fuzzy' argument. If the `fuzzy' argument evaluates to true, negative
+ * matches and undefined features get a lower penalty.
  */
 static int
 matchFeatureLists(const List *query, const List *tableFeatures, int fuzzy) {
@@ -603,8 +597,7 @@ isSpace(char c) {
 }
 
 /**
- * Parse a table query into a list of features. Features defined first get a
- * higher importance.
+ * Parse a table query into a list of features, sorted by key.
  *
  * The returned list must be freed by the caller, using list_free.
  */
@@ -643,17 +636,14 @@ parseQuery(const char *query) {
 					}
 					if (strcasecmp(k, "locale") == 0) {
 						// locale is shorthand for language + region
-						FeatureWithImportance f1 = {
-							feat_new(strdup("language"), tag, list_dup_, list_free_), 0
-						};
-						FeatureWithImportance f2 = { feat_new(strdup("region"),
-															 list_dup(tag), list_dup_,
-															 list_free_),
-							0 };
-						_lou_logMessage(LOU_LOG_DEBUG, "Query has feature '%s:%s'",
-								f1.feature.key, v);
-						_lou_logMessage(LOU_LOG_DEBUG, "Query has feature '%s:%s'",
-								f2.feature.key, v);
+						Feature f1 =
+								feat_new(strdup("language"), tag, list_dup_, list_free_);
+						Feature f2 = feat_new(
+								strdup("region"), list_dup(tag), list_dup_, list_free_);
+						_lou_logMessage(
+								LOU_LOG_DEBUG, "Query has feature '%s:%s'", f1.key, v);
+						_lou_logMessage(
+								LOU_LOG_DEBUG, "Query has feature '%s:%s'", f2.key, v);
 						features = list_conj(features,
 								memcpy(malloc(sizeof(f1)), &f1, sizeof(f1)), NULL,
 								feat_dup_, feat_free_);
@@ -661,18 +651,14 @@ parseQuery(const char *query) {
 								memcpy(malloc(sizeof(f2)), &f2, sizeof(f2)), NULL,
 								feat_dup_, feat_free_);
 					} else {
-						FeatureWithImportance f = {
-							feat_new(strdup(k), tag, list_dup_, list_free_), 0
-						};
+						Feature f = feat_new(strdup(k), tag, list_dup_, list_free_);
 						_lou_logMessage(LOU_LOG_DEBUG, "Query has feature '%s:%s'", k, v);
 						features = list_conj(features,
 								memcpy(malloc(sizeof(f)), &f, sizeof(f)), NULL, feat_dup_,
 								feat_free_);
 					}
 				} else {
-					FeatureWithImportance f = {
-						feat_new(strdup(k), strdup(v), strdup_, free), 0
-					};
+					Feature f = feat_new(strdup(k), strdup(v), strdup_, free);
 					_lou_logMessage(LOU_LOG_DEBUG, "Query has feature '%s:%s'", k, v);
 					features =
 							list_conj(features, memcpy(malloc(sizeof(f)), &f, sizeof(f)),
@@ -713,23 +699,10 @@ parseQuery(const char *query) {
 		// default value of unicode-range is determined by CHARSIZE
 		static char value[5] = "";
 		if (!*value) sprintf(value, "ucs%ld", CHARSIZE);
-		FeatureWithImportance *f = memcpy(malloc(sizeof(FeatureWithImportance)),
-				(&(FeatureWithImportance){
-						feat_new(strdup("unicode-range"), strdup(value), strdup_, free),
-						-1 }),
-				sizeof(FeatureWithImportance));
-		_lou_logMessage(LOU_LOG_DEBUG, "Query has feature '%s:%s'", f->feature.key,
-				f->feature.val);
-		features = list_conj(features, f, NULL, feat_dup_, feat_free_);
-	}
-	// attach importance to features
-	{
-		int k = 1;
-		List *l;
-		for (l = features; l; l = l->tail) {
-			FeatureWithImportance *f = l->head;
-			f->importance = k++;
-		}
+		Feature f = feat_new(strdup("unicode-range"), strdup(value), strdup_, free);
+		_lou_logMessage(LOU_LOG_DEBUG, "Query has feature '%s:%s'", f.key, value);
+		features = list_conj(features, memcpy(malloc(sizeof(f)), &f, sizeof(f)), NULL,
+				feat_dup_, feat_free_);
 	}
 	// sort features by key (alphabetical order)
 	return list_sort(features, cmpKeys_);
