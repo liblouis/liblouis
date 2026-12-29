@@ -20,12 +20,12 @@
 # This is a common character file for Hebrew consonants and punctuation.
 
 # Copyright (C) 2024 Matt Yeater- Yeshurun and Paul Geoghegan
-# Copyright (C) 2024-2025 Leonard De Ruijter
+# Copyright (C) 2024-2026 Leonard De Ruijter
 # Copyright (c) 2025 Eric J. Harvey
 
 #-copyright: 2024, Matt Yeater- Yeshurun
 #-copyright: 2024, Paul Geoghegan
-#-copyright: 2024-2025, Leonard De Ruijter
+#-copyright: 2024-2026, Leonard De Ruijter
 #-copyright: 2025, Eric J. Harvey
 
 #-maintainer: Matt Yeater- Yeshurun <yeatersink@gmail.com>
@@ -36,6 +36,14 @@
 #-author: Paul Geoghegan
 #-author: Leonard De Ruijter
 #-author: Eric J. Harvey
+
+# BKPT letters with dagesh, and dotted shin and sin, in back-translation
+nofor letter \xfb31 12  # bet with dagesh
+nofor letter \xfb3b 13  # kaf with dagesh
+nofor letter \xfb44 1234  # pe with dagesh
+nofor letter \xfb4a 1256  # tav with dagesh
+nofor letter \xfb2a 146  # Shin with dot
+nofor letter \xfb2b 156  # Sin with dot
 
 # Normal letters
 letter א 1  # alef
@@ -78,15 +86,32 @@ noback letter ױ 2456-245  # Yiddish ligature waw-yod
 noback letter ײ 245-245  # Yiddish ligature double-yod
 letter ◌ 123456  # Dotted circle
 
-# BKPT letters with dagesh
-nofor always בּ 12  # bet with dagesh
-nofor always כּ 13  # kaf with dagesh
-nofor always פּ 1234  # pe with dagesh
-nofor always תּ 1256  # tav with dagesh
+# Write out letters with dagesh and dotted shin and sin in back-translation
+nofor correct "\xfb31" "בּ"
+nofor correct "\xfb4a" "תּ"
+## Shin without a dot between a sin with qamats and a kaf, as in
+## יששכר
+nofor correct _2"\xfb2b\x05b8"["\xfb2a"]"\x05db" "ש"
+nofor correct _3"\xfb2b\x05bc\x05b8"["\xfb2a"]"\x05db" "ש"
+## Other shin and sin
+nofor correct "\xfb2a" "שׁ"
+nofor correct "\xfb2b" "שׂ"
+## Final kaf and pe with dagesh
+nofor correct _$lS"\xfb3b"~ "ךּ"
+nofor correct _$lS["\xfb3b"]$sp "ךּ"
+nofor correct _$lS["\xfb3b"]$S.$sp "ךּ"
+nofor correct _$lS"\xfb3b"[$S.]~ "ךּ"*
+nofor correct _$lS"\xfb44"~ "ףּ"
+nofor correct _$lS["\xfb44"]$sp "ףּ"
+nofor correct _$lS["\xfb44"]$S.$sp "ףּ"
+nofor correct _$lS"\xfb44"[$S.]~ "ףּ"*
+## Other kaf and pe with dagesh
+nofor correct "\xfb3b" "כּ"
+nofor correct "\xfb44" "פּ"
 
 # Sin and shin with dots
-always שׁ 146  # Shin with dot
-always שׂ 156  # Sin with dot
+noback always שׁ 146  # Shin with dot
+noback always שׂ 156  # Sin with dot
 
 # Consonant modifiers
 sign ּ 5a  # Dot for dagesh, shuruq, or mappiq בּ

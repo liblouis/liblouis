@@ -72,16 +72,14 @@
 #-author: Eric J. Harvey <eric@blindscholar.com>
 
 # Copyright (C) 2025 Eric J. Harvey
+# Copyright (C) 2025-2026 Leonard de Ruijter
 
 # Include common characters
 include braille-patterns.cti
 include hbo-slim-rules.uti
 
-# punctuation back translation
-nofor always ׃ 256
-nofor always ־ 36
-nofor always ֔ 2
-nofor always ֑ 23
+# Back-translation rules
+include hbo-common-backward-rules.uti
 
 # Further includes
 include digits6Dots.uti

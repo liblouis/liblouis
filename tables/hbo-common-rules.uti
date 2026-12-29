@@ -139,10 +139,12 @@ noback pass2 @156-5a @5a-156
 noback pass3 @5a-125 @45-125
 
 # Back-translation rules
-## Move the dagesh cell after the following consonant or sin, as
-## virtual dots 5a
+## Keep the second cell of an upper dot in place
+nofor pass2 @456-5 @456-5
+
+## Move the dagesh cell after the following consonant, as virtual
+## dots 5a
 nofor pass2 @5[$l] *@5a
-nofor pass2 @5[@156] *@5a
 
 ## Reverse mappiq
 nofor pass3 @45-125 @5-125
@@ -152,33 +154,39 @@ nofor pass4 @35 @24-245 Hiriq-yod
 
 ## Uncontract tsere-yod
 nofor pass4 $l[@3456] @34-245
-nofor pass4 %vowelCant[@3456] @34-245
 
 ## Final letters
 nofor correct _$lS"כ"~ "ך"
-nofor correct _$lS"כ"[$sp] "ך"*
-nofor correct _$lS"כ"[$S.$sp] "ך"*
+nofor correct _$lS["כ"]$sp "ך"
+nofor correct _$lS["כ"]$S.$sp "ך"
 nofor correct _$lS"כ"[$S.]~ "ך"*
 nofor correct _$lS"מ"~ "ם"
-nofor correct _$lS"מ"[$sp] "ם"*
-nofor correct _$lS"מ"[$S.$sp] "ם"*
+nofor correct _$lS["מ"]$sp "ם"
+nofor correct _$lS["מ"]$S.$sp "ם"
 nofor correct _$lS"מ"[$S.]~ "ם"*
 nofor correct _$lS"נ"~ "ן"
-nofor correct _$lS"נ"[$sp] "ן"*
-nofor correct _$lS"נ"[$S.$sp] "ן"*
+nofor correct _$lS["נ"]$sp "ן"
+nofor correct _$lS["נ"]$S.$sp "ן"
 nofor correct _$lS"נ"[$S.]~ "ן"*
 nofor correct _$lS"פ"~ "ף"
-nofor correct _$lS"פ"[$sp] "ף"*
-nofor correct _$lS"פ"[$S.$sp] "ף"*
+nofor correct _$lS["פ"]$sp "ף"
+nofor correct _$lS["פ"]$S.$sp "ף"
 nofor correct _$lS"פ"[$S.]~ "ף"*
 nofor correct _$lS"צ"~ "ץ"
-nofor correct _$lS"צ"[$sp] "ץ"*
-nofor correct _$lS"צ"[$S.$sp] "ץ"*
+nofor correct _$lS["צ"]$sp "ץ"
+nofor correct _$lS["צ"]$S.$sp "ץ"
 nofor correct _$lS"צ"[$S.]~ "ץ"*
 
 ## Holam-waw and shuruq
-nofor always וּ 346
-nofor always וֹ 246
+nofor letter \xfb35 346
+nofor correct "\xfb35" "וּ"
+nofor letter \xfb4b 246
+nofor correct "\xfb4b" "וֹ"
 
 ## Consonantal waw with holam haser for vav (U+05BA)
-nofor always \x05d5\x05ba 2456-135
+nofor correct "\x05d5\x05b9" "\x05d5\x05ba"
+nofor correct "\x05d5\x05bc\x05b9" "\x05d5\x05bc\x05ba"
+
+## Colon and hyphen after a digit
+nofor correct $d["\x05b2"] ":"
+nofor correct $d["\x05be"]$d "-"
