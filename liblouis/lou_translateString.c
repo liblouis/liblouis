@@ -895,8 +895,10 @@ passDoTest(const TranslationTableHeader *table, int pos, const InString *input,
 				startReplace = startMatch;
 				endReplace = endMatch;
 			}
-			// Check whetehr endReplace != -1 while startReplace! = -1
-			if (startReplace < startMatch || endReplace == -1)
+			// Check whether endReplace != -1 while startReplace != -1, and that a
+			// look-back did not move the end of the replacement before its start:
+			// translation would continue from there and never finish.
+			if (startReplace < startMatch || endReplace < startReplace)
 				return 0;
 			else {
 				*match = (PassRuleMatch){ .startMatch = startMatch,

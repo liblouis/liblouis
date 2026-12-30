@@ -1,0 +1,17 @@
+# Multipass rules that used to make the translation go on forever
+
+# A look-back that moves the end of the replacement before its start
+# (https://github.com/liblouis/liblouis/issues/2211)
+table: |
+  include tables/en-us-comp6.ctb
+  noback pass2 @123[_2] @4
+tests:
+  - - abl
+    - abl
+
+table: |
+  include tables/en-us-comp6.ctb
+  noback context "ab"_3 @4
+tests:
+  - - aab
+    - aab
