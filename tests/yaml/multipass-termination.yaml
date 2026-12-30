@@ -15,3 +15,11 @@ table: |
 tests:
   - - aab
     - aab
+
+# A negated search at the end of the input
+table: |
+  include tables/en-us-comp6.ctb
+  noback context "a"!/"b" @1
+tests:
+  - - a
+    - a

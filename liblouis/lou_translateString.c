@@ -881,6 +881,9 @@ passDoTest(const TranslationTableHeader *table, int pos, const InString *input,
 			*passIC += 5;
 			break;
 		case pass_search:
+			/* doPassSearch does not set these when there is no input left */
+			searchIC = *passIC + 1;
+			searchPos = pos;
 			itsTrue = doPassSearch(table, input, transRule, *passCharDots, pos,
 					*passInstructions, *passIC, &searchIC, &searchPos, *groupingRule,
 					*groupingOp);
