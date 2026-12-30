@@ -22,6 +22,7 @@ main(int argc, char **argv)
   int success = 0;
   char * match;
   char ** matches;
+  char * info;
   const char * tables[] = {"tests/tablesWithMetadata/foo","tests/tablesWithMetadata/bar",NULL};
   lou_setLogLevel(LOU_LOG_DEBUG);
   lou_indexTables(tables);
@@ -30,6 +31,13 @@ main(int argc, char **argv)
   free(match);
   match = lou_findTable("language:en");
   success |= (!match || (strstr(match, "tablesWithMetadata/bar") == NULL));
+  free(match);
+  /* "lang" only starts with "language" and is an ordinary feature, not a language tag */
+  info = lou_getTableInfo("tests/tablesWithMetadata/foo", "lang");
+  success |= (!info || strcmp(info, "xyz") != 0);
+  free(info);
+  match = lou_findTable("lang:xyz");
+  success |= (!match || (strstr(match, "tablesWithMetadata/foo") == NULL));
   free(match);
   matches = lou_findTables("language:en");
   success |= (!matches || !matches[0] || (strstr(matches[0], "tablesWithMetadata/bar") == NULL));
