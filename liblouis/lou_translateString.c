@@ -511,7 +511,7 @@ replaceGrouping(const TranslationTableHeader *table, const InString **input,
 	int p;
 	int level = 0;
 	TranslationTableOffset replaceOffset =
-			passInstructions[passIC + 1] << 16 | (passInstructions[passIC + 2] & 0xff);
+			(passInstructions[passIC + 1] << 16) | passInstructions[passIC + 2];
 	TranslationTableRule *replaceRule =
 			(TranslationTableRule *)&table->ruleArea[replaceOffset];
 	widechar replaceStart = replaceRule->charsdots[2 * passCharDots];

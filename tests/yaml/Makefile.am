@@ -32,6 +32,7 @@ EXTRA_DIST =					\
 	multind.yaml				\
 	multipass-backward.yaml			\
 	multipass-forward.yaml			\
+	multipass-grouping.yaml			\
 	multipass.yaml				\
 	multipass-negation.yaml			\
 	multipass-vs-match.yaml			\
