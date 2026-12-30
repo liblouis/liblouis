@@ -334,7 +334,6 @@ makeCorrections(const TranslationTableHeader *table, const InString *input,
 			output->chars[output->length++] = input->chars[pos++];
 			break;
 		case CTO_Correct: {
-			const InString *inputBefore = input;
 			int posBefore = pos;
 			if (appliedRules != NULL && appliedRulesCount < maxAppliedRules)
 				appliedRules[appliedRulesCount++] = transRule;
@@ -342,9 +341,6 @@ makeCorrections(const TranslationTableHeader *table, const InString *input,
 						passCharDots, passInstructions, passIC, &pos, patternMatch,
 						cursorPosition, cursorStatus, groupingRule, groupingOp, mode))
 				goto failure;
-			if (input->bufferIndex != inputBefore->bufferIndex &&
-					inputBefore->bufferIndex != origInput->bufferIndex)
-				releaseStringBuffer(inputBefore->bufferIndex);
 			if (pos == posBefore) posIncremented = 0;
 			break;
 		}
@@ -501,6 +497,24 @@ swapReplace(int start, int end, const TranslationTableHeader *table,
 	return 1;
 }
 
+/* Return a copy of the input that may be modified, and make `*input` point to it.
+ * Later modifications in the same pass reuse that copy, so that a pass never takes
+ * more than one string buffer for it. */
+static InString *
+getWritableInput(const InString **input) {
+	static InString copy;
+	if (*input != &copy) {
+		int idx = getStringBuffer((*input)->length);
+		memcpy(stringBufferPool->buffers[idx], (*input)->chars,
+				(*input)->length * sizeof(widechar));
+		copy = (InString){ .chars = stringBufferPool->buffers[idx],
+			.length = (*input)->length,
+			.bufferIndex = idx };
+		*input = &copy;
+	}
+	return &copy;
+}
+
 static int
 replaceGrouping(const TranslationTableHeader *table, const InString **input,
 		OutString *output, int transOpcode, int passCharDots,
@@ -525,19 +539,10 @@ replaceGrouping(const TranslationTableHeader *table, const InString **input,
 		if (p == (*input)->length)
 			return 0;
 		else {
-			// Create a new string instead of modifying it. This is slightly less
-			// efficient, but makes the code more readable. Grouping is not a much used
-			// feature anyway.
-			int idx = getStringBuffer((*input)->length);
-			widechar *chars = stringBufferPool->buffers[idx];
-			memcpy(chars, (*input)->chars, (*input)->length * sizeof(widechar));
+			InString *copy = getWritableInput(input);
+			widechar *chars = stringBufferPool->buffers[copy->bufferIndex];
 			chars[startReplace] = replaceStart;
 			chars[p] = replaceEnd;
-			static InString stringStore;
-			stringStore = (InString){
-				.chars = chars, .length = (*input)->length, .bufferIndex = idx
-			};
-			*input = &stringStore;
 		}
 	} else {
 		if (transOpcode == CTO_Context) {
@@ -576,20 +581,10 @@ removeGrouping(const InString **input, OutString *output, int passCharDots,
 		if (p == (*input)->length)
 			return 0;
 		else {
-			// Create a new string instead of modifying it. This is slightly less
-			// efficient, but makes the code more readable. Grouping is not a much used
-			// feature anyway.
-			int idx = getStringBuffer((*input)->length);
-			widechar *chars = stringBufferPool->buffers[idx];
-			int len = 0;
-			int k;
-			for (k = 0; k < (*input)->length; k++) {
-				if (k == p) continue;
-				chars[len++] = (*input)->chars[k];
-			}
-			static InString stringStore;
-			stringStore = (InString){ .chars = chars, .length = len, .bufferIndex = idx };
-			*input = &stringStore;
+			InString *copy = getWritableInput(input);
+			widechar *chars = stringBufferPool->buffers[copy->bufferIndex];
+			memmove(&chars[p], &chars[p + 1], (copy->length - p - 1) * sizeof(widechar));
+			copy->length--;
 		}
 	} else {
 		for (p = output->length - 1; p >= 0; p--) {
@@ -1086,7 +1081,6 @@ translatePass(const TranslationTableHeader *table, int currentPass, const InStri
 		case CTO_Pass2:
 		case CTO_Pass3:
 		case CTO_Pass4: {
-			const InString *inputBefore = input;
 			int posBefore = pos;
 			if (appliedRules != NULL && appliedRulesCount < maxAppliedRules)
 				appliedRules[appliedRulesCount++] = transRule;
@@ -1094,9 +1088,6 @@ translatePass(const TranslationTableHeader *table, int currentPass, const InStri
 						passCharDots, passInstructions, passIC, &pos, patternMatch,
 						cursorPosition, cursorStatus, groupingRule, groupingOp, mode))
 				goto failure;
-			if (input->bufferIndex != inputBefore->bufferIndex &&
-					inputBefore->bufferIndex != origInput->bufferIndex)
-				releaseStringBuffer(inputBefore->bufferIndex);
 			if (pos == posBefore) posIncremented = 0;
 			break;
 		}
@@ -3779,7 +3770,6 @@ translateString(const TranslationTableHeader *table, int mode, int currentPass,
 			posIncremented = 1;
 			switch (transOpcode) {
 			case CTO_Context: {
-				const InString *inputBefore = input;
 				int posBefore = pos;
 				if (appliedRules != NULL && appliedRulesCount < maxAppliedRules)
 					appliedRules[appliedRulesCount++] = transRule;
@@ -3788,9 +3778,6 @@ translateString(const TranslationTableHeader *table, int mode, int currentPass,
 							patternMatch, cursorPosition, cursorStatus, groupingRule,
 							groupingOp, mode))
 					goto failure;
-				if (input->bufferIndex != inputBefore->bufferIndex &&
-						inputBefore->bufferIndex != origInput->bufferIndex)
-					releaseStringBuffer(inputBefore->bufferIndex);
 				if (pos == posBefore) posIncremented = 0;
 				continue;
 			}
