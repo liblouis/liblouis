@@ -19,6 +19,8 @@ without any warranty. */
 int
 main(int argc, char **argv)
 {
+  int result = 0;
+
   /* The "\\#" sequence starts the replacement operand with a literal '#';
    * reject its trailing lone backslash without underflowing ruleDots.length. */
   lou_checkTable("tests/tables/bad-replace.ctb");
@@ -26,7 +28,17 @@ main(int argc, char **argv)
   /* Reject a trailing lone backslash in the source operand. */
   lou_checkTable("tests/tables/bad-replace-source.ctb");
 
+  /* An undefined name used to be accepted after a defined one. */
+  if (lou_checkTable("tests/tables/undefined-grouping-name.ctb")) {
+    fprintf(stderr, "undefined grouping name was accepted\n");
+    result = 1;
+  }
+  if (lou_checkTable("tests/tables/undefined-swap-name.ctb")) {
+    fprintf(stderr, "undefined swap name was accepted\n");
+    result = 1;
+  }
+
   lou_free();
 
-  return 0;
+  return result;
 }

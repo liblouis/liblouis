@@ -2134,6 +2134,7 @@ compilePassOpcode(const FileInfo *file, TranslationTableOpcode opcode, int nobac
 			passLinepos++;
 			passGetName(&passLine, &passLinepos, &passHoldString);
 			TranslationTableOffset ruleOffset = findRuleName(&passHoldString, *table);
+			rule = NULL;
 			if (ruleOffset)
 				rule = (TranslationTableRule *)&(*table)->ruleArea[ruleOffset];
 			if (rule && rule->opcode == CTO_Grouping) {
@@ -2162,6 +2163,7 @@ compilePassOpcode(const FileInfo *file, TranslationTableOpcode opcode, int nobac
 				goto insertAttributes;
 			}
 			TranslationTableOffset ruleOffset = findRuleName(&passHoldString, *table);
+			rule = NULL;
 			if (ruleOffset)
 				rule = (TranslationTableRule *)&(*table)->ruleArea[ruleOffset];
 			if (rule &&
@@ -2296,6 +2298,7 @@ compilePassOpcode(const FileInfo *file, TranslationTableOpcode opcode, int nobac
 			passLinepos++;
 			passGetName(&passLine, &passLinepos, &passHoldString);
 			TranslationTableOffset ruleOffset = findRuleName(&passHoldString, *table);
+			rule = NULL;
 			if (ruleOffset)
 				rule = (TranslationTableRule *)&(*table)->ruleArea[ruleOffset];
 			if (rule && rule->opcode == CTO_Grouping) {
@@ -2317,6 +2320,7 @@ compilePassOpcode(const FileInfo *file, TranslationTableOpcode opcode, int nobac
 			passLinepos++;
 			passGetName(&passLine, &passLinepos, &passHoldString);
 			TranslationTableOffset ruleOffset = findRuleName(&passHoldString, *table);
+			rule = NULL;
 			if (ruleOffset)
 				rule = (TranslationTableRule *)&(*table)->ruleArea[ruleOffset];
 			if (rule &&
