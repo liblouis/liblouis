@@ -1,0 +1,15 @@
+# Replacing the characters of a grouping in multipass rules
+
+table: |
+  include tables/en-us-comp6.ctb
+  grouping round () 12356,23456
+  grouping angle <> 126,345
+  noback pass2 {round {angle;angle
+tests:
+  # The closing character used to be taken from a wrong rule.
+  - - (a)
+    - <a>
+  # Every replacement needs a modifiable copy of the input. This used to run
+  # out of buffers at the third one, which made the library exit the process.
+  - - (a)(b)(c)(d)
+    - <a><b><c><d>

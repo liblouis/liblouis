@@ -89,11 +89,20 @@ static char *
 print_chars(const widechar *buffer, int length) {
 	static uint8_t result_buf[BUFSIZE];
 	size_t result_len = BUFSIZE - 1;
+	uint8_t *converted;
 #ifdef WIDECHARS_ARE_UCS4
-	u32_to_u8(buffer, length, result_buf, &result_len);
+	converted = u32_to_u8(buffer, length, result_buf, &result_len);
 #else
-	u16_to_u8(buffer, length, result_buf, &result_len);
+	converted = u16_to_u8(buffer, length, result_buf, &result_len);
 #endif
+	if (converted == NULL) {
+		result_len = 0;
+	} else if (converted != result_buf) {
+		/* the result did not fit and was allocated, keep what fits */
+		result_len = BUFSIZE - 1;
+		memcpy(result_buf, converted, result_len);
+		free(converted);
+	}
 	result_buf[result_len] = 0;
 	return result_buf;
 }
@@ -101,7 +110,8 @@ print_chars(const widechar *buffer, int length) {
 static char *
 print_dots(const widechar *buffer, int length) {
 	static char dots[BUFSIZE];
-	strcpy(dots, _lou_showDots(buffer, length));
+	strncpy(dots, _lou_showDots(buffer, length), BUFSIZE - 1);
+	dots[BUFSIZE - 1] = 0;
 	return dots;
 }
 
@@ -121,13 +131,15 @@ print_attributes(unsigned long long a) {
 
 static void
 append_char(char *destination, int *length, char source) {
-	destination[(*length)++] = source;
+	if (*length < BUFSIZE - 1) destination[(*length)++] = source;
 }
 
 static void
 append_string(char *destination, int *length, char *source) {
-	strcpy(&destination[(*length)], source);
-	(*length) += strlen(source);
+	size_t size = strlen(source);
+	if (size > (size_t)(BUFSIZE - 1 - *length)) size = BUFSIZE - 1 - *length;
+	memcpy(&destination[(*length)], source, size);
+	(*length) += size;
 }
 
 static char *

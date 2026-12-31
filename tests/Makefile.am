@@ -265,8 +265,10 @@ dist_yaml_TESTS =				\
 	yaml/multind.yaml			\
 	yaml/multipass-backward.yaml		\
 	yaml/multipass-forward.yaml		\
+	yaml/multipass-grouping.yaml		\
 	yaml/multipass.yaml			\
 	yaml/multipass-negation.yaml		\
+	yaml/multipass-termination.yaml		\
 	yaml/multipass-vs-match.yaml		\
 	yaml/new_emph.yaml			\
 	yaml/nonumsign.yaml			\

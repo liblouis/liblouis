@@ -96,11 +96,20 @@ static char *
 print_chars(const widechar *buffer, int length) {
 	static uint8_t result_buf[BUFSIZE];
 	size_t result_len = BUFSIZE - 1;
+	uint8_t *converted;
 #ifdef WIDECHARS_ARE_UCS4
-	u32_to_u8(buffer, length, result_buf, &result_len);
+	converted = u32_to_u8(buffer, length, result_buf, &result_len);
 #else
-	u16_to_u8(buffer, length, result_buf, &result_len);
+	converted = u16_to_u8(buffer, length, result_buf, &result_len);
 #endif
+	if (converted == NULL) {
+		result_len = 0;
+	} else if (converted != result_buf) {
+		/* the result did not fit and was allocated, keep what fits */
+		result_len = BUFSIZE - 1;
+		memcpy(result_buf, converted, result_len);
+		free(converted);
+	}
 	result_buf[result_len] = 0;
 	return result_buf;
 }

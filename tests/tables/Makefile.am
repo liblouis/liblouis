@@ -4,6 +4,8 @@ EXTRA_DIST =					\
 	bad-pass-variable.ctb			\
 	bad-replace-source.ctb			\
 	bad-replace.ctb				\
+	undefined-grouping-name.ctb		\
+	undefined-swap-name.ctb			\
 	bad.ctb					\
 	context-ignored.utb			\
 	empty.ctb				\

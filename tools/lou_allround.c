@@ -300,7 +300,6 @@ main(int argc, char **argv) {
 				if (!lou_translateString(
 							table, inbuf, &inlen, transbuf, &translen, NULL, NULL, 0))
 					break;
-				transbuf[translen] = 0;
 				printf("Translation:\n");
 #ifdef WIDECHARS_ARE_UCS4
 				charbuf = u32_to_u8(transbuf, translen, NULL, &charlen);
@@ -354,7 +353,6 @@ main(int argc, char **argv) {
 								emphasis, NULL, &outputPos[0], &inputPos[0], &cursorPos,
 								mode))
 						break;
-					transbuf[translen] = 0;
 					if (mode & dotsIO) {
 						printf("Translation dot patterns:\n");
 						printf("%s\n", _lou_showDots(transbuf, translen));
@@ -372,8 +370,9 @@ main(int argc, char **argv) {
 									translen);
 					}
 				}
-				if (cursorPos != -1) printf("Cursor position: %d\n", cursorPos);
-				if (showPositions) {
+				if (!backOnly && cursorPos != -1)
+					printf("Cursor position: %d\n", cursorPos);
+				if (!backOnly && showPositions) {
 					printf("Output positions:\n");
 					for (int k = 0; k < inlen; k++) printf("%d ", outputPos[k]);
 					printf("\n");
