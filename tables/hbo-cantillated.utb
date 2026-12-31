@@ -81,16 +81,39 @@
 
 # Copyright (C) 2024 Matt Yeater and Paul Geoghegan
 # Copyright (C) 2025 Eric J. Harvey
+# Copyright (C) 2025-2027 Leonard de Ruijter
 
 # Include common characters
 include braille-patterns.cti
 include hbo-cantillated-rules.uti
 
-# punctuation back translation
-nofor always ׃ 256
-nofor always ־ 36
-nofor always ֔ 2
-nofor always ֑ 23
+# Back-translation rules
+include hbo-common-backward-rules.uti
+
+## Shewa back-translation
+nofor pass2 @3 @3a
+
+## Meteg back-translation
+nofor pass2 @4 @4a
+
+## Rafe back-translation
+nofor pass2 @45 @45a
+
+## Keep the second cell of a shin dot or sin dot in place
+nofor pass2 @456-4 @456-4
+nofor pass2 @456-45 @456-45
+
+## Uncontract tsere-yod after an accent or a meteg
+nofor pass4 [@2]@3456 @34*@245
+nofor pass4 [@23]@3456 @34*@245
+nofor pass4 [@4]@3456 @34*@245
+nofor pass4 [@46$a]@3456 @34*@245
+
+## Uncontract hiriq-yod after an accent or a meteg
+nofor pass4 [@2]@35 @24*@245
+nofor pass4 [@23]@35 @24*@245
+nofor pass4 [@4]@35 @24*@245
+nofor pass4 [@46$a]@35 @24*@245
 
 # Further includes
 include digits6Dots.uti

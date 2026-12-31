@@ -375,6 +375,24 @@ tests:
 # Dots 126 back-translates to qamats (U+05B8), never qamats qatan (U+05C7)
   - ["⠅⠣⠇⠤⠓⠣⠁⠣⠗⠑⠮⠲", "כָּל־הָאָרֶץ׃"]
 
+# Tsere-yod after a letter with dagesh and after sin
+  - ["⠃⠣⠳⠼", "בָּתֵּי"]
+  - ["⠱⠼⠧⠣⠓", "שֵׂיבָה"]
+
+# Word-final shewa
+  - ["⠟⠕⠩⠄⠞⠄", "קֹשְׁטְ"]
+  - ["⠁⠉⠗⠄⠐⠙⠄", "אַרְדְּ"]
+
+# Shin without a dot in Issachar
+  - ["⠚⠊⠐⠱⠣⠩⠡⠣⠗", "יִשָּׂשכָר"]
+  - ["⠚⠊⠱⠣⠩⠡⠣⠗", "יִשָׂשכָר"]
+
+# Upper dots
+  - ["⠇⠣⠸⠐⠝⠸⠐⠬⠸⠐", "לָׄנׄוּׄ"]
+
+# Holam on a consonantal waw with dagesh
+  - ["⠇⠄⠮⠉⠐⠺⠕⠹", "לְצַוֺּת"]
+
 table: {language: hbo, system: IHBC-McAllister, __assert-match: hbo-cantillated.utb}
 table: ancient-languages-borger.utb
 table: ancient-languages-us.utb
@@ -539,6 +557,84 @@ tests:
 # Sample bilingual instructional material
   - ['3b. Qal impf. 3ms יַעֲזֹ֣ב “he will leave”', '⠼⠉⠰⠃⠲ ⠠⠟⠁⠇ ⠊⠍⠏⠋⠲ ⠼⠉⠍⠎ ⠚⠉⠫⠒⠵⠕⠨⠥⠧ ⠦⠓⠑ ⠺⠊⠇⠇ ⠇⠑⠁⠧⠑⠴']
 
+# Backward tests
+table: {language: hbo, system: IHBC-McAllister, __assert-match: hbo-cantillated.utb}
+flags: { testmode: backward }
+tests:
+# Meteg before a letter
+  - ["⠁⠣⠡⠣⠈⠇", "אָכָֽל"]
+  - ["⠓⠈⠬⠁", "הֽוּא"]
+
+# Tsere-yod after an accent or a meteg
+  - ["⠧⠼⠝⠂⠼⠝⠬", "בֵינֵ֔ינוּ"]
+  - ["⠁⠢⠇⠕⠓⠆⠼⠝⠬", "אֱלֹהֵ֑ינוּ"]
+  - ["⠧⠈⠼⠹", "בֵֽית"]
+  - ["⠁⠌⠇⠨⠦⠼⠝⠬", "אֵלֵ֡ינוּ"]
+
+# Rafe
+  - ["⠅⠘⠣⠇", "כָּֿל"]
+  - ["⠓⠉⠐⠍⠉⠇⠄⠁⠘⠡⠨⠗⠔⠍", "הַמַּלְאֿכִ֗ים"]
+
+# Hiriq before the accent in hiriq-yod
+  - ["⠚⠄⠓⠨⠥⠔", "יְהִ֣י"]
+  - ["⠁⠢⠇⠣⠓⠂⠔", "אֱלָהִ֔י"]
+  - ["⠇⠈⠔", "לִֽי"]
+
+# Qadma, and pashta on the last letter
+  - ["⠇⠑⠨⠏⠭⠑⠍⠨⠏", "לֶ֨חֶם֙"]
+
+# Qadma on the last letter before a paseq
+  - ["⠇⠄⠡⠣⠨⠏⠸ ⠅⠈⠔", "לְךָ֨׀ כִּֽי"]
+  - ["⠇⠄⠡⠣⠨⠏ ⠸", "לְךָ֨ ׀"]
+
+# Iluy on the first letter after a paseq or a shalshelet
+  - ["⠱⠣⠝⠌⠨⠓⠁⠹⠔⠸ ⠅⠣⠇⠤⠁⠕⠨⠊⠗⠉⠭", "שָׂנֵ֤אתִי׀ כָּל־אֹ֬רַח"]
+  - ["⠁⠨⠩⠔⠩ ⠁⠌⠨⠊⠩", "אִ֓ישׁ אֵ֬שׁ"]
+  - ["⠚⠣⠛⠨⠓⠬⠗⠬⠸ ⠚⠮⠋⠚⠝⠺ ⠓⠨⠊⠌⠐⠍⠣⠓", "יָג֤וּרוּ׀ יצפינו הֵ֭מָּה"]
+
+# Qadma after another accent
+  - ["⠋⠑⠨⠥⠨⠏⠎⠑⠇⠨⠏", "פֶ֣֨סֶל֙"]
+
+# Darga, and tsinorit before a mahapakh or merkha
+  - ["⠺⠉⠐⠚⠉⠨⠙⠗⠄⠁", "וַיַּ֧רְא"]
+  - ["⠟⠨⠙⠬⠍⠣⠨⠓⠓", "ק֘וּמָ֤ה"]
+  - ["⠁⠣⠨⠙⠍⠌⠨⠍⠝", "אָ֘מֵ֥ן"]
+
+# Tsinorit before a mahapakh in the next word, and before a zinor
+  - ["⠅⠨⠙⠔ ⠁⠨⠓⠼⠝", "כִּ֘י אֵ֤ין"]
+  - ["⠁⠣⠝⠕⠨⠙⠡⠔⠨⠵", "אָנֹ֘כִי֮"]
+
+# Darga before a word without accent and a merkha
+  - ["⠝⠌⠨⠙⠮⠑⠗ ⠍⠞⠫⠺ ⠍⠉⠫⠒⠱⠌⠨⠍⠓", "נֵ֧צֶר מטעו מַעֲשֵׂ֥ה"]
+
+# Darga on a final kaf
+  - ["⠇⠄⠡⠣⠨⠙", "לְךָ֧"]
+
+# Iluy, and dehi on the first letter
+  - ["⠫⠣⠹⠨⠊⠔⠙", "עָתִ֬יד"]
+  - ["⠇⠨⠊⠌⠧", "לֵ֭ב"]
+  - ["⠓⠑⠝⠤⠁⠨⠊⠌⠇", "הֶן־אֵ֭ל"]
+  - ["⠫⠉⠇⠤⠐⠛⠨⠊⠉⠇", "עַל־גַּ֭ל"]
+
+# Back-translation in all three tables
+table: {language: hbo, system: IHBC, __assert-match: hbo.utb}
+table: {language: hbo, system: IHBC-McAllister, __assert-match: hbo-cantillated.utb}
+table: {language: hbo, system: Katz, __assert-match: hbo-slim.utb}
+flags: { testmode: backward }
+tests:
+# Number between brackets
+  - ["⠐⠣⠼⠃⠉⠐⠜", "(23)"]
+
+# Colon and hyphen in a verse reference
+  - ["⠼⠉⠒⠼⠃⠁⠤⠼⠃⠃", "3:21-22"]
+
+# Hataf patah before a maqaf
+  - ["⠓⠒⠤⠇⠉⠚⠓⠺⠣⠓", "הֲ־לַיהוָה"]
+
+# Shin dot and sin dot without a letter
+  - ["⠸⠈", "ׁ"]
+  - ["⠸⠘", "ׂ"]
+
 #Tests for the Katz Standard
 table: {language: hbo, system: Katz, __assert-match: hbo-slim.utb}
 flags: { testmode: forward }
@@ -679,3 +775,10 @@ table: hbo-ihbc-rules.uti,digits6DotsPlusDot6.uti,braille-patterns.cti
 flags: { testmode: forward }
 tests:
   - ['02', '⠬⠣']
+
+# Back-translation after a table for another language
+table: nl-comp8.utb,hbo-ihbc-rules.uti
+flags: { testmode: backward }
+tests:
+  - ["⠱⠬⠩⠂⠣ ⢖ ⠹⠪⠳⠂⠱ ⢶ ⠡⠬⠬⠡⠂⠻⠲", "503,2 + 498,5 = 1001,7."]
+  - ["⡧⠕⠕⠗⠇⠕⠕⠏⠞⠑⠅⠑⠝⠎ ⠵⠊⠚⠝ ⠝⠊⠑⠞ ⠝⠕⠙⠊⠛⠂ ⠁⠇⠇⠑ ⠅⠁⠗⠁⠅⠞⠑⠗⠎ ⠏⠁⠎⠎⠑⠝ ⠊⠝ ⠡ ⠃⠗⠁⠊⠇⠇⠑⠉⠑⠇⠲", "Voorlooptekens zijn niet nodig, alle karakters passen in 1 braillecel."]

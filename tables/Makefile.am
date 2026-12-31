@@ -193,6 +193,7 @@ table_files = \
 	haw-us-g1.ctb \
 	hbo-cantillated-rules.uti \
 	hbo-cantillated.utb \
+	hbo-common-backward-rules.uti \
 	hbo-common-rules.uti \
 	hbo-ihbc-rules.uti \
 	hbo-slim-rules.uti \
