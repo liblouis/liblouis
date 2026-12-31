@@ -28,7 +28,7 @@
 #include <stdlib.h>
 #include <string.h>
 #ifndef _MSC_VER
-#include <strings.h> /* for strcasecmp/strncasecmp; on MSVC these are shimmed in internal.h */
+#include <strings.h> /* for strcasecmp; on MSVC this is shimmed in internal.h */
 #endif
 #if defined(_MSC_VER) || defined(_WIN32)
 #include <windows.h>
@@ -313,9 +313,9 @@ meta_free_(void *v) {
  * locale).
  */
 static int
-isLanguageTag(const char *key, int len) {
-	return strncasecmp("language", key, len) == 0 ||
-			strncasecmp("region", key, len) == 0 || strncasecmp("locale", key, len) == 0;
+isLanguageTag(const char *key) {
+	return strcasecmp("language", key) == 0 || strcasecmp("region", key) == 0 ||
+			strcasecmp("locale", key) == 0;
 }
 
 static int
@@ -411,7 +411,7 @@ static int
 cmpFeatures(Feature *f1, Feature *f2) {
 	int r = strcasecmp(f1->key, f2->key);
 	if (r != 0) return r;
-	if (isLanguageTag(f1->key, MAXSTRING)) {
+	if (isLanguageTag(f1->key)) {
 		List *l1 = f1->val;
 		List *l2 = f2->val;
 		while (l1 && l2) {
@@ -536,7 +536,7 @@ matchFeatureLists(const List *query, const List *tableFeatures, int fuzzy) {
 				const List *l = l2;
 				char *k = ((Feature *)l->head)->key;
 				int best = negMatch;
-				if (isLanguageTag(k, MAXSTRING)) {
+				if (isLanguageTag(k)) {
 					int extraLanguages = 0;
 					while (1) {
 						// special handling of language tags: tags in the
@@ -632,7 +632,7 @@ parseQuery(const char *query) {
 				char *k = malloc(keySize + 1);
 				k[keySize] = '\0';
 				memcpy(k, key, keySize);
-				if (isLanguageTag(k, keySize)) {
+				if (isLanguageTag(k)) {
 					List *tag = parseLanguageTag(v);
 					if (!tag) {
 						_lou_logMessage(LOU_LOG_ERROR, "Not a valid language tag: %s", v);
@@ -815,7 +815,7 @@ analyzeTable(const char *table, int activeOnly) {
 							info.linepos++;
 						}
 						char *k = widestrToStr(key, keySize);
-						int isLangTag = isLanguageTag(k, keySize);
+						int isLangTag = isLanguageTag(k);
 						if (info.linepos < info.linelen &&
 								info.line[info.linepos] == ':') {
 							info.linepos++;
@@ -1242,7 +1242,7 @@ lou_getTableInfo(const char *table, const char *key) {
 		int cmp = strcasecmp(f->feature.key, key);
 		if (cmp == 0) {
 			if (lineNumber < 0 || lineNumber > f->lineNumber) {
-				if (isLanguageTag(key, MAXSTRING))
+				if (isLanguageTag(key))
 					value = serializeLanguageTag(f->feature.val);
 				else
 					value = strdup(f->feature.val);
