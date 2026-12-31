@@ -63,19 +63,19 @@ nofor correct ["\x0599"]"׀" "\x05a8"#1=0
 nofor correct ["\x0599"]$s"׀" "\x05a8"#1=0
 ### Tsinorit when a mahapakh, merkha or zinor follows in the same or the
 ### next word, darga elsewhere
-attribute tsinoritSpan אבגדהוזחטיכלמנסעפצקרשת\xfb2a\xfb2b\xfb31\xfb35\xfb3b\xfb44\xfb4a\xfb4b
-attribute tsinoritSpan \x05b0\x05b1\x05b2\x05b3\x05b4\x05b5\x05b6\x05b7\x05b8\x05b9\x05ba\x05bb\x05bc\x05bd\x05bf\x05c7
-attribute tsinoritPartner \x05a4\x05a5\x05ae
-attribute tsinoritBoundary \s\x05be
-nofor correct ["\x05a7"]%tsinoritSpan.%tsinoritPartner "\x0598"
-nofor correct ["\x05a7"]%tsinoritSpan.%tsinoritBoundary%tsinoritSpan.%tsinoritPartner "\x0598"
+attribute letterVowelDagesh אבגדהוזחטיכלמנסעפצקרשת\xfb2a\xfb2b\xfb31\xfb35\xfb3b\xfb44\xfb4a\xfb4b
+attribute letterVowelDagesh \x05b0\x05b1\x05b2\x05b3\x05b4\x05b5\x05b6\x05b7\x05b8\x05b9\x05ba\x05bb\x05bc\x05bd\x05bf\x05c7
+attribute mahapakhMerkhaZinor \x05a4\x05a5\x05ae
+attribute spaceMaqaf \s\x05be
+nofor correct ["\x05a7"]%letterVowelDagesh.%mahapakhMerkhaZinor "\x0598"
+nofor correct ["\x05a7"]%letterVowelDagesh.%spaceMaqaf%letterVowelDagesh.%mahapakhMerkhaZinor "\x0598"
 ### Dehi on the first letter of a word, iluy elsewhere. Also iluy on the
 ### first letter after a shalshelet, or after a paseq that follows a
 ### mahapakh or iluy
 #### Variable 1 is 1 after a mahapakh or iluy, 3 after a shalshelet, and 2
 #### in the word where the first letter takes an iluy
-attribute otherAccent \x0591\x0592\x0594\x0595\x0596\x0597\x0599\x059a\x059b\x059c\x059d\x059e\x059f
-attribute otherAccent \x05a0\x05a1\x05a2\x05a3\x05a5\x05a6\x05a7\x05a9\x05aa\x05ab\x05ae\x05c3
+attribute cantSofPasuq \x0591\x0592\x0593\x0594\x0595\x0596\x0597\x0598\x0599\x059a\x059b\x059c\x059d\x059e\x059f
+attribute cantSofPasuq \x05a0\x05a1\x05a2\x05a3\x05a4\x05a5\x05a6\x05a7\x05a8\x05a9\x05aa\x05ab\x05ac\x05ad\x05ae\x05c3
 nofor correct "\x05a4" *#1=1
 nofor correct "\x0593" *#1=3
 nofor correct #1=1"׀" *#1=2
@@ -86,7 +86,7 @@ nofor correct _2$lS$l["\x05ac"] *#1=1
 nofor correct _3$lS$l$S["\x05ac"] *#1=1
 nofor correct _4$lS$l$S$S["\x05ac"] *#1=1
 nofor correct "\x05ac" "\x05ad"#1=0
-nofor correct %otherAccent *#1=0
+nofor correct %cantSofPasuq *#1=0
 
 # character reordering
 ## Moving cantillation marks before vowel contractions
