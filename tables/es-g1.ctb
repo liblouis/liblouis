@@ -52,6 +52,9 @@ capsletter 46
 begcapsword 46-46
 numericmodechars .,
 
+# MINUS SIGN (CBE B 2 V4 §12). Keep dots 36 as a hyphen in back-translation.
+noback math \x2212 36
+
 # ¡ and ! share dots 235, and ¿ and ? share dots 26. When back-translating,
 # read the cell as the inverted (opening) form at the start of a word and as
 # the closing form everywhere else.

@@ -673,6 +673,8 @@ tests:
 
 flags: {testmode: forward}
 tests:
+  - ['−5', '⠤⠼⠑']
+  - ['5−3', '⠼⠑⠤⠼⠉']
   - ['hola', '⠔⠓⠕⠇⠁⠔', {typeform: {italic: '++++'}}]
   - ['hola', '⠔⠓⠕⠇⠁⠔', {typeform: {bold: '++++'}}]
   - ['hola', '⠔⠓⠕⠇⠁⠔', {typeform: {underline: '++++'}}]
